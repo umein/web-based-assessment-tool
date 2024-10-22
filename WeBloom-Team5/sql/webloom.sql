@@ -52,10 +52,13 @@ FOREIGN KEY (questionID) REFERENCES questions(questionID)
 
 CREATE TABLE questionnaires(
 questionnaireID int NOT NULL UNIQUE,
+title varchar(20) NOT NULL,
 questionID int NOT NULL, 
 programID int NOT NULL,
-evalautionPeriod date NOT NULL,
-isPublished date NOT NULL,
+evalautionPeriod varchar(50) NOT NULL,
+publicationStatus varchar(50) NOT NULL,
+datePublished date NOT NULL,
+expirationDate date NOT NULL,
 
 PRIMARY KEY (questionnaireID),
 FOREIGN KEY (questionID) REFERENCES questions(questionID)
@@ -101,7 +104,7 @@ VALUES
 (220007, 'john', 'john', 'john@gmail.com', 'Doe', 'John', 'Male', 'Student'), 
 (220008, 'jane', 'jane', 'jane@yahoo.com', 'Doe', 'Jane', 'Male', 'Student'),
 (200001, 'max', 'max', 'max@gmail.com', 'Sphyr', 'max', 'Male', 'Admin'), 
-(200002, 'maks', 'maks', 'maks@gmail.com', 'Orubit', 'Carl', 'Male', 'Admin');
+(200002, 'maks', 'maks', 'maks@gmail.com', 'Orubit', 'maks', 'Male', 'Admin');
 
 INSERT INTO programs(programID, programName)
 VALUES
