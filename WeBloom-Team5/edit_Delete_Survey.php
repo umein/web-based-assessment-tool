@@ -17,9 +17,6 @@
             src: url('/WeBloom-Team5/assets/Agrandir-Regular.otf') format('truetype');
         }
 
-        body {
-            margin: 0;
-        }
 
         header {
             display: flex;
@@ -28,6 +25,21 @@
             padding: 10px 20px;
             background-color: black;
             border-bottom: 1px solid #ccc;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 30px;
         }
 
         .left-section p {
@@ -55,7 +67,7 @@
             text-decoration: none;
             color: white;
             font-family: Agrandir;
-            font-size: 13px;
+            font-size: 15px;
             padding: 5px 15px;
             transition: background-color 0.3s, border-radius 0.3s;
         }
@@ -71,7 +83,8 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            margin-top: 50px;
+            margin-top: 60px;
+            position: relative;
         }
 
         #input-wrapper,
@@ -154,6 +167,129 @@
             text-decoration: none;
             color: #d6b4fc;
         }
+
+        
+        .container {
+            display: flex;
+            flex-wrap: nowrap;
+            flex-direction: column;
+            width: 65%;
+            margin: auto;
+            margin-bottom: 70px;
+            margin-top: 50px;
+        }
+
+        .top-row,
+        .middle-row,
+        .bottom-row {
+            display: flex;
+            justify-content: space-between;
+        }
+
+
+        .delete-container,
+        .edit-container {
+            flex: 0.80;
+            text-align: left;
+            padding-left: 5px;
+            border: 1px solid black;
+            height: 35px;
+        }
+
+        .question-container {
+            flex: 5;
+            text-align: center;
+            background-color: pink;
+        }
+
+
+        .question-ID-container,
+        .category-container {
+
+            padding: 2px;
+            width: 90px;
+            text-align: center;
+            border: 1px solid black;
+        }
+
+        .bottom-row {
+            flex: 1;
+            height: 90px;
+            border: 1px solid black;
+            border-top: none;
+            flex-direction: column;
+        }
+
+        .vertical-container {
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid black;
+            border-top: none;
+
+        }
+
+        .type {
+            padding: 20px;
+            text-align: center;
+            border: 1px solid black;
+            border-top: none;
+            border-left: none;
+        }
+
+        .question-type,
+        .question-ID-container,
+        .category-container,
+        .options-container {
+            background-color: pink;
+            border: 1px solid black;
+            border-top: none;
+        }
+
+        .top-row {
+            border: 1px solid black;
+        }
+
+        .question-ID,
+        .category-ID {
+            width: 20px;
+            text-align: center;
+            padding-top: 3px;
+            border-right: 1px solid black;
+
+        }
+
+        .question-text {
+            border: 2px solid black;
+            flex: 1;
+        }
+
+        .options,
+        .options-container {
+            flex: 1;
+            max-width: 100%;
+            border: 1px solid black;
+            padding: 5px;
+        }
+
+        .edit-or-delete-container {
+            width: 75%;
+            margin-top: 10px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .edit-or-delete-container button {
+            padding: 10px 30px;
+            font-size: 16px;
+            background-color: black;
+            color: white;
+            font-family: Agrandir;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-left: 10px;
+            margin-bottom: 5px;
+        }
     </style>
 </head>
 
@@ -183,11 +319,35 @@
             </div>
         </div>
 
-        <div class="edit-or-delete-container">
+        
+        <div class="container">
+            <div class="edit-or-delete-container">
+                <button id="delete-button">delete</button>
+                <button id="edit-button">edit</button>
+            </div>
 
+            <div class="top-row">
+                <div class="question-container">Question</div>
+                <div class="question-ID-container">Question ID</div>
+                <div class="question-ID">1</div>
+                <div class="category-container">Category</div>
+                <div class="category-ID">4</div>
+            </div>
 
-            <button id="delete-button">delete</button>
-            <button id="edit-button">edit</button>
+            <div class="middle-row">
+                <div class="question-text">LOREM QUISTION TEXT</div>
+                <div class="vertical-container">
+                    <div class="question-type">Type:</div>
+                    <div class="type">Multiple Choice</div>
+                </div>
+            </div>
+
+            <div class="bottom-row">
+                <div class="options-container">Options</div>
+                <div class="options">Option 1</div>
+                <div class="options">Option 2</div>
+                <div class="options">Option 3</div>
+            </div>
         </div>
 
         <div class="pages-container">
