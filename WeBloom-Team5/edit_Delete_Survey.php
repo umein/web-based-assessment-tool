@@ -19,12 +19,17 @@
 
 
         header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 20px;
+            padding: 20px 5px;
             background-color: black;
-            border-bottom: 1px solid #ccc;
+            z-index: 1000;
+            min-height: 60px;
         }
 
         body {
