@@ -16,7 +16,7 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 5px;
+    padding: 3px 5px;
     background-color: black;
     z-index: 1000;
     min-height: 60px;
@@ -221,7 +221,7 @@ main {
 }
 
 #button-container {
-    padding-left: 270px;
+    padding-left: 245px;
 }
 
 .container #container-title {
@@ -246,6 +246,7 @@ main {
 
 .type {
     text-align: center;
+    height: 100%;
 }
 
 .question-type,
@@ -301,7 +302,7 @@ main {
 }
 
 .question-text {
-    flex: 1;
+    height: 100%;
     border-left: 2px solid black;
 }
 
@@ -341,7 +342,7 @@ main {
     }
 
     .container {
-        width: 100%;
+        width: 669px;
     }
 
     .numbers :first-child {
