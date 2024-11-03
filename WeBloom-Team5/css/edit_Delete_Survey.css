@@ -308,8 +308,12 @@ main {
 }
 
 .question-container,
-.question-text {
-    padding-left: 4px;
+.question-text,
+.options-container p,
+.question-type p,
+.type,
+.options p{
+    padding-left: 11px;
 }
 
 .question-text {
