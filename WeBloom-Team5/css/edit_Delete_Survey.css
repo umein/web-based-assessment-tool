@@ -70,7 +70,6 @@ main {
 .nav a {
     text-decoration: none;
     color: white;
-    font-family: Agrandir;
     font-size: 14px;
     padding: 5px 15px;
     transition: background-color 0.3s, border-radius 0.3s;
@@ -110,7 +109,6 @@ main {
     font-size: 16px;
     background-color: black;
     color: white;
-    font-family: Agrandir;
     border: none;
     cursor: pointer;
     width: 100%;
@@ -132,7 +130,6 @@ main {
 
 .button-next,
 .button-prev {
-    font-family: Agrandir;
     padding: 10px 20px;
     background-color: black;
     color: white;
@@ -161,7 +158,6 @@ main {
 .number {
     cursor: pointer;
     color: black;
-    font-family: Agrandir;
 }
 
 .number:hover {
@@ -196,13 +192,13 @@ main {
 
 .question-ID-container,
 .category-container {
-    padding: 2px;
+    padding: 1px;
     text-align: center;
     border: 1px solid black;
 }
 
 .question-ID-container {
-    width: 91px;
+    width: 100px;
 }
 
 .question-ID,
@@ -227,6 +223,21 @@ main {
 .container #container-title {
     margin-top: 0;
     margin-bottom: 0;
+}
+
+.options p,
+.option p,
+.question-text,
+.type,
+.button-next,
+.button-prev,
+#addQuestionButton,
+.nav a,
+.number,
+#container-title,
+.edit-or-delete-container button,
+.category-container {
+    font-family: Agrandir;
 }
 
 
@@ -284,7 +295,7 @@ main {
 }
 
 .question-type {
-    width: 214px;
+    width: 228px;
 }
 
 .question-ID,
@@ -328,7 +339,6 @@ main {
     font-size: 16px;
     background-color: black;
     color: white;
-    font-family: Agrandir;
     border: none;
     border-radius: 50px;
     cursor: pointer;

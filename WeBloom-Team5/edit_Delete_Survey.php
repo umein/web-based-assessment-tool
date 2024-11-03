@@ -136,7 +136,7 @@
             </div>
 
             <div class="bottom-row">
-                <div class="options-container">Options</div>
+                <div class="options-container"><p id="container-title">Options</p></div>
                 <div class="options">
                     <p id="option-text">amazing </p>
                 </div>
@@ -187,7 +187,7 @@
             </div>
 
             <div class="bottom-row">
-                <div class="options-container">Options</div>
+                <div class="options-container"><p id="container-title">Options</p></div>
                 <div class="options">
                     <p id="option-text">c. isnt it </p>
                 </div>
@@ -232,7 +232,7 @@
             </div>
 
             <div class="bottom-row">
-                <div class="options-container">Options</div>
+                <div class="options-container"><p id="container-title">Options</p></div>
                 <div class="options">
                     <p id="option-text">c. isnt it </p>
                 </div>
@@ -277,7 +277,7 @@
             </div>
 
             <div class="bottom-row">
-                <div class="options-container">Options</div>
+                <div class="options-container"><p id="container-title">Options</p></div>
                 <div class="options">
                     <p id="option-text">c. isnt it </p>
                 </div>
@@ -322,7 +322,7 @@
             </div>
 
             <div class="bottom-row">
-                <div class="options-container">Options</div>
+                <div class="options-container"><p id="container-title">Options</p></div>
                 <div class="options">
                     <p id="option-text">c. isnt it </p>
                 </div>
@@ -367,7 +367,7 @@
             </div>
 
             <div class="bottom-row">
-                <div class="options-container">Options</div>
+                <div class="options-container"><p id="container-title">Options</p></div>
                 <div class="options">
                     <p id="option-text">c. isnt it </p>
                 </div>
@@ -412,7 +412,7 @@
             </div>
 
             <div class="bottom-row">
-                <div class="options-container">Options</div>
+                <div class="options-container"><p id="container-title">Options</p></div>
                 <div class="options">
                     <p id="option-text">c. isnt it </p>
                 </div>
@@ -457,7 +457,7 @@
             </div>
 
             <div class="bottom-row">
-                <div class="options-container">Options</div>
+                <div class="options-container"><p id="container-title">Options</p></div>
                 <div class="options">
                     <p id="option-text">c. isnt it </p>
                 </div>
@@ -502,7 +502,7 @@
             </div>
 
             <div class="bottom-row">
-                <div class="options-container">Options</div>
+                <div class="options-container"><p id="container-title">Options</p></div>
                 <div class="options">
                     <p id="option-text">c. isnt it </p>
                 </div>
