@@ -1,11 +1,10 @@
 <?php
-if ($_SERVER["REQUEST_METHOD"] == "GET") {
-
-    $username = $_GET["username"];
-    $pwd = $_GET["password"];
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $username = $_POST["username"];
+    $pwd = $_POST["password"];
 
     try {
-        require_once "dbhcon.php"; 
+        require_once "dbcon.php"; 
 
         $query = "SELECT * FROM users WHERE username = ? AND pass = ?";
         $stmt = $pdo->prepare($query);
@@ -14,7 +13,11 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($user) {
-            header("Location: ../User.php");
+            if ($user['role'] === 'Admin') {
+                header("Location: ../Admin.php");
+            } else {
+                header("Location: ../Client.php");
+            }
             die(); 
         } else {
             header("Location: ../Login.php?error=invalidcredentials");
@@ -28,7 +31,6 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
         die("Query failed: " . $e->getMessage());
     }
 } else {
-
     header("Location: ../Login.php");
     die();
 }

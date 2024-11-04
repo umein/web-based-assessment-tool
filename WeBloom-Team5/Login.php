@@ -10,15 +10,24 @@
 <header></header>
 <main>
     <div class="login-container">
-        <h2>Login</h2>
-        <form action="includes/formshandler-inc.php" method="get">
+        <img src="assets/images/login_logo.png" alt="Login logo" class="login-logo">
+        <form action="includes/loginQuery.php" method="post">
             <input type="text" name="username" placeholder="Username" required>
             <input type="password" name="password" placeholder="Password" required>
-            <input type="submit" value="Login">
+            <input type="submit" value="Sign In">
         </form>
         <div class="message">
-            
+            <?php
+                if (isset($_GET['error'])) {
+                    if ($_GET['error'] == 'invalidcredentials') {
+                        echo '<p style="color:red;">Invalid username or password. Please try again.</p>';
+                    }
+                }
+            ?>
         </div>
+    </div>
+    <div class="login-image">
+        <img src="assets/images/login_image.png" alt="Login Image">
     </div>
 </main>  
 <footer></footer>  

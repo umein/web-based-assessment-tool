@@ -1,11 +1,12 @@
 <?php
-	$host = "mysql:host=localhost;dbname=webloom";
-	$username = "root";
-	$password = "";
+	$dbhost = "mysql:host=127.0.0.1;dbname=webloom";
+	$dbconusername = "root";
+	$dbconpassword = "";
 
     try{
-        $pdo = new PDO($host, $username, $password);
+        $pdo = new PDO($dbhost, $dbconusername, $dbconpassword);
         $pdo -> setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        echo "Connection successful!";
     }catch (PDOException $e){
         echo "Connection Failed: ". $e->getMessage();
     }
