@@ -16,7 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             if ($user['role'] === 'Admin') {
                 header("Location: ../Admin.php");
             } else {
-                header("Location: ../Client.php");
+                header("Location: ../Student.php");
             }
             die(); 
         } else {

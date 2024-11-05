@@ -1,0 +1,118 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.container {
+    max-width: 600px;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+h1 {
+    font-size: 24px;
+    color: #333;
+    text-align: center;
+}
+#question-container {
+    padding: 1.5vh;
+    background-color: #f9f9f9;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.question {
+    margin-top: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+.question-text {
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 1vh;
+}
+#unlisted-order {
+    list-style-type:none;
+    padding: 0;
+}
+.choice {
+    margin: 1.5rem 0.5rem;
+    display: block;
+}
+.choice label {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+input[type='radio'] {
+    display: in-block; 
+}
+
+input[type='radio']:checked + label {
+    background-color: #007BFF;
+    padding: 0.75vw;
+    border-radius: 1vw;
+    color:pink;
+}
+.choice-text {
+    font-size: 1rem;
+    color: #555;
+}
+.choice:hover {
+    font-size: 1rem;
+    background-color: #077bef;
+
+    border-radius: 1vw;
+    transition: ease-in-out 250ms;
+}
+
+
+#next-btn,
+#prev-btn{
+    margin-top: 1vw;
+    border-color: black;
+    background-color: rgb(255, 255, 255);
+    padding: 0.5vw;
+    padding-left: 4vw;
+    padding-right: 4vw;
+    border-radius: 10vw;
+    width: 49%;
+    font-size: 1vw;
+    color: pink;
+    font-style: bold;
+    font-weight: 900;
+}
+
+#next-btn:hover,
+#prev-btn:hover{
+    background-color: #010202;
+    transition: ease 1s;
+}
+#progress-container {
+    position: relative; width: 100%; height: 30px;
+    background-color: #000000;
+    border-radius: 2rem;
+    overflow: hidden;
+}
+
+#progress-bar {
+    width: 0%; 
+    height: 100%; 
+    background-color:pink; 
+    position: absolute;
+    transition: ease 0.4s;
+}
+
+#progress-percentage {
+    color: white; 
+    text-align: center;
+    line-height: 30px; 
+    display: block;
+    position: absolute;
+    width: 100%;
+}
+

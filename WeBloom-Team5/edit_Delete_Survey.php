@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Edit / Delete</title>
     <link rel="stylesheet" href="css/edit_Delete_Survey.css">
+    <script src="script/edit_Delete_Survey.js" defer></script>
 </head>
 
 <body>
@@ -25,22 +26,44 @@
     </header>
 
     <main>
-        <div class="search-and-button-container">
-            <div id="input-wrapper">
-                <div>
-                    <img src="" alt="search logo">
-                </div>
-                <div>
-                    <input type="text" class="search-input" placeholder="Search...">
-                </div>
-                <div>
-                    <img src="" alt="cancel button">
-                </div>
+        <div class="input-container">
+            <div id="text-container">
+                <img id="search" src="assets/images/search-icon.png" alt="search">
+                <input type="text" class="search-input" placeholder="Search...">
+            </div>
+            <div>
+                <img id="filter" src="assets/images/filter-icon.png" alt="filter">
+                <img id="cancel" src="assets/images/cancel-icon.png" alt="cancel button">
             </div>
         </div>
 
         <div id="button-wrapper">
             <button id="addQuestionButton">+ Add New Question</button>
+        </div>
+
+        <div>
+            <div class="popup-category-questionType">
+                <p>Category</p>
+                <hr>
+                <ul id="categories">
+                    <li>Academic Experience</li>
+                    <li>Campus Facilities'</li>
+                    <li>Extracurricular Activities</li>
+                    <li>Mental Health and Wellbeing</li>
+                    <li>Career Services</li>
+                    <li>Diversity and Inclusion</li>
+                    <li>Online Learning Experiences</li>
+                    <li>Community and Social Life</li>
+                    <li>Feedback Communication</li>
+                    <li>Future Aspirations</li>
+                </ul>
+                <p>Question Type</p>
+                <hr>
+                <ul id="types">
+                    <li>Likert Scale</li>
+                    <li>Multiple Choice</li>
+                </ul>
+            </div>
         </div>
 
         <div class="container">
