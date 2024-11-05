@@ -31,7 +31,7 @@
         <h2>Help us enhance your experience by sharing your feedback! Your insights are crucial for guiding our improvements and innovations.</h2>
         <div class="survey-card-container">
         <?php
-        require_once 'C:/wamp64/www/webloom-1/WeBloom-Team5/includes/dbcon.php';
+        require_once '../WeBloom-Team5/includes/dbcon.php';
         try {
             $query = "SELECT questionnaireid, title, MAX(datePublished) as datePublished FROM questionnaires GROUP BY title LIMIT 8";
             $stmt = $pdo->prepare($query);

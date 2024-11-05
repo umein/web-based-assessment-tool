@@ -62,7 +62,6 @@ expirationDate date DEFAULT NULL,
 
 PRIMARY KEY (questionnaireID, questionID),
 FOREIGN KEY (questionID) REFERENCES questions(questionID)
-
 )ENGINE = INNODB;
 
 CREATE TABLE students(
@@ -227,7 +226,7 @@ VALUES
 (18, 'How satisfied are you with the clarity of information regarding graduation procedures?', 'Likert Scale'),
 (18, 'How well do you feel the administration addresses student concerns related to graduation?', 'Likert Scale'),
 (18, 'How frequently do you check for updates on graduation-related information?', 'Likert Scale'),
-(18, 'How accessible do you find online resources for graduation planning?', 'Likert Scale'),
+(18, 'How accessible do you find online resources for graduation planning?', 'Likert Scale');
 
 
 INSERT INTO choices(choice, questionID)
