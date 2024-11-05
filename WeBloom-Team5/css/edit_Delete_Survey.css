@@ -43,8 +43,6 @@ main {
 
 }
 
-
-
 .left-section p {
     color: white;
     font-size: 23.6px;
@@ -82,26 +80,76 @@ main {
     padding: 5px 15px;
 }
 
-.search-and-button-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    margin-top: 0;
-}
-
-#input-wrapper,
 #button-wrapper {
     width: 650px;
+}
+
+img {
+    width: 23px;
+}
+
+img:first-child {
+    width: 21px;
+}
+
+#cancel {
+    border: 2px solid black;
+    padding: 3px;
+    padding-top: 4px;
+    margin-left: 0%;
+    margin-bottom: 4px;
+}
+
+#search,
+#filter,
+#cancel {
+    cursor: pointer;
+    margin-top: 120px;
+}
+
+#search {
+    padding-left: 2px;
+    padding-top: 6px;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+    border-left: 2px solid black;
+    border-top: 2px solid black;
+    border-bottom: 2px solid black;
+    border-right: none;
+}
+
+#filter {
+    border: 2px solid black;
+    border-left: none;
+    padding-top: 3px;
+    padding-bottom: 6px;
+    padding-right: 2px;
+    margin-bottom: 4px;
+}
+
+.input-container {
+    display: flex;
+    width: 990px;
+    justify-content: center;
+    align-items: center;
+}
+
+#text-container {
+    display: flex;
+    align-items: center;
+    width: 588px;
 }
 
 .search-input {
     padding: 6px;
     font-size: 16px;
     border: 2px solid black;
-    width: 97.5%;
+    border-left: none;
+    border-right: none;
+    width: 100%;
     margin-bottom: 8px;
     margin-top: 120px;
+    outline: none;
 }
 
 #addQuestionButton {
