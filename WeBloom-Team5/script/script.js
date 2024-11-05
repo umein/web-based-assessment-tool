@@ -1,22 +1,20 @@
+/* orbs*/
 const orbs = [];
 const orbCount = 20;
 const avoidanceDistance = 200; 
 
 const fixedColors = [
-    '#FF5733', 
-    '#33FF57', 
-    '#3357FF',
-    '#F1C40F', 
-    '#8E44AD', 
-    '#E67E22'  
-];
+    '#400d64', 
+    '#7b13ff', 
+    '#ff82f3'
+]
 
 const createOrbs = () => {
     const orbContainer = document.getElementById('orbContainer'); 
     for (let i = 0; i < orbCount; i++) {
         const orb = document.createElement('div');
         orb.classList.add('orb');
-        const size = Math.random() * 150 + 80; 
+        const size = Math.random() * 300 + 80; 
         orb.style.width = `${size}px`;
         orb.style.height = `${size}px`;
 
@@ -59,28 +57,55 @@ window.onload = () => {
     createOrbs();
 };
 
-let currentPage = 0;
-const cardsPerPage = 2; 
-const cards = document.querySelectorAll('.survey-card');
 
-function showCards() {
-    cards.forEach((card, index) => {
-        card.classList.toggle('active', index >= currentPage * cardsPerPage && index < (currentPage + 1) * cardsPerPage);
-    });
+/* number of pages*/
+let currentPage = 1;
+
+function updatePageCounter() {
+    const pageCounter = document.querySelector('.page-counter'); 
+    pageCounter.textContent = `${currentPage} / ${totalPages}`;
 }
 
-document.querySelector('.left-arrow').addEventListener('click', () => {
-    if (currentPage > 0) {
-        currentPage--;
-        showCards();
-    }
-});
+function showPage(pageNumber) {
+    const cards = document.querySelectorAll('.survey-card');
+    cards.forEach(card => {
+        const cardPage = parseInt(card.getAttribute('data-page'), 10);
+        card.style.display = (cardPage === pageNumber) ? 'block' : 'none';
+    });
+    updateNavigationButtons();
+}
 
-document.querySelector('.right-arrow').addEventListener('click', () => {
-    if ((currentPage + 1) * cardsPerPage < cards.length) {
-        currentPage++;
-        showCards();
-    }
-});
+function updateNavigationButtons() {
+    const prevButton = document.querySelector('.left-arrow');
+    const nextButton = document.querySelector('.right-arrow');
 
-showCards();
+    prevButton.disabled = currentPage === 1;
+    nextButton.disabled = currentPage === totalPages;
+
+    prevButton.style.opacity = currentPage === 1 ? 0.5 : 1;
+    nextButton.style.opacity = currentPage === totalPages ? 0.5 : 1;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const cards = document.querySelectorAll('.survey-card');
+    const cardsPerPage = 6; 
+
+    showPage(currentPage);
+    updatePageCounter();
+
+    document.querySelector('.left-arrow').addEventListener('click', () => {
+        if (currentPage > 1) {
+            currentPage--; 
+            showPage(currentPage);
+            updatePageCounter();
+        }
+    });
+
+    document.querySelector('.right-arrow').addEventListener('click', () => {
+        if (currentPage < totalPages) {
+            currentPage++; 
+            showPage(currentPage);
+            updatePageCounter();
+        }
+    });
+});

@@ -1,3 +1,11 @@
+<?php
+session_start(); 
+
+if (!isset($_SESSION['username'])) {
+    header("Location: ../Login.php");
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,38 +28,52 @@
 
 <main>
     <div class="welcome-container">
-        <div class="welcoming-msg">
-            <div class="welcoming-text">welcome to</div><br>
-            <div class="highlight"><i>surveytes!</i></div>
-        </div>
+        <h1>Hi, <?php echo htmlspecialchars(ucfirst($_SESSION['username'])); ?>!</h1>
+        <p>Welcome back! Your <span class="highlight-bg">insights</span> are <span class="highlight">INVALUABLE</span> to us—share your thoughts and help shape a <span class="highlight"><i>better experience.</i></span></p>
     </div>
     
     <div class="survey-container">
-        <h1>surveys</h1>
-        <h2>Help us enhance your experience by sharing your feedback! Your insights are crucial for guiding our improvements and innovations.</h2>
+        <div class="surveyh-container">
+            <h1>surveys</h1>
+            <h2>Help us enhance your experience by sharing your feedback! Your insights are crucial for guiding our improvements and innovations.</h2>
+        </div>
         <div class="survey-card-container">
         <?php
-        require_once 'C:/wamp64/www/webloom-1/WeBloom-Team5/includes/dbcon.php';
+        require_once 'C:/wamp64/www/webloom/WeBloom-Team5/includes/dbcon.php';
         try {
-            $query = "SELECT questionnaireid, title, MAX(datePublished) as datePublished FROM questionnaires GROUP BY title LIMIT 8";
+            $countQuery = "SELECT COUNT(DISTINCT title) as total FROM questionnaires";
+            $countStmt = $pdo->prepare($countQuery);
+            $countStmt->execute();
+            $totalQuestionnaires = $countStmt->fetch(PDO::FETCH_ASSOC)['total'];
+
+            $cardsPerPage = 6; 
+            $totalPages = ceil($totalQuestionnaires / $cardsPerPage); 
+
+            $query = "SELECT questionnaireid, title, MAX(datePublished) as datePublished FROM questionnaires GROUP BY title";
             $stmt = $pdo->prepare($query);
             $stmt->execute();
+            $cardIndex = 0;
 
             if ($stmt->rowCount() > 0) {
                 while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                    $questionnaireId = htmlspecialchars($row['questionnaireid']); 
-                    $title = htmlspecialchars($row['title']);
-                    $datePublished = htmlspecialchars($row['datePublished']);
-                
-                    echo "<div class='survey-card'>";
+                    $questionnaireId = isset($row['questionnaireid']) ? htmlspecialchars($row['questionnaireid']) : ''; 
+                    $title = isset($row['title']) ? htmlspecialchars($row['title']) : ''; 
+                    $datePublished = isset($row['datePublished']) ? htmlspecialchars($row['datePublished']) : ''; 
+                    
+                    $pageNumber = floor($cardIndex / $cardsPerPage) + 1;
+                    echo "<div class='survey-card' data-page='{$pageNumber}'>";
                     echo "<a href='survey.php?id={$questionnaireId}'>"; 
                     echo "<h3>{$title}</h3>";
-                    echo "<p><small>Published on: {$datePublished}</small></p>";
+                    echo "<p style='color: gray; position: absolute; bottom: 20px; left: 20px;'><small>Published on: {$datePublished}</small></p>";
+                    echo "<img src='res/imgs/arrow.png' alt='Arrow' class='card-arrow'>";
                     echo "</a></div>";
+                    $cardIndex++;
                 }
             } else {
                 echo "<p>No surveys available.</p>";
-            }
+            }            
+
+            echo "<script>var totalPages = {$totalPages};</script>";
 
         } catch (PDOException $e) {
             die("Query failed: " . $e->getMessage());
@@ -59,9 +81,10 @@
         ?>
         </div>
         <div class="orb-container" id="orbContainer"></div>
+        <span class="page-counter">1 / <?php echo $totalPages; ?></span>
         <div class="cardnav-buttons">
-            <button class="arrow left-arrow">&#10094;</button> 
-            <button class="arrow right-arrow">&#10095;</button> 
+            <button class="arrow left-arrow">Prev</button>
+            <button class="arrow right-arrow">Next</button>
         </div>
     </div>
 
@@ -95,6 +118,10 @@
                 <td>g-mail</td>
             </tr>
         </table>
+        <div style="display: flex; justify-content: space-between; width: 100%; position: absolute;">
+            <p style="margin-left: 16%; position: absolute; transform: translateY(60px);">Powered by WeBloom</p>
+            <p style="margin-left: 76%; position: absolute; transform: translateY(60px);">© 2024 WeBloom / 9373</p>
+        </div>
         <h1>SURVEYTES</h1>
     </div>
 </footer>

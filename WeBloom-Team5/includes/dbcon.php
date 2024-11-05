@@ -6,7 +6,6 @@
     try{
         $pdo = new PDO($dbhost, $dbconusername, $dbconpassword);
         $pdo -> setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-        echo "Connection successful!";
     }catch (PDOException $e){
         echo "Connection Failed: ". $e->getMessage();
     }
