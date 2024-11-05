@@ -25,17 +25,14 @@
     </header>
 
     <main>
-        <div class="search-and-button-container">
-            <div id="input-wrapper">
-                <div>
-                    <img src="" alt="search logo">
-                </div>
-                <div>
-                    <input type="text" class="search-input" placeholder="Search...">
-                </div>
-                <div>
-                    <img src="" alt="cancel button">
-                </div>
+        <div class="input-container">
+            <div id="text-container">
+                <img id="search" src="assets/images/search-icon.png" alt="search">
+                <input type="text" class="search-input" placeholder="Search...">
+            </div>
+            <div>
+                <img id="filter" src="assets/images/filter-icon.png" alt="filter">
+                <img id="cancel" src="assets/images/cancel-icon.png" alt="cancel button">
             </div>
         </div>
 
