@@ -18,9 +18,9 @@ main {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 95vw;
-    height: 95vh;
-    border: 0.75vw solid #000000; 
+    width: 100%;
+    height: auto;
+    border: 1rem solid #000000; 
     box-sizing: border-box;
     gap: 20px;
     padding: 20px; 
@@ -75,7 +75,7 @@ input[type="submit"]:hover {
     width: 110%;
     height: auto;
     border-radius: 5px;
-    border: 0.75vw solid #000000; 
+    border: 1rem solid #000000; 
     object-fit: cover;
     max-height: 50%;
 }
