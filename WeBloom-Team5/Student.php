@@ -39,7 +39,7 @@ if (!isset($_SESSION['username'])) {
         </div>
         <div class="survey-card-container">
         <?php
-        require_once 'C:/wamp64/www/webloom/WeBloom-Team5/includes/dbcon.php';
+        require_once '../WeBloom-Team5/includes/dbcon.php';
         try {
             $countQuery = "SELECT COUNT(DISTINCT title) as total FROM questionnaires";
             $countStmt = $pdo->prepare($countQuery);

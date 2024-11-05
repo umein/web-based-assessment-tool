@@ -43,8 +43,6 @@ main {
 
 }
 
-
-
 .left-section p {
     color: white;
     font-size: 23.6px;
@@ -82,26 +80,121 @@ main {
     padding: 5px 15px;
 }
 
-.search-and-button-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    margin-top: 0;
+popup-category-questionType {
+    border: 2px solid black;
+    padding-right: 2px;
+    padding-left: 5px;
+    display: none;
 }
 
-#input-wrapper,
+.popup-category-questionType p {
+    padding-left: 5px;
+    font-weight: bold;
+}
+
+#categories,
+#types {
+    list-style-type: none;
+    margin-left: 25px;
+    padding-left: 0%;
+    margin-right: 25px;
+}
+
+.popup-category-questionType li,
+.popup-category-questionType li {
+    padding: 2px;
+    margin: 2px;
+    border: 2px solid black;
+    cursor: pointer;
+}
+
+div .popup-category-questionType ul li {
+    margin-top: 2px;
+    border-radius: 15px;
+    border-color: black;
+    padding-left: 10px;
+    padding-right: 15px;
+}
+
+div .popup-category-questionType ul li:hover {
+    background-color: #d6b4fc;
+}
+
+
+.selected {
+    background-color: #d6b4fc;
+}
+
 #button-wrapper {
     width: 650px;
+}
+
+img {
+    width: 23px;
+}
+
+img:first-child {
+    width: 21px;
+}
+
+#cancel {
+    border: 2px solid black;
+    padding: 3px;
+    padding-top: 4px;
+    margin-left: 0%;
+    margin-bottom: 4px;
+}
+
+#search,
+#filter,
+#cancel {
+    cursor: pointer;
+    margin-top: 120px;
+}
+
+#search {
+    padding-left: 2px;
+    padding-top: 5px;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+    border-left: 2px solid black;
+    border-top: 2px solid black;
+    border-bottom: 2px solid black;
+    border-right: none;
+}
+
+#filter {
+    border: 2px solid black;
+    border-left: none;
+    padding-top: 3px;
+    padding-bottom: 6px;
+    padding-right: 2px;
+    margin-bottom: 4px;
+}
+
+.input-container {
+    display: flex;
+    width: 990px;
+    justify-content: center;
+    align-items: center;
+}
+
+#text-container {
+    display: flex;
+    align-items: center;
+    width: 588px;
 }
 
 .search-input {
     padding: 6px;
     font-size: 16px;
     border: 2px solid black;
-    width: 97.5%;
+    border-left: none;
+    border-right: none;
+    width: 100%;
     margin-bottom: 8px;
     margin-top: 120px;
+    outline: none;
 }
 
 #addQuestionButton {
@@ -220,6 +313,15 @@ main {
     padding-left: 245px;
 }
 
+#button-container button {
+    border: 2px solid black;
+}
+
+#button-container button:hover {
+    background-color: #d6b4fc;
+    color: black;
+}
+
 .container #container-title {
     margin-top: 0;
     margin-bottom: 0;
@@ -236,7 +338,10 @@ main {
 .number,
 #container-title,
 .edit-or-delete-container button,
-.category-container {
+.category-container,
+#categories,
+#types,
+.popup-category-questionType p {
     font-family: Agrandir;
 }
 
