@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = $_POST["username"];
     $pwd = $_POST["password"];
@@ -13,6 +15,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($user) {
+            $_SESSION['username'] = $user['username'];
+
             if ($user['role'] === 'Admin') {
                 header("Location: ../Admin.php");
             } else {
