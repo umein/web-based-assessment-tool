@@ -24,32 +24,42 @@
         </div>
         <script src="script/add_Questions.js" defer></script>
     </header>
+
     <main>
+        <div class="wrapper">
+            <div class="top-container">
+                <p></p>
+            </div>
 
-        <div class="top-container">
-            <p>test</p>
+            <div class="middle-container">
+                <p id="student-satisfaction-container">Student Satisfaction with Learning Resources and Facilities</p>
+            </div>
+
+            <div class="year-container">
+                <p id="year">S.Y. 2024 - 2025 | 1st sem</p>
+                <div id="blank-container">
+                    <p id="blank-content"></p>
+                </div>
+            </div>
+
+            <div class="bottom-container">
+                <button id="add-section">+ Add Section</button>
+            </div>
+
+
+            <div class="second-bottom-container">
+                <p class="category-placeholder">I. lorem ipsum dolor sit amet</p>
+                <img id="garbage" src="assets/images/garbage-icon.png" alt="garbage bin">
+                <button id="add-button">+ Add Question</button>
+                <hr>
+            </div>
         </div>
-
-        <div>
-            <p>Student Satisfaction with Learning Resources and Facilities</p>
-        </div>
-        <div>
-            <p>test</p>
-            <p>test</p>
-        </div>
-
-        <div>
-            <p>test</p>
-        </div>
-
-
-
 
     </main>
+
     <footer>
 
         <div id="footer-div">
-            <hr class="footer-line">
             <p>
                 <span id="footer-title-violet">sur</span>v<span id="footer-title-violet">e</span>ytes
             </p>
