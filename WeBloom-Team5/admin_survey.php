@@ -13,6 +13,7 @@ $sql = "
     SELECT DISTINCT questionnaires.title, programs.programName, programs.programID
     FROM questionnaires
     JOIN programs ON questionnaires.programID = programs.programID
+    ORDER BY 1
 ";
 $result = $conn->query($sql);
 
