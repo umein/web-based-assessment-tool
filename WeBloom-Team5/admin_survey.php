@@ -1,5 +1,4 @@
 <?php
-
 $host = "localhost";
 $username = "root";
 $password = "";
@@ -11,17 +10,18 @@ if ($conn->connect_error) {
 }
 
 $sql = "
-    SELECT DISTINCT questionnaires.title, programs.programName
+    SELECT DISTINCT questionnaires.title, programs.programName, programs.programID
     FROM questionnaires
     JOIN programs ON questionnaires.programID = programs.programID
 ";
 $result = $conn->query($sql);
 
-
 $data = [];
+$programs = [];
 if ($result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {
         $data[] = $row;
+        $programs[$row['programID']] = $row['programName']; 
     }
 }
 $conn->close();
@@ -35,12 +35,27 @@ $conn->close();
     <title>Questionnaires</title>
     <style>
 
+        @font-face {
+            font-family: 'Gulf';
+            src: url('..\\assets\\GulfsDisplay-NormalItalic.ttf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'Agrandir';
+            src: url("..\\assets\\Agrandir-Regular.otf") format('opentype');
+        }
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             background-color: black;
             border-bottom: 1px solid #ccc;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000; 
+            padding: 10px;
         }
 
         .left-section p {
@@ -82,14 +97,26 @@ $conn->close();
 
         body {
             background-color: #ffffff;
+            margin-top: 50px; 
+        }
+
+        .search-rectangle {
+            position: fixed;
+            margin-top: -200px;
+            width: 100%;
+            height: 150px;
+            background-color: #fff;
+            z-index: 100;
+
         }
 
         .search-container {
-            position: absolute;
-            margin-top: 7vw;
+            position: fixed;
+            margin-top: -100px;
             left: 50%;
-            transform: translate(-50%, -50%);
+            transform: translateX(-50%);
             width: 80vw;
+            z-index: 500; 
         }
 
         .search-input {
@@ -166,6 +193,29 @@ $conn->close();
             height: 30px;
         }
 
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 50px;
+            right: 5px;
+            width: 200px;
+            background-color: #fff;
+            border: 3px solid #000;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 9999;
+        }
+
+        .dropdown-item {
+            padding: 12px;
+            cursor: pointer;
+            text-align: left;
+            font-family: Agrandir;
+        }
+
+        .dropdown-item:hover {
+            background-color: #EFA9FA;
+        }
+
         .container-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -174,6 +224,7 @@ $conn->close();
             max-width: 1230px;
             margin: 0 auto;
             margin-top: 15vw;
+            z-index: 0;
         }
 
         .box {
@@ -192,11 +243,12 @@ $conn->close();
 
         .box-title {
             position: absolute;
-            top: 65%; 
-            left: 10px; 
+            top: 60%; 
+            left: 8px; 
             font-size: 18px;
             font-weight: bold;
             text-align: left;
+            font-family: Agrandir;
         }
 
         .capsule {
@@ -207,8 +259,9 @@ $conn->close();
             background-color: #EFA9FA;
             color: #000000;
             border-radius: 50px;
-            font-size: 10px;
-            font-weight: bold;
+            font-size: 12px;
+            font-weight: normal;
+            font-family: Agrandir;
             border: 2px solid #000000;
         }
 
@@ -216,30 +269,36 @@ $conn->close();
 </head>
 <header>
     <div class="left-section">
-            <p><span id="title">sur</span>v<span id="title">e</span>ytes</p>
-        </div>
-        <div class="right-section">
-            <ul class="nav">
-                <li><a href="#">home</a></li>
-                <li><a href="#">surveys</a></li>
-                <li><a href="#">drafts</a></li>
-                <li><a href="#">questions</a></li>
-                <li><a href="#">logout</a></li>
-            </ul>
-        </div>
+        <p><span id="title">sur</span>v<span id="title">e</span>ytes</p>
+    </div>
+    <div class="right-section">
+        <ul class="nav">
+            <li><a href="#">home</a></li>
+            <li><a href="#">surveys</a></li>
+            <li><a href="#">drafts</a></li>
+            <li><a href="#">questions</a></li>
+            <li><a href="#">logout</a></li>
+        </ul>
+    </div>
 </header>
+
 <body>
+    <div class="search-rectangle">
+    </div>
     <div class="search-container">
         <input type="text" class="search-input" placeholder="Search...">
         <div class="search-icon">
-            <img src="Search.png" alt="Search Icon">
+            <img src="..\assets\images\search-icon.png" alt="Search Icon">
         </div>
         <button class="erase-button">
-            <img src="Close.png" alt="Erase Icon">
+            <img src="..\assets\images\cancel-icon.png" alt="Erase Icon">
         </button>
         <button class="filter-button">
-            <img src="Filter.png" alt="Filter Icon">
+            <img src="..\assets\images\filter-icon.png" alt="Filter Icon">
         </button>
+        <div class="dropdown-menu" id="dropdown-menu">
+            <!-- Dropdown items will be populated here -->
+        </div>
     </div>
 
     <div class="container-grid" id="data-container">
@@ -248,10 +307,13 @@ $conn->close();
 
     <script>
         const data = <?php echo json_encode($data); ?>;
+        const programs = <?php echo json_encode($programs); ?>;
 
         const container = document.getElementById("data-container");
         const searchInput = document.querySelector(".search-input");
         const eraseButton = document.querySelector(".erase-button");
+        const filterButton = document.querySelector(".filter-button");
+        const dropdownMenu = document.getElementById("dropdown-menu");
 
         function renderBoxes(filteredData) {
             container.innerHTML = '';  
@@ -276,22 +338,35 @@ $conn->close();
 
         renderBoxes(data);
 
-        // Event listener for the search input
         searchInput.addEventListener("input", function () {
             const searchText = searchInput.value.toLowerCase();
 
-            const filteredData = data.filter(item => 
+            const filteredData = data.filter(item =>
                 item.title.toLowerCase().includes(searchText)
             );
 
             renderBoxes(filteredData);
         });
 
-        // Event listener for the erase button
         eraseButton.addEventListener("click", function () {
             searchInput.value = "";
-
             renderBoxes(data);
+        });
+
+        filterButton.addEventListener("click", function () {
+            dropdownMenu.style.display = dropdownMenu.style.display === "block" ? "none" : "block";
+        });
+
+        Object.keys(programs).forEach(programID => {
+            const item = document.createElement("div");
+            item.classList.add("dropdown-item");
+            item.textContent = programs[programID];
+            item.addEventListener("click", function () {
+                const filteredData = data.filter(item => item.programID == programID);
+                renderBoxes(filteredData);
+                dropdownMenu.style.display = "none"; 
+            });
+            dropdownMenu.appendChild(item);
         });
     </script>
 </body>
