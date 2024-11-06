@@ -120,7 +120,7 @@ INSERT INTO programs(programID, programName)
 VALUES
 (100, 'Computer Science'),
 (200, 'Information Technology'),
-(001, 'General'),
+(001, 'General');
 
 INSERT INTO category()
 VALUES
@@ -623,8 +623,6 @@ VALUES
 ('Effective', 80),
 ('Very Effective', 80);
 
-
-
 INSERT INTO `questionnaires` (`questionnaireID`, `title`, `questionID`, `programID`, `evalautionPeriod`, `publicationStatus`, `datePublished`, `expirationDate`) VALUES
 (1, 'Academic and Career Preparedness', 1, 1, 'AY 2022-2023 First Semester', 'Published', '2023-01-01', '2023-06-30'),
 (1, 'Academic and Career Preparedness', 2, 1, 'AY 2022-2023 First Semester', 'Published', '2023-01-01', '2023-06-30'),
@@ -808,39 +806,39 @@ INSERT INTO `questionnaires` (`questionnaireID`, `title`, `questionID`, `program
 (12, 'IT Exit Interview: Career Services and Support', 72, 200, 'AY 2023-2024 Second Semester', 'Published', '2024-02-01', NULL),
 (12, 'IT Exit Interview: Career Services and Support', 73, 200, 'AY 2023-2024 Second Semester', 'Published', '2024-02-01', NULL),
 (12, 'IT Exit Interview: Career Services and Support', 88, 200, 'AY 2023-2024 Second Semester', 'Published', '2024-02-01', NULL),
-(13, 'General Student Feedback on Academic Experience', 2, 1, 'AY 2024-2025 First Semester', 'Not Published', NULL, NULL),
-(13, 'General Student Feedback on Academic Experience', 3, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(13, 'General Student Feedback on Academic Experience', 6, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(13, 'General Student Feedback on Academic Experience', 10, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(13, 'General Student Feedback on Academic Experience', 11, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(13, 'General Student Feedback on Academic Experience', 12, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(13, 'General Student Feedback on Academic Experience', 15, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(13, 'General Student Feedback on Academic Experience', 18, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(13, 'General Student Feedback on Academic Experience', 23, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(13, 'General Student Feedback on Academic Experience', 25, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(13, 'General Student Feedback on Academic Experience', 29, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(13, 'General Student Feedback on Academic Experience', 33, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(13, 'General Student Feedback on Academic Experience', 41, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(13, 'General Student Feedback on Academic Experience', 47, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(13, 'General Student Feedback on Academic Experience', 53, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(14, 'General Program Evaluation and Improvement', 1, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(14, 'General Program Evaluation and Improvement', 8, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(14, 'General Program Evaluation and Improvement', 19, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(14, 'General Program Evaluation and Improvement', 24, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(14, 'General Program Evaluation and Improvement', 27, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(14, 'General Program Evaluation and Improvement', 30, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(14, 'General Program Evaluation and Improvement', 38, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(14, 'General Program Evaluation and Improvement', 44, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(14, 'General Program Evaluation and Improvement', 48, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(14, 'General Program Evaluation and Improvement', 54, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(14, 'General Program Evaluation and Improvement', 60, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(14, 'General Program Evaluation and Improvement', 68, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(14, 'General Program Evaluation and Improvement', 74, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(14, 'General Program Evaluation and Improvement', 82, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(14, 'General Program Evaluation and Improvement', 99, 1, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(15, 'IT Program Assessment and Student Experience', 1, 200, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(15, 'IT Program Assessment and Student Experience', 4, 200, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
-(15, 'IT Program Assessment and Student Experience', 7, 200, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
+(13, 'General Student Feedback on Academic Experience', 2, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(13, 'General Student Feedback on Academic Experience', 3, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(13, 'General Student Feedback on Academic Experience', 6, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(13, 'General Student Feedback on Academic Experience', 10, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(13, 'General Student Feedback on Academic Experience', 11, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(13, 'General Student Feedback on Academic Experience', 12, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(13, 'General Student Feedback on Academic Experience', 15, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(13, 'General Student Feedback on Academic Experience', 18, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(13, 'General Student Feedback on Academic Experience', 23, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(13, 'General Student Feedback on Academic Experience', 25, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(13, 'General Student Feedback on Academic Experience', 29, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(13, 'General Student Feedback on Academic Experience', 33, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(13, 'General Student Feedback on Academic Experience', 41, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(13, 'General Student Feedback on Academic Experience', 47, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(13, 'General Student Feedback on Academic Experience', 53, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(14, 'General Program Evaluation and Improvement', 1, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(14, 'General Program Evaluation and Improvement', 8, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(14, 'General Program Evaluation and Improvement', 19, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(14, 'General Program Evaluation and Improvement', 24, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(14, 'General Program Evaluation and Improvement', 27, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(14, 'General Program Evaluation and Improvement', 30, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(14, 'General Program Evaluation and Improvement', 38, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(14, 'General Program Evaluation and Improvement', 44, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(14, 'General Program Evaluation and Improvement', 48, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(14, 'General Program Evaluation and Improvement', 54, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(14, 'General Program Evaluation and Improvement', 60, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(14, 'General Program Evaluation and Improvement', 68, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(14, 'General Program Evaluation and Improvement', 74, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(14, 'General Program Evaluation and Improvement', 82, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(14, 'General Program Evaluation and Improvement', 99, 1, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(15, 'IT Program Assessment and Student Experience', 1, 200, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(15, 'IT Program Assessment and Student Experience', 4, 200, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
+(15, 'IT Program Assessment and Student Experience', 7, 200, 'AY 2024-2025 First Semester', 'Not Published', 'NULL', NULL),
 (15, 'IT Program Assessment and Student Experience', 13, 200, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
 (15, 'IT Program Assessment and Student Experience', 17, 200, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
 (15, 'IT Program Assessment and Student Experience', 22, 200, 'AY 2024-2025 First Semester', 'Not Published', '2024-09-01', NULL),
@@ -961,7 +959,7 @@ VALUES
 (2191299, 8,'2023-10-15'),
 (2191299, 11,'2023-02-03'),
 (2191299, 12,'2023-02-04'),
-(2191300, 1,'2023-06-25');
+(2191300, 1,'2023-06-25'),
 (2191300, 2,'2023-05-20'),
 (2191300, 5,'2023-12-27'),
 (2191300, 6,'2023-12-26'),
@@ -971,7 +969,7 @@ VALUES
 (2191300, 12,'2023-02-04');
 
 
-INSERT INTO 'responseAnswer'(responseID, questionID, answer)
+INSERT INTO responseAnswer(responseID, questionID, answer)
 VALUES
 (1, 1, 'Satisfied'),
 (1, 2, 'Not Satisfied'),
