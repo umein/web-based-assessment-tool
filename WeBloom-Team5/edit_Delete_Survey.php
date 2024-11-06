@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Edit / Delete</title>
     <link rel="stylesheet" href="css/edit_Delete_Survey.css">
+    <script src="script/edit_Delete_Survey.js" defer></script>
 </head>
 
 <body>
@@ -64,8 +65,6 @@
                 </ul>
             </div>
         </div>
-
-        <script src="script/edit_Delete_Survey.js"defer></script>
 
         <div class="container">
 
@@ -160,7 +159,9 @@
             </div>
 
             <div class="bottom-row">
-                <div class="options-container"><p id="container-title">Options</p></div>
+                <div class="options-container">
+                    <p id="container-title">Options</p>
+                </div>
                 <div class="options">
                     <p id="option-text">amazing </p>
                 </div>
@@ -211,7 +212,9 @@
             </div>
 
             <div class="bottom-row">
-                <div class="options-container"><p id="container-title">Options</p></div>
+                <div class="options-container">
+                    <p id="container-title">Options</p>
+                </div>
                 <div class="options">
                     <p id="option-text">c. isnt it </p>
                 </div>
@@ -256,7 +259,9 @@
             </div>
 
             <div class="bottom-row">
-                <div class="options-container"><p id="container-title">Options</p></div>
+                <div class="options-container">
+                    <p id="container-title">Options</p>
+                </div>
                 <div class="options">
                     <p id="option-text">c. isnt it </p>
                 </div>
@@ -301,7 +306,9 @@
             </div>
 
             <div class="bottom-row">
-                <div class="options-container"><p id="container-title">Options</p></div>
+                <div class="options-container">
+                    <p id="container-title">Options</p>
+                </div>
                 <div class="options">
                     <p id="option-text">c. isnt it </p>
                 </div>
@@ -346,7 +353,9 @@
             </div>
 
             <div class="bottom-row">
-                <div class="options-container"><p id="container-title">Options</p></div>
+                <div class="options-container">
+                    <p id="container-title">Options</p>
+                </div>
                 <div class="options">
                     <p id="option-text">c. isnt it </p>
                 </div>
@@ -391,7 +400,9 @@
             </div>
 
             <div class="bottom-row">
-                <div class="options-container"><p id="container-title">Options</p></div>
+                <div class="options-container">
+                    <p id="container-title">Options</p>
+                </div>
                 <div class="options">
                     <p id="option-text">c. isnt it </p>
                 </div>
@@ -436,7 +447,9 @@
             </div>
 
             <div class="bottom-row">
-                <div class="options-container"><p id="container-title">Options</p></div>
+                <div class="options-container">
+                    <p id="container-title">Options</p>
+                </div>
                 <div class="options">
                     <p id="option-text">c. isnt it </p>
                 </div>
@@ -481,7 +494,9 @@
             </div>
 
             <div class="bottom-row">
-                <div class="options-container"><p id="container-title">Options</p></div>
+                <div class="options-container">
+                    <p id="container-title">Options</p>
+                </div>
                 <div class="options">
                     <p id="option-text">c. isnt it </p>
                 </div>
@@ -526,7 +541,9 @@
             </div>
 
             <div class="bottom-row">
-                <div class="options-container"><p id="container-title">Options</p></div>
+                <div class="options-container">
+                    <p id="container-title">Options</p>
+                </div>
                 <div class="options">
                     <p id="option-text">c. isnt it </p>
                 </div>
