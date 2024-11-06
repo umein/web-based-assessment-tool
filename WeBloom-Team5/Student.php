@@ -1,5 +1,6 @@
 <?php
-session_start(); 
+session_start();
+var_dump($_SESSION); 
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -36,22 +37,41 @@ session_start();
         <?php
         require_once '../WeBloom-Team5/includes/dbcon.php';
         try {
-            $countQuery = "SELECT COUNT(DISTINCT title) as total FROM questionnaires";
+            if (!isset($_SESSION['programID'])) {
+                echo "<p>Please log in to view surveys.</p>";
+                exit; 
+            }
+
+            $programID = $_SESSION['programID'];
+
+            $countQuery = "SELECT COUNT(DISTINCT title) as total 
+                FROM questions q
+                JOIN questionnaires qq ON q.questionID = qq.questionID
+                WHERE qq.programID = 300
+                AND qq.evalautionPeriod = 'AY 2022-2023 First Semester'
+                AND qq.publicationStatus = 'Published'";
             $countStmt = $pdo->prepare($countQuery);
-            $countStmt->execute();
+            $countStmt->execute(['programID' => $programID]);
             $totalQuestionnaires = $countStmt->fetch(PDO::FETCH_ASSOC)['total'];
 
             $cardsPerPage = 6; 
             $totalPages = ceil($totalQuestionnaires / $cardsPerPage); 
 
-            $query = "SELECT questionnaireid, title, MAX(datePublished) as datePublished FROM questionnaires GROUP BY title";
+            $query = "SELECT q.questionID, q.questionText
+                FROM questions q
+                JOIN questionnaires qq ON q.questionID = qq.questionID
+                WHERE qq.programID = 300
+                AND qq.evalautionPeriod = 'AY 2022-2023 First Semester'
+                AND qq.publicationStatus = 'Published'
+                GROUP BY title";
+            
             $stmt = $pdo->prepare($query);
-            $stmt->execute();
+            $stmt->execute(['programID' => $programID]);
             $cardIndex = 0;
 
             if ($stmt->rowCount() > 0) {
                 while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                    $questionnaireId = isset($row['questionnaireid']) ? htmlspecialchars($row['questionnaireid']) : ''; 
+                    $questionnaireId = isset($row['questionnaireID']) ? htmlspecialchars($row['questionnaireID']) : ''; 
                     $title = isset($row['title']) ? htmlspecialchars($row['title']) : ''; 
                     $datePublished = isset($row['datePublished']) ? htmlspecialchars($row['datePublished']) : ''; 
                     
@@ -68,7 +88,7 @@ session_start();
                 echo "<p>No surveys available.</p>";
             }            
 
-            echo "<script>var totalPages = {$totalPages};</script>";
+            echo "<script>var totalPages = {$totalPages};</script>"; 
 
         } catch (PDOException $e) {
             die("Query failed: " . $e->getMessage());
@@ -82,7 +102,6 @@ session_start();
             <button class="arrow right-arrow">Next</button>
         </div>
     </div>
-
 
     <div class="feedback-cntr">
         <div class="welcoming-msg">
