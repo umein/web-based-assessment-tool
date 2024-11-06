@@ -1,11 +1,5 @@
 <?php
 session_start();
-var_dump($_SESSION); 
-
-if (!isset($_SESSION['programID'])) {
-    echo "<p>Please log in to view surveys.</p>";
-    exit;
-}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -38,7 +32,13 @@ if (!isset($_SESSION['programID'])) {
             <h1>surveys</h1>
             <h2>Help us enhance your experience by sharing your feedback! Your insights are crucial for guiding our improvements and innovations.</h2>
         </div>
-        <div class="survey-card-container">
+        <div class="search-bar-container">
+            <form action="search.php" method="GET">
+                <input type="text" name="search" id="searchInput" placeholder="Search surveys..." class="search-bar">
+                <button type="submit" class="search-btn">Search</button>
+            </form>
+        </div>
+        <div class="survey-card-container" id="surveyCardContainer">
         <?php
         require_once '../WeBloom-Team5/includes/dbcon.php';
         try {
@@ -49,7 +49,6 @@ if (!isset($_SESSION['programID'])) {
 
             $programID = $_SESSION['programID'];
 
-            // Adjust the count query to include both the logged-in user's program and programID = 001 (General)
             $countQuery = "SELECT COUNT(DISTINCT title) as total 
                 FROM questionnaires 
                 WHERE (programID = :programID OR programID = 001) 
@@ -62,7 +61,6 @@ if (!isset($_SESSION['programID'])) {
             $cardsPerPage = 6; 
             $totalPages = ceil($totalQuestionnaires / $cardsPerPage); 
 
-            // Adjust the query to also include programID = 001 (General) surveys
             $query = "SELECT questionnaireID, title, MAX(datePublished) as datePublished 
                 FROM questionnaires 
                 WHERE (programID = :programID OR programID = 001) 
@@ -81,7 +79,7 @@ if (!isset($_SESSION['programID'])) {
                     $datePublished = isset($row['datePublished']) ? htmlspecialchars($row['datePublished']) : ''; 
                     
                     $pageNumber = floor($cardIndex / $cardsPerPage) + 1;
-                    echo "<div class='survey-card' data-page='{$pageNumber}'>";
+                    echo "<div class='survey-card' data-title='{$title}' data-date='{$datePublished}' data-page='{$pageNumber}'>";
                     echo "<a href='survey.php?id={$questionnaireId}'>"; 
                     echo "<h3>{$title}</h3>";
                     echo "<p style='color: gray; position: absolute; bottom: 20px; left: 20px;'><small>Published on: {$datePublished}</small></p>";
@@ -109,11 +107,12 @@ if (!isset($_SESSION['programID'])) {
     </div>
 
     <div class="feedback-cntr">
-        <div class="welcoming-msg">
-            <div class="welcoming-text">welcome to</div><br>
-            <div class="highlight"><i>surveytes!</i></div>
-        </div>
-        <div class="orb-container" id="orbContainer"></div>
+        <h1>Take a <span class="highlight"><i>moment to share</i></span> your <span class="highlight-bg">feedback</span> about your experience on our website.</h1>
+        <hr>
+        <form action="#" method="post" class="feedback-form">
+        <textarea id="feedback" name="feedback" rows="5" placeholder="Share your thoughts here..."></textarea>
+        <button type="submit" class="submit-btn">Submit Feedback</button>
+    </form>
     </div>
 </main>
 
@@ -127,15 +126,16 @@ if (!isset($_SESSION['programID'])) {
                 <th>UPDATES</th>
             </tr>
             <tr>
-                <td>questionnaires</td>
-                <td>privacy policy</td>
-                <td>facebook</td>
+                <td><button class="footer-btn">questionnaires</button></td>
+                <td><button class="footer-btn">privacy policy</button></td>
+                <td><button class="footer-btn">facebook</button></td>
             </tr>
             <tr>
-                <td>history</td>
-                <td>terms & conditions</td>
-                <td>g-mail</td>
+                <td><button class="footer-btn">history</button></td>
+                <td><button class="footer-btn">terms & conditions</button></td>
+                <td><button class="footer-btn">g-mail</button></td>
             </tr>
+
         </table>
         <div style="display: flex; justify-content: space-between; width: 100%; position: absolute;">
             <p style="margin-left: 16%; position: absolute; transform: translateY(60px);">Powered by WeBloom</p>

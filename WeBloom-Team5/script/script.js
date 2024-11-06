@@ -109,3 +109,46 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+
+/* search bar*/
+document.getElementById('searchInput').addEventListener('input', filterSurveys);
+document.querySelector('.search-btn').addEventListener('click', function(event) {
+    event.preventDefault();
+    filterSurveys();
+});
+
+function filterSurveys() {
+    let searchInput = document.getElementById('searchInput').value.toLowerCase();
+    let surveyCards = document.querySelectorAll('.survey-card');
+    let noResultsMessage = document.querySelector('.no-results-message'); 
+
+    let found = false;
+
+    surveyCards.forEach(card => {
+        let title = card.getAttribute('data-title').toLowerCase();
+        let datePublished = card.getAttribute('data-date').toLowerCase();
+
+        if (title.includes(searchInput) || datePublished.includes(searchInput)) {
+            card.style.display = 'block'; 
+            found = true; 
+        } else {
+            card.style.display = 'none'; 
+        }
+    });
+
+    if (found) {
+        if (noResultsMessage) {
+            noResultsMessage.style.display = 'none'; 
+        }
+    } else {
+        if (!noResultsMessage) {
+            const newMessage = document.createElement('p');
+            newMessage.classList.add('no-results-message');
+            newMessage.textContent = `No results for "${searchInput}"`;
+            document.querySelector('.survey-card-container').appendChild(newMessage);
+        } else {
+            noResultsMessage.textContent = `No results for "${searchInput}"`;
+            noResultsMessage.style.display = 'block'; 
+        }
+    }
+}
