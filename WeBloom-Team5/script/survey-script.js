@@ -1,4 +1,3 @@
-
 const questionsPerPage = 3;
 let currentPage = 1;
 const selectedChoices = new Array(questions.length).fill(null);
@@ -61,20 +60,33 @@ function updateProgressBar() {
     document.getElementById('progress-bar').style.width = progressPercentage + '%';
     document.getElementById('progress-percentage').innerText = Math.round(progressPercentage) + '%';
 
+    const prevButton = document.getElementById('prev-btn');
     const nextButton = document.getElementById('next-btn');
+    const submitButton = document.getElementById('submit-btn');
+    const isLastPage = currentPage * questionsPerPage >= totalQuestions;
 
-    if (currentPage * questionsPerPage >= totalQuestions) {
-        nextButton.innerText = 'Submit';
-        nextButton.onclick = submitSurvey;
-        if(progressPercentage === 100){
+
+    if (currentPage === 1) {
+        prevButton.style.visibility = 'hidden';
+    } else {
+        prevButton.style.visibility = 'visible';
+    }
+
+    if (isLastPage) {
+        nextButton.style.visibility = 'hidden';
+        if (progressPercentage === 100) {
             nextButton.disabled = false;
-        }else{
+            
+            submitButton.style.display = 'inline-block';
+        } else {
             nextButton.disabled = true;
+            submitButton.style.display = 'none';
         }
     } else {
-        nextButton.innerText = 'Next';
+        nextButton.style.visibility = 'visible';
         nextButton.onclick = nextPage;
         nextButton.disabled = false;
+        submitButton.style.display = 'none';
     }
 }
 
