@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Edit / Delete</title>
     <link rel="stylesheet" href="css/edit_Delete_Survey.css">
-    <script src="script/edit_Delete_Survey.js" defer></script>
 </head>
 
 <body>
@@ -65,6 +64,8 @@
                 </ul>
             </div>
         </div>
+
+        <script src="script/edit_Delete_Survey.js"defer></script>
 
         <div class="container">
 
