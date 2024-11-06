@@ -94,15 +94,16 @@ function prevPage() {
 
 function submitSurvey() {
     const answers = selectedChoices.map((choice, index) => {
-        return { questionID: questions[index].questionID, answer: choice };
+        const answer = choice;
+        console.log(`Answer: ${answer}`);
+        return { answer: answer };
     });
     console.log(JSON.stringify({
         questionnaireID: questionnaireID,
         studentID: studentID,
-        answers: selectedChoices.map((choice, index) => {
-            return { questionID: questions[index].questionID, answer: choice };
-        })
+        answers: answers
     }));
+
     fetch('submitSurvey.php', {
         method: 'POST',
         headers: {
