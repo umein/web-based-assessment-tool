@@ -1,3 +1,13 @@
+<?php
+session_start();
+var_dump($_SESSION); 
+
+if (!isset($_SESSION['userID'])) {
+    echo json_encode(['success' => false, 'message' => 'User not logged in']);
+    exit();
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -92,6 +102,10 @@
 
     <script>
         const questions = <?php echo json_encode(array_values($questions)); ?>;
+    </script>
+     <script>
+        const questionnaireID = <?php echo $questionnaireId; ?>;
+        const studentID = <?php echo isset($_SESSION['userID']) ? $_SESSION['userID'] : 'null'; ?>;
     </script>
     
     <script src="script/survey-script.js"></script>

@@ -18,12 +18,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION['userID'] = $user['userID'];
             $_SESSION['role'] = $user['role'];
 
-            $studentQuery = "SELECT programID FROM students WHERE userID = ?";
+            $studentQuery = "SELECT * FROM students WHERE userID = ?";
             $studentStmt = $pdo->prepare($studentQuery);
             $studentStmt->execute([$user['userID']]);
             $student = $studentStmt->fetch(PDO::FETCH_ASSOC);
 
             if ($student) {
+                $_SESSION['studentID'] = $student['studentID'];
                 $_SESSION['programID'] = $student['programID'];
             } else {
                 echo "No program assigned for this student.";
