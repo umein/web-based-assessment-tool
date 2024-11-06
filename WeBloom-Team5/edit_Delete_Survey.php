@@ -4,102 +4,569 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Add Questions</title>
-    <link rel="stylesheet" href="css/add_Questions.css">
+    <title>Admin Edit / Delete</title>
+    <link rel="stylesheet" href="css/edit_Delete_Survey.css">
+    <script src="script/edit_Delete_Survey.js" defer></script>
 </head>
 
 <body>
     <header>
         <div class="left-section">
-            <img id="go-back" src="assets/images/less-than-icon.png" alt="go back icon">
             <p><span id="title">sur</span>v<span id="title">e</span>ytes</p>
         </div>
         <div class="right-section">
-            <div class="questionnaire-container">
-                <p id="questionnaire-number-container">questionnaire no.:</p>
-                <p id="questionnaire-number">98651</p>
-            </div>
-            <button id="publish-button">PUBLISH</button>
-            <img id="edit" src="assets/images/edit-icon.png" alt="edit or cancel button" class="icon" onclick="toggleIcons()">
+            <ul class="nav">
+                <li><a href="#">home</a></li>
+                <li><a href="#">surveys</a></li>
+                <li><a href="#">drafts</a></li>
+                <li><a href="#">questions</a></li>
+                <li><a href="#">logout</a></li>
+            </ul>
         </div>
-        <script src="script/add_Questions.js" defer></script>
     </header>
 
     <main>
-        <div class="wrapper">
-            <div class="top-container">
-                <p></p>
+        <div class="input-container">
+            <div id="text-container">
+                <img id="search" src="assets/images/search-icon.png" alt="search">
+                <input type="text" class="search-input" placeholder="Search...">
             </div>
-
-            <div class="middle-container">
-                <p id="student-satisfaction-container">Student Satisfaction with Learning Resources and Facilities</p>
+            <div>
+                <img id="filter" src="assets/images/filter-icon.png" alt="filter">
+                <img id="cancel" src="assets/images/cancel-icon.png" alt="cancel button">
             </div>
+        </div>
 
-            <div class="year-container">
-                <p id="year">S.Y. 2024 - 2025 | 1st sem</p>
-                <div id="blank-container">
-                    <p id="blank-content"></p>
+        <div id="button-wrapper">
+            <button id="addQuestionButton">+ Add New Question</button>
+        </div>
+
+        <div>
+            <div class="popup-category-questionType">
+                <p>Category</p>
+                <hr>
+                <ul id="categories">
+                    <li>Academic Experience</li>
+                    <li>Campus Facilities'</li>
+                    <li>Extracurricular Activities</li>
+                    <li>Mental Health and Wellbeing</li>
+                    <li>Career Services</li>
+                    <li>Diversity and Inclusion</li>
+                    <li>Online Learning Experiences</li>
+                    <li>Community and Social Life</li>
+                    <li>Feedback Communication</li>
+                    <li>Future Aspirations</li>
+                </ul>
+                <p>Question Type</p>
+                <hr>
+                <ul id="types">
+                    <li>Likert Scale</li>
+                    <li>Multiple Choice</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container">
+
+            <div class="edit-or-delete-container">
+                <div id="button-container">
+                    <button id="delete-button">delete</button>
+                    <button id="edit-button">edit</button>
                 </div>
             </div>
 
-            <div class="bottom-container">
-                <button id="add-section">+ Add Section</button>
+            <div class="top-row">
+                <div class="question-container">
+                    <p id="container-title">Question</p>
+                </div>
+                <div class="question-ID-container">
+                    <p id="container-title">Question ID</p>
+                </div>
+                <div class="question-ID">
+                    <p id="container-title">1</p>
+                </div>
+                <div class="category-container">
+                    <p id="container-title">Category</p>
+                </div>
+                <div class="category-ID">
+                    <p id="container-title">4</p>
+                </div>
             </div>
 
-
-            <div class="second-bottom-container">
-                <p class="category-placeholder">I. lorem ipsum dolor sit amet</p>
-                <img id="garbage" src="assets/images/garbage-icon.png" alt="garbage bin">
-                <button id="add-button">+ Add Question</button>
-                <hr>
+            <div class="middle-row">
+                <div class="question-text">Curabitur ut scelerisque enim. Proin viverra volutpat turpis vitae porta. <br>Integer convallis urna sed eros aliquam, et elementum risus porta</div>
+                <div class="vertical-container">
+                    <div class="question-type">
+                        <p id="container-title">Type:</p>
+                    </div>
+                    <div class="type">
+                        <p id="type-text">Multiple Choice</p>
+                    </div>
+                </div>
             </div>
-            <script src="script/add_Questions.js" defer></script>
+
+            <div class="bottom-row">
+                <div class="options-container">
+                    <p id="container-title">Options</p>
+                </div>
+                <div class="options">
+                    <p id="option-text">a. Lorem </p>
+                </div>
+                <div class="options">
+                    <p id="option-text">b. Lorem </p>
+                </div>
+                <div class="options">
+                    <p id="option-text">c. Lorem </p>
+                </div>
+            </div>
         </div>
 
-        <div class="wrapper-two">
-            <div class="garbage-container">
-                <img id="delete-icon" src="assets/images/garbage-icon.png" alt="garbage logo">
-                <p class="delete">delete question</p>
+        <div class="container">
+
+            <div class="edit-or-delete-container">
+                <div id="button-container">
+                    <button id="delete-button">delete</button>
+                    <button id="edit-button">edit</button>
+                </div>
             </div>
-            <div class="question-container">
-                <p id="question">Student Satisfaction with Learning Resources and Facilities</p>
+
+            <div class="top-row">
+                <div class="question-container">
+                    <p id="container-title">Question</p>
+                </div>
+                <div class="question-ID-container">
+                    <p id="container-title">Question ID</p>
+                </div>
+                <div class="question-ID">
+                    <p id="container-title">2</p>
+                </div>
+                <div class="category-container">Category</div>
+                <div class="category-ID">
+                    <p id="container-title">6</p>
+                </div>
             </div>
-            <div class="option-container">
-                <p id="options">A. lorem</p>
+
+            <div class="middle-row">
+                <div class="question-text">Curabitur ut scelerisque enim. Proin viverra volutpat turpis vitae porta. <br>Integer convallis urna sed eros aliquam, et<br> elementum risus porta</div>
+                <div class="vertical-container">
+                    <div class="question-type">
+                        <p id="container-title">Type:</p>
+                    </div>
+                    <div class="type">
+                        <p id="type-text">Likert</p>
+                    </div>
+                </div>
             </div>
-            <div class="option-container">
-                <p id="options">A. lorem</p>
+
+            <div class="bottom-row">
+                <div class="options-container">
+                    <p id="container-title">Options</p>
+                </div>
+                <div class="options">
+                    <p id="option-text">amazing </p>
+                </div>
+                <div class="options">
+                    <p id="option-text">b. surprising </p>
+                </div>
+                <div class="options">
+                    <p id="option-text">c. isnt it </p>
+                </div>
             </div>
         </div>
 
-        <div class="wrapper-two">
-            <div class="garbage-container">
-                <img id="delete-icon" src="assets/images/garbage-icon.png" alt="garbage logo">
-                <p class="delete" onclick="deleteWrapper()">delete question</p>
+        <div class="container">
+
+            <div class="edit-or-delete-container">
+                <div id="button-container">
+                    <button id="delete-button">delete</button>
+                    <button id="edit-button">edit</button>
+                </div>
             </div>
-            <div class="question-container">
-                <p id="question">Student Satisfaction with Learning Resources and Facilities</p>
+
+            <div class="top-row">
+                <div class="question-container">
+                    <p id="container-title">Question</p>
+                </div>
+                <div class="question-ID-container">
+                    <p id="container-title">Question ID</p>
+                </div>
+                <div class="question-ID">
+                    <p id="container-title">3</p>
+                </div>
+                <div class="category-container">Category</div>
+                <div class="category-ID">
+                    <p id="container-title">9</p>
+                </div>
             </div>
-            <div class="option-container">
-                <p id="options">A. lorem</p>
+
+            <div class="middle-row">
+                <div class="question-text">Curabitur ut scelerisque enim. Proin viverra volutpat turpis vitae porta. <br>Integer convallis urna sed eros aliquam, et<br> elementum risus porta</div>
+                <div class="vertical-container">
+                    <div class="question-type">
+                        <p id="container-title">Type:</p>
+                    </div>
+                    <div class="type">
+                        <p id="type-text">Essay</p>
+                    </div>
+                </div>
             </div>
-            <div class="option-container">
-                <p id="options">A. lorem</p>
+
+            <div class="bottom-row">
+                <div class="options-container">
+                    <p id="container-title">Options</p>
+                </div>
+                <div class="options">
+                    <p id="option-text">c. isnt it </p>
+                </div>
             </div>
         </div>
-        <script src="script/add_Questions.js" defer=""></script>
 
+        <div class="container">
 
+            <div class="edit-or-delete-container">
+                <div id="button-container">
+                    <button id="delete-button">delete</button>
+                    <button id="edit-button">edit</button>
+                </div>
+            </div>
+
+            <div class="top-row">
+                <div class="question-container">
+                    <p id="container-title">Question</p>
+                </div>
+                <div class="question-ID-container">
+                    <p id="container-title">Question ID</p>
+                </div>
+                <div class="question-ID">
+                    <p id="container-title">3</p>
+                </div>
+                <div class="category-container">Category</div>
+                <div class="category-ID">
+                    <p id="container-title">9</p>
+                </div>
+            </div>
+
+            <div class="middle-row">
+                <div class="question-text">Curabitur ut scelerisque enim. Proin viverra volutpat turpis vitae porta. <br>Integer convallis urna sed eros aliquam, et<br> elementum risus porta</div>
+                <div class="vertical-container">
+                    <div class="question-type">
+                        <p id="container-title">Type:</p>
+                    </div>
+                    <div class="type">
+                        <p id="type-text">Essay</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-row">
+                <div class="options-container">
+                    <p id="container-title">Options</p>
+                </div>
+                <div class="options">
+                    <p id="option-text">c. isnt it </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+
+            <div class="edit-or-delete-container">
+                <div id="button-container">
+                    <button id="delete-button">delete</button>
+                    <button id="edit-button">edit</button>
+                </div>
+            </div>
+
+            <div class="top-row">
+                <div class="question-container">
+                    <p id="container-title">Question</p>
+                </div>
+                <div class="question-ID-container">
+                    <p id="container-title">Question ID</p>
+                </div>
+                <div class="question-ID">
+                    <p id="container-title">3</p>
+                </div>
+                <div class="category-container">Category</div>
+                <div class="category-ID">
+                    <p id="container-title">9</p>
+                </div>
+            </div>
+
+            <div class="middle-row">
+                <div class="question-text">Curabitur ut scelerisque enim. Proin viverra volutpat turpis vitae porta. <br>Integer convallis urna sed eros aliquam, et<br> elementum risus porta</div>
+                <div class="vertical-container">
+                    <div class="question-type">
+                        <p id="container-title">Type:</p>
+                    </div>
+                    <div class="type">
+                        <p id="type-text">Essay</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-row">
+                <div class="options-container">
+                    <p id="container-title">Options</p>
+                </div>
+                <div class="options">
+                    <p id="option-text">c. isnt it </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+
+            <div class="edit-or-delete-container">
+                <div id="button-container">
+                    <button id="delete-button">delete</button>
+                    <button id="edit-button">edit</button>
+                </div>
+            </div>
+
+            <div class="top-row">
+                <div class="question-container">
+                    <p id="container-title">Question</p>
+                </div>
+                <div class="question-ID-container">
+                    <p id="container-title">Question ID</p>
+                </div>
+                <div class="question-ID">
+                    <p id="container-title">3</p>
+                </div>
+                <div class="category-container">Category</div>
+                <div class="category-ID">
+                    <p id="container-title">9</p>
+                </div>
+            </div>
+
+            <div class="middle-row">
+                <div class="question-text">Curabitur ut scelerisque enim. Proin viverra volutpat turpis vitae porta. <br>Integer convallis urna sed eros aliquam, et<br> elementum risus porta</div>
+                <div class="vertical-container">
+                    <div class="question-type">
+                        <p id="container-title">Type:</p>
+                    </div>
+                    <div class="type">
+                        <p id="type-text">Essay</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-row">
+                <div class="options-container">
+                    <p id="container-title">Options</p>
+                </div>
+                <div class="options">
+                    <p id="option-text">c. isnt it </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+
+            <div class="edit-or-delete-container">
+                <div id="button-container">
+                    <button id="delete-button">delete</button>
+                    <button id="edit-button">edit</button>
+                </div>
+            </div>
+
+            <div class="top-row">
+                <div class="question-container">
+                    <p id="container-title">Question</p>
+                </div>
+                <div class="question-ID-container">
+                    <p id="container-title">Question ID</p>
+                </div>
+                <div class="question-ID">
+                    <p id="container-title">3</p>
+                </div>
+                <div class="category-container">Category</div>
+                <div class="category-ID">
+                    <p id="container-title">9</p>
+                </div>
+            </div>
+
+            <div class="middle-row">
+                <div class="question-text">Curabitur ut scelerisque enim. Proin viverra volutpat turpis vitae porta. <br>Integer convallis urna sed eros aliquam, et<br> elementum risus porta</div>
+                <div class="vertical-container">
+                    <div class="question-type">
+                        <p id="container-title">Type:</p>
+                    </div>
+                    <div class="type">
+                        <p id="type-text">Essay</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-row">
+                <div class="options-container">
+                    <p id="container-title">Options</p>
+                </div>
+                <div class="options">
+                    <p id="option-text">c. isnt it </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+
+            <div class="edit-or-delete-container">
+                <div id="button-container">
+                    <button id="delete-button">delete</button>
+                    <button id="edit-button">edit</button>
+                </div>
+            </div>
+
+            <div class="top-row">
+                <div class="question-container">
+                    <p id="container-title">Question</p>
+                </div>
+                <div class="question-ID-container">
+                    <p id="container-title">Question ID</p>
+                </div>
+                <div class="question-ID">
+                    <p id="container-title">3</p>
+                </div>
+                <div class="category-container">Category</div>
+                <div class="category-ID">
+                    <p id="container-title">9</p>
+                </div>
+            </div>
+
+            <div class="middle-row">
+                <div class="question-text">Curabitur ut scelerisque enim. Proin viverra volutpat turpis vitae porta. <br>Integer convallis urna sed eros aliquam, et<br> elementum risus porta</div>
+                <div class="vertical-container">
+                    <div class="question-type">
+                        <p id="container-title">Type:</p>
+                    </div>
+                    <div class="type">
+                        <p id="type-text">Essay</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-row">
+                <div class="options-container">
+                    <p id="container-title">Options</p>
+                </div>
+                <div class="options">
+                    <p id="option-text">c. isnt it </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+
+            <div class="edit-or-delete-container">
+                <div id="button-container">
+                    <button id="delete-button">delete</button>
+                    <button id="edit-button">edit</button>
+                </div>
+            </div>
+
+            <div class="top-row">
+                <div class="question-container">
+                    <p id="container-title">Question</p>
+                </div>
+                <div class="question-ID-container">
+                    <p id="container-title">Question ID</p>
+                </div>
+                <div class="question-ID">
+                    <p id="container-title">3</p>
+                </div>
+                <div class="category-container">Category</div>
+                <div class="category-ID">
+                    <p id="container-title">9</p>
+                </div>
+            </div>
+
+            <div class="middle-row">
+                <div class="question-text">Curabitur ut scelerisque enim. Proin viverra volutpat turpis vitae porta. <br>Integer convallis urna sed eros aliquam, et<br> elementum risus porta</div>
+                <div class="vertical-container">
+                    <div class="question-type">
+                        <p id="container-title">Type:</p>
+                    </div>
+                    <div class="type">
+                        <p id="type-text">Essay</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-row">
+                <div class="options-container">
+                    <p id="container-title">Options</p>
+                </div>
+                <div class="options">
+                    <p id="option-text">c. isnt it </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+
+            <div class="edit-or-delete-container">
+                <div id="button-container">
+                    <button id="delete-button">delete</button>
+                    <button id="edit-button">edit</button>
+                </div>
+            </div>
+
+            <div class="top-row">
+                <div class="question-container">
+                    <p id="container-title">Question</p>
+                </div>
+                <div class="question-ID-container">
+                    <p id="container-title">Question ID</p>
+                </div>
+                <div class="question-ID">
+                    <p id="container-title">3</p>
+                </div>
+                <div class="category-container">Category</div>
+                <div class="category-ID">
+                    <p id="container-title">9</p>
+                </div>
+            </div>
+
+            <div class="middle-row">
+                <div class="question-text">Curabitur ut scelerisque enim. Proin viverra volutpat turpis vitae porta. <br>Integer convallis urna sed eros aliquam, et<br> elementum risus porta</div>
+                <div class="vertical-container">
+                    <div class="question-type">
+                        <p id="container-title">Type:</p>
+                    </div>
+                    <div class="type">
+                        <p id="type-text">Essay</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-row">
+                <div class="options-container">
+                    <p id="container-title">Options</p>
+                </div>
+                <div class="options">
+                    <p id="option-text">c. isnt it </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="pages-container">
+            <button class="button-prev">prev</button>
+            <div class="numbers">
+                <span class="number">1</span>
+                <span class="number">2</span>
+                <span class="number">3</span>
+                <span class="number">4</span>
+                <span class="number">5</span>
+            </div>
+            <button class="button-next">next</button>
+        </div>
     </main>
 
     <footer>
 
-        <div id="footer-div">
-            <p>
-                <span id="footer-title-violet">sur</span>v<span id="footer-title-violet">e</span>ytes
-            </p>
-        </div>
     </footer>
+
 </body>
 
 </html>
