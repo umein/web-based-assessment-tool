@@ -49,9 +49,10 @@ if (!isset($_SESSION['programID'])) {
 
             $programID = $_SESSION['programID'];
 
+            // Adjust the count query to include both the logged-in user's program and programID = 001 (General)
             $countQuery = "SELECT COUNT(DISTINCT title) as total 
                 FROM questionnaires 
-                WHERE programID = :programID 
+                WHERE (programID = :programID OR programID = 001) 
                 AND evalautionPeriod = 'AY 2022-2023 First Semester' 
                 AND publicationStatus = 'Published'";
             $countStmt = $pdo->prepare($countQuery);
@@ -61,9 +62,10 @@ if (!isset($_SESSION['programID'])) {
             $cardsPerPage = 6; 
             $totalPages = ceil($totalQuestionnaires / $cardsPerPage); 
 
+            // Adjust the query to also include programID = 001 (General) surveys
             $query = "SELECT questionnaireID, title, MAX(datePublished) as datePublished 
                 FROM questionnaires 
-                WHERE programID = :programID 
+                WHERE (programID = :programID OR programID = 001) 
                 AND evalautionPeriod = 'AY 2022-2023 First Semester' 
                 AND publicationStatus = 'Published' 
                 GROUP BY title";
