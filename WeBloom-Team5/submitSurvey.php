@@ -34,32 +34,28 @@ $studentID = $student['studentID'];
 try {
     $responseDate = date('Y-m-d');
 
-// Insert the response into the responses table
-$stmt = $pdo->prepare("INSERT INTO responses (studentID, questionnaireID, responseDate) VALUES (?, ?, ?)");
-$stmt->execute([$studentID, $questionnaireID, $responseDate]);
+    $stmt = $pdo->prepare("INSERT INTO responses (studentID, questionnaireID, responseDate) VALUES (?, ?, ?)");
+    $stmt->execute([$studentID, $questionnaireID, $responseDate]);
 
-// Get the generated responseID
-$responseID = $pdo->lastInsertId();
+    $responseID = $pdo->lastInsertId();
 
-$stmt = $pdo->prepare("INSERT INTO responseAnswer (responseID, questionID, answer) VALUES (?, ?, ?)");
+    $stmt = $pdo->prepare("INSERT INTO responseAnswer (responseID, answer) VALUES (?, ?)");
 
     foreach ($answers as $answer) {
-        if (isset($answer['questionID']) && isset($answer['answer']) && !empty($answer['answer'])) {
-            $questionID = intval($answer['questionID']);
+        if (isset($answer['answer']) && !empty($answer['answer'])) {
             $choice = $answer['answer'] ? $answer['answer'] : null;
-        
+
             try {
-                $stmt->execute([$responseID, $questionID, $choice]);
+                $stmt->execute([$responseID, $choice]);
             } catch (PDOException $e) {
                 error_log("Error inserting response answer: " . $e->getMessage());
             }
         } else {
-            error_log("Missing questionID or answer for responseID: $responseID. Data: " . print_r($answer, true));
+            error_log("Missing answer for responseID: $responseID. Data: " . print_r($answer, true));
         }
     }
-    
-// Return success
-echo json_encode(['success' => true]);
+
+    echo json_encode(['success' => true]);
 
 } catch (PDOException $e) {
     echo json_encode(['success' => false, 'message' => 'Error: ' . $e->getMessage()]);
