@@ -1,11 +1,5 @@
 <?php
 session_start();
-var_dump($_SESSION); 
-
-if (!isset($_SESSION['userID'])) {
-    echo json_encode(['success' => false, 'message' => 'User not logged in']);
-    exit();
-}
 ?>
 
 <!DOCTYPE html>
@@ -14,13 +8,20 @@ if (!isset($_SESSION['userID'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Survey</title>
-    <link rel="stylesheet" type="text/css" href="css/survey-style.css">
+    <link rel="stylesheet" type="text/css" href="css/survey-style.css?v=1.1">
 </head>
 <body>
+    <div class="header-container">
+        <button class="back-to-home"><</button>
+        <span id="logo">surveytes</span>
+        <button id="submit-btn" style="display:none;" onclick="submitSurvey()">Submit</button>
+    </div>
+
     <div class="container">
         <div id="progress-container">
             <div id="progress-bar"></div>
             <span id="progress-percentage"></span>
+
         </div>
         
         <?php
@@ -72,6 +73,7 @@ if (!isset($_SESSION['userID'])) {
             }
 
             echo "<div id='question-container'>";
+            echo "<br>";
             foreach ($questions as $questionID => $question) {
                 echo "<div class='question' data-question-id='{$questionID}'>";
                 echo "<h4 class='question-text'>{$question['questionText']}</h4>";
@@ -95,8 +97,8 @@ if (!isset($_SESSION['userID'])) {
         ?>
         
         <div id="pagination-controls">
-            <button onclick="prevPage()" id="prev-btn" disabled>Previous</button>
-            <button onclick="nextPage()" id="next-btn">Next</button>
+            <button onclick="prevPage()" id="prev-btn" disabled><</button>
+            <button onclick="nextPage()" id="next-btn">></button>
         </div>
     </div>
 
