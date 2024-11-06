@@ -37,12 +37,12 @@ $conn->close();
 
         @font-face {
             font-family: 'Gulf';
-            src: url('/WeBloom-Team5/assets/GulfsDisplay-NormalItalic.ttf') format('truetype');
+            src: url('..\\assets\\GulfsDisplay-NormalItalic.ttf') format('truetype');
         }
 
         @font-face {
             font-family: 'Agrandir';
-            src: url('/WeBloom-Team5/assets/Agrandir-Regular.otf') format('truetype');
+            src: url("..\\assets\\Agrandir-Regular.otf") format('opentype');
         }
         header {
             display: flex;
@@ -243,8 +243,8 @@ $conn->close();
 
         .box-title {
             position: absolute;
-            top: 65%; 
-            left: 10px; 
+            top: 60%; 
+            left: 8px; 
             font-size: 18px;
             font-weight: bold;
             text-align: left;
@@ -288,13 +288,13 @@ $conn->close();
     <div class="search-container">
         <input type="text" class="search-input" placeholder="Search...">
         <div class="search-icon">
-            <img src="Search.png" alt="Search Icon">
+            <img src="..\assets\images\search-icon.png" alt="Search Icon">
         </div>
         <button class="erase-button">
-            <img src="Close.png" alt="Erase Icon">
+            <img src="..\assets\images\cancel-icon.png" alt="Erase Icon">
         </button>
         <button class="filter-button">
-            <img src="Filter.png" alt="Filter Icon">
+            <img src="..\assets\images\filter-icon.png" alt="Filter Icon">
         </button>
         <div class="dropdown-menu" id="dropdown-menu">
             <!-- Dropdown items will be populated here -->
