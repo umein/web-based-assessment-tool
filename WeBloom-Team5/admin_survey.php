@@ -34,6 +34,16 @@ $conn->close();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Questionnaires</title>
     <style>
+
+        @font-face {
+            font-family: 'Gulf';
+            src: url('/WeBloom-Team5/assets/GulfsDisplay-NormalItalic.ttf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'Agrandir';
+            src: url('/WeBloom-Team5/assets/Agrandir-Regular.otf') format('truetype');
+        }
         header {
             display: flex;
             justify-content: space-between;
