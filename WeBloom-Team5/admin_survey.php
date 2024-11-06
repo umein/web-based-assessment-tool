@@ -228,23 +228,42 @@ $conn->close();
         }
 
         .box {
-            background-color: #ffffff;
+            background: #ffffff; 
             border: 3px solid #000000;
             padding: 20px;
             text-align: center;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-
             position: relative;
-            height: 150px; 
+            height: 150px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            transition: transform 0.3s ease, background 0.3s ease; 
+        }
+
+        .box:hover {
+            transform: translateY(-10px); 
+            background: linear-gradient(45deg, #EFA9FA, #8984e7, #EFA9FA);
+            background-size: 400% 400%;
+            animation: gradientMove 3s ease infinite; 
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
         }
 
         .box-title {
             position: absolute;
-            top: 60%; 
-            left: 8px; 
+            top: 60%;
+            left: 8px;
             font-size: 18px;
             font-weight: bold;
             text-align: left;
@@ -253,8 +272,8 @@ $conn->close();
 
         .capsule {
             position: absolute;
-            bottom: -8%; 
-            right: 10px; 
+            bottom: -8%;
+            right: 10px;
             padding: 8px 16px;
             background-color: #EFA9FA;
             color: #000000;
@@ -264,6 +283,7 @@ $conn->close();
             font-family: Agrandir;
             border: 2px solid #000000;
         }
+
 
     </style>
 </head>
