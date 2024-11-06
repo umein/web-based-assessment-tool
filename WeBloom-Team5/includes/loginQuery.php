@@ -17,29 +17,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION['username'] = $user['username'];
             $_SESSION['userID'] = $user['userID'];
             $_SESSION['role'] = $user['role'];
-
+        
+            if ($user['role'] === 'Admin') {
+                header("Location: ../Admin.php");
+                die();
+            }
+        
             $studentQuery = "SELECT * FROM students WHERE userID = ?";
             $studentStmt = $pdo->prepare($studentQuery);
             $studentStmt->execute([$user['userID']]);
             $student = $studentStmt->fetch(PDO::FETCH_ASSOC);
-
+        
             if ($student) {
                 $_SESSION['studentID'] = $student['studentID'];
                 $_SESSION['programID'] = $student['programID'];
+                header("Location: ../Student.php");
+                die();
             } else {
                 echo "No program assigned for this student.";
                 die();
             }
-
-            if ($user['role'] === 'Admin') {
-                header("Location: ../Admin.php");
-            } else {
-                header("Location: ../Student.php");
-            }
-            die();
-        } else {
-            header("Location: ../Login.php?error=invalidcredentials");
-            die();
         }
 
         $pdo = null;
