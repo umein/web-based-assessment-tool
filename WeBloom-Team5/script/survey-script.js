@@ -1,3 +1,4 @@
+
 const questionsPerPage = 3;
 let currentPage = 1;
 const selectedChoices = new Array(questions.length).fill(null);
@@ -92,10 +93,37 @@ function prevPage() {
 }
 
 function submitSurvey() {
-    const selectedAnswers = selectedChoices.map((choice, index) => {
-        return `Question ${index + 1}: ${choice ? choice : 'No answer selected'}`;
-    }).join('\n');
-
-    alert('Survey submitted!\n\n' + selectedAnswers);
+    const answers = selectedChoices.map((choice, index) => {
+        return { questionID: questions[index].questionID, answer: choice };
+    });
+    console.log(JSON.stringify({
+        questionnaireID: questionnaireID,
+        studentID: studentID,
+        answers: selectedChoices.map((choice, index) => {
+            return { questionID: questions[index].questionID, answer: choice };
+        })
+    }));
+    fetch('submitSurvey.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            questionnaireID: questionnaireID,
+            studentID: studentID,
+            answers: answers
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert("Survey submitted successfully!");
+            window.location.href = "Student.php";
+        } else {
+            alert("Error submitting survey: " + data.message);
+        }
+    })
+    .catch(error => console.error('Error:', error));
 }
+
 displayQuestions(currentPage);
