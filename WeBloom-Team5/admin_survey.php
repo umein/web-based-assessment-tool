@@ -33,7 +33,6 @@ $conn->close();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Questionnaires</title>
-    <link rel="stylesheet" href="C:\wamp64\www\Surveytes\index.css"> 
     <style>
 
         header {
