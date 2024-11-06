@@ -28,7 +28,7 @@ header {
 }
 
 #title {
-    color: #d6b4fc;
+    color: #EFA9FA;
 }
 
 .nav {
@@ -52,7 +52,7 @@ header {
 }
 
 .nav a:hover {
-    background-color: #d6b4fc;
+    background-color: #EFA9FA;
     color: black;
     border-radius: 50px;
     padding: 5px 15px;

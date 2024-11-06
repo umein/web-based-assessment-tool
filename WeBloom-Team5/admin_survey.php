@@ -1,5 +1,4 @@
 <?php
-// Include the database connection file
 include 'includes/dbcon.php';
 
 $sql = "
@@ -10,7 +9,6 @@ $sql = "
 ";
 
 try {
-    // Prepare and execute the SQL statement
     $stmt = $pdo->prepare($sql);
     $stmt->execute();
     
@@ -25,7 +23,6 @@ try {
     echo "Query Failed: " . $e->getMessage();
 }
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">
