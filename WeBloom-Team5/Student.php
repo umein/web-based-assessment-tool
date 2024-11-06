@@ -1,6 +1,11 @@
 <?php
 session_start();
 var_dump($_SESSION); 
+
+if (!isset($_SESSION['programID'])) {
+    echo "<p>Please log in to view surveys.</p>";
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -45,11 +50,10 @@ var_dump($_SESSION);
             $programID = $_SESSION['programID'];
 
             $countQuery = "SELECT COUNT(DISTINCT title) as total 
-                FROM questions q
-                JOIN questionnaires qq ON q.questionID = qq.questionID
-                WHERE qq.programID = 300
-                AND qq.evalautionPeriod = 'AY 2022-2023 First Semester'
-                AND qq.publicationStatus = 'Published'";
+                FROM questionnaires 
+                WHERE programID = :programID 
+                AND evalautionPeriod = 'AY 2022-2023 First Semester' 
+                AND publicationStatus = 'Published'";
             $countStmt = $pdo->prepare($countQuery);
             $countStmt->execute(['programID' => $programID]);
             $totalQuestionnaires = $countStmt->fetch(PDO::FETCH_ASSOC)['total'];
@@ -57,14 +61,13 @@ var_dump($_SESSION);
             $cardsPerPage = 6; 
             $totalPages = ceil($totalQuestionnaires / $cardsPerPage); 
 
-            $query = "SELECT q.questionID, q.questionText
-                FROM questions q
-                JOIN questionnaires qq ON q.questionID = qq.questionID
-                WHERE qq.programID = 300
-                AND qq.evalautionPeriod = 'AY 2022-2023 First Semester'
-                AND qq.publicationStatus = 'Published'
+            $query = "SELECT questionnaireID, title, MAX(datePublished) as datePublished 
+                FROM questionnaires 
+                WHERE programID = :programID 
+                AND evalautionPeriod = 'AY 2022-2023 First Semester' 
+                AND publicationStatus = 'Published' 
                 GROUP BY title";
-            
+                
             $stmt = $pdo->prepare($query);
             $stmt->execute(['programID' => $programID]);
             $cardIndex = 0;
