@@ -85,11 +85,11 @@ $conn->close();
     <main>
         <div class="search-container">
             <div class="search-icon">
-                <img src="assets/images/search-icon.png" alt="Search Icon">
+                <img src="res/imgs/search-icon.png" alt="Search Icon">
             </div>    
             <input type="text" class="search-input" placeholder="Search...">
             <button class="filter-button">
-                <img src="assets/images/filter-icon.png" alt="Filter Icon">
+                <img src="res/imgs/filter-icon.png" alt="Filter Icon">
             </button>
         </div>
 
