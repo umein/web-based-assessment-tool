@@ -11,7 +11,7 @@
 <body>
 <header>
         <div class="left-section">
-            <img id="go-back" src="assets/images/less-than-icon.png" alt="go back icon">
+            <img id="go-back" src="res/imgs/less-than-icon.png" alt="go back icon">
             <p><span id="title">sur</span>v<span id="title">e</span>ytes</p>
         </div>
         <div class="right-section">
@@ -20,7 +20,7 @@
                 <p id="questionnaire-number">98651</p>
             </div>
             <button id="publish-button">PUBLISH</button>
-            <img id="edit" src="assets/images/edit-icon.png" alt="edit or cancel button" class="icon" onclick="toggleIcons()">
+            <img id="edit" src="res/imgs/edit-icon.png" alt="edit or cancel button" class="icon" onclick="toggleIcons()">
         </div>
         <script src="script/add_Questions.js" defer></script>
     </header>
@@ -49,7 +49,7 @@
 
             <div class="second-bottom-container">
                 <p class="category-placeholder">I. lorem ipsum dolor sit amet</p>
-                <img id="garbage" src="assets/images/garbage-icon.png" alt="garbage bin">
+                <img id="garbage" src="res/imgs/garbage-icon.png" alt="garbage bin">
                 <button id="add-button">+ Add Question</button>
                 <hr>
             </div>

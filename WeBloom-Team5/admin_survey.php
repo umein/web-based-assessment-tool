@@ -53,13 +53,13 @@ try {
     <div class="search-container">
         <input type="text" class="search-input" placeholder="Search...">
         <div class="search-icon">
-            <img src="..\assets\images\search-icon.png" alt="Search Icon">
+            <img src="..\res\imgs\search-icon.png" alt="Search Icon">
         </div>
         <button class="erase-button">
-            <img src="..\assets\images\cancel-icon.png" alt="Erase Icon">
+            <img src="..\res\imgs\cancel-icon.png" alt="Erase Icon">
         </button>
         <button class="filter-button">
-            <img src="..\assets\images\filter-icon.png" alt="Filter Icon">
+            <img src="..\res\imgs\filter-icon.png" alt="Filter Icon">
         </button>
         <div class="dropdown-menu" id="dropdown-menu">
             <!-- Dropdown items will be populated here -->

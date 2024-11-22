@@ -8,12 +8,12 @@
     <style>
         @font-face {
             font-family: 'Gulf';
-            src: url('/WeBloom-Team5/assets/GulfsDisplay-NormalItalic.ttf') format('truetype');
+            src: url('/WeBloom-Team5/res/fonts/GulfsDisplay-NormalItalic.ttf') format('truetype');
         }
 
         @font-face {
             font-family: 'Agrandir';
-            src: url('/WeBloom-Team5/assets/Agrandir-Regular.otf') format('truetype');
+            src: url('/WeBloom-Team5/res/fonts/Agrandir-Regular.otf') format('truetype');
         }
 
         body {

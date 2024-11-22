@@ -13,7 +13,7 @@ session_start();
 <header></header>
 <main>
     <div class="login-container">
-        <img src="assets/images/login_logo.png" alt="Login logo" class="login-logo">
+        <img src="res/imgs/login_logo.png" alt="Login logo" class="login-logo">
         <form action="includes/loginQuery.php" method="post">
             <input type="text" name="username" placeholder="Username" required>
             <input type="password" name="password" placeholder="Password" required>
@@ -30,7 +30,7 @@ session_start();
         </div>
     </div>
     <div class="login-image">
-        <img src="assets/images/login_image.png" alt="Login Image">
+        <img src="res/imgs/login_image.png" alt="Login Image">
     </div>
 </main>  
 <footer></footer>  

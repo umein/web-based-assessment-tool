@@ -1,11 +1,11 @@
 @font-face {
     font-family: 'Gulf';
-    src: url('..\\assets\\GulfsDisplay-NormalItalic.ttf') format('truetype');
+    src: url('..\\fonts\\GulfsDisplay-NormalItalic.ttf') format('truetype');
 }
 
 @font-face {
     font-family: 'Agrandir';
-    src: url("..\\assets\\Agrandir-Regular.otf") format('opentype');
+    src: url("..\\fonts\\Agrandir-Regular.otf") format('opentype');
 }
 header {
     display: flex;
