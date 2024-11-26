@@ -8,7 +8,7 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Survey</title>
-    <link rel="stylesheet" type="text/css" href="css/survey-style.css?v=1.1">
+    <link rel="stylesheet" type="text/css" href="assets/css/survey-style.css?v=1.1">
 </head>
 <body>
     <div class="header-container">
@@ -25,7 +25,7 @@ session_start();
         </div>
         
         <?php
-        require_once '../WeBloom-Team5/includes/dbcon.php';
+        require_once 'backend/dbcon.php';
 
         if (!isset($_GET['id']) || empty($_GET['id'])) {
             echo "<p>Error: No questionnaire ID provided.</p>";
@@ -110,6 +110,6 @@ session_start();
         const studentID = <?php echo isset($_SESSION['userID']) ? $_SESSION['userID'] : 'null'; ?>;
     </script>
     
-    <script src="script/survey-script.js"></script>
+    <script src="js/student/survey-script.js"></script>
 </body>
 </html>

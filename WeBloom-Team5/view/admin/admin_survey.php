@@ -1,5 +1,5 @@
 <?php
-include 'includes/dbcon.php';
+include 'backend/dbcon.php';
 
 $sql = "
     SELECT DISTINCT questionnaires.title, programs.programName, programs.programID
@@ -30,7 +30,7 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Questionnaires</title>
-    <link rel="stylesheet" href="../css/admin_survey.css">
+    <link rel="stylesheet" href="assets/css/admin_survey.css">
 </head>
 <header>
     <div class="left-section">
@@ -53,13 +53,13 @@ try {
     <div class="search-container">
         <input type="text" class="search-input" placeholder="Search...">
         <div class="search-icon">
-            <img src="..\res\imgs\search-icon.png" alt="Search Icon">
+            <img src="assets\imgs\search-icon.png" alt="Search Icon">
         </div>
         <button class="erase-button">
-            <img src="..\res\imgs\cancel-icon.png" alt="Erase Icon">
+            <img src="assets\imgs\cancel-icon.png" alt="Erase Icon">
         </button>
         <button class="filter-button">
-            <img src="..\res\imgs\filter-icon.png" alt="Filter Icon">
+            <img src="assets\imgs\filter-icon.png" alt="Filter Icon">
         </button>
         <div class="dropdown-menu" id="dropdown-menu">
             <!-- Dropdown items will be populated here -->
