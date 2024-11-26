@@ -7,14 +7,14 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Form</title>
-    <link rel="stylesheet" type="text/css" href="assets/css/login-style.css?v=1.1">
+    <link rel="stylesheet" type="text/css" href="assets/css/login-style.css">
 </head>
 <body>
 <header></header>
 <main>
     <div class="login-container">
         <img src="assets/imgs/login_logo.png" alt="Login logo" class="login-logo">
-        <form action="backend/loginQuery.php" method="post">
+        <form action="backend/php/loginQuery.php" method="post">
             <input type="text" name="username" placeholder="Username" required>
             <input type="password" name="password" placeholder="Password" required>
             <input type="submit" value="Sign In">

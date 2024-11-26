@@ -3,9 +3,9 @@ function toggleIcons() {
     var editIcon = document.getElementById("edit");
 
     if (editIcon.src.endsWith("edit-icon.png")) {
-        editIcon.src = "assets/imgs/cancel-icon.png";
+        editIcon.src = "../../assets/imgs/cancel-icon.png";
     } else {
-        editIcon.src = "assets/imgs/edit-icon.png";
+        editIcon.src = "../../assets/imgs/edit-icon.png";
     }
 }
 
@@ -23,7 +23,7 @@ function addNewSection() {
     newSection.classList.add('second-bottom-container');
     newSection.innerHTML = `
 <p class="category-placeholder">I. New section added dynamically</p>
-<img id="garbage" src="res/imgs/garbage-icon.png" alt="garbage bin">
+<img id="garbage" src="../../assets/imgs/garbage-icon.png" alt="garbage bin">
 <button id="add-button">+ Add Question</button>
 <hr>
 `;

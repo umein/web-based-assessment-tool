@@ -110,13 +110,13 @@ function submitSurvey() {
         console.log(`Answer: ${answer}`);
         return { answer: answer };
     });
-    console.log(JSON.stringify({
+    console.log("Sending data: ", JSON.stringify({
         questionnaireID: questionnaireID,
         studentID: studentID,
         answers: answers
     }));
 
-    fetch('submitSurvey.php', {
+    fetch('../../backend/php/student/submitSurvey.php', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -129,9 +129,10 @@ function submitSurvey() {
     })
     .then(response => response.json())
     .then(data => {
+        console.log("Server Response:", data); 
         if (data.success) {
             alert("Survey submitted successfully!");
-            window.location.href = "Student.php";
+            window.location.href = "../../view/student/Student.php";
         } else {
             alert("Error submitting survey: " + data.message);
         }

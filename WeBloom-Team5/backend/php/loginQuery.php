@@ -6,7 +6,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $pwd = $_POST["password"];
 
     try {
-        require_once "dbcon.php";
+        require_once "../../backend/php/dbcon.php";
 
         $query = "SELECT * FROM users WHERE username = ? AND pass = ?";
         $stmt = $pdo->prepare($query);
@@ -19,7 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION['role'] = $user['role'];
         
             if ($user['role'] === 'Admin') {
-                header("Location: ../../Admin.php");
+                header("Location: ../../view/admin/Admin.php");
                 die();
             }
         

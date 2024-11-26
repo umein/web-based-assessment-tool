@@ -7,7 +7,7 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>surveytes</title>
-    <link rel="stylesheet" type="text/css" href="assets/css/studstyles.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/studstyles.css">
 </head>
 <body>
 <header>
@@ -40,7 +40,7 @@ session_start();
         </div>
         <div class="survey-card-container" id="surveyCardContainer">
         <?php
-        require_once 'backend/dbcon.php';
+        require_once '../../backend/php/dbcon.php';
         try {
             if (!isset($_SESSION['programID'])) {
                 echo "<p>Please log in to view surveys.</p>";
@@ -83,7 +83,7 @@ session_start();
                     echo "<a href='survey.php?id={$questionnaireId}'>"; 
                     echo "<h3>{$title}</h3>";
                     echo "<p style='color: gray; position: absolute; bottom: 20px; left: 20px;'><small>Published on: {$datePublished}</small></p>";
-                    echo "<img src='assets/imgs/arrow.png' alt='Arrow' class='card-arrow'>";
+                    echo "<img src='../../assets/imgs/arrow.png' alt='Arrow' class='card-arrow'>";
                     echo "</a></div>";
                     $cardIndex++;
                 }
@@ -145,6 +145,6 @@ session_start();
     </div>
 </footer>
 
-<script src="js/student/script.js"></script>
+<script src="../../assets/js/student/script.js"></script>
 </body>
 </html>

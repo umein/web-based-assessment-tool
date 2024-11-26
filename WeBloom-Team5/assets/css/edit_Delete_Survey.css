@@ -1,13 +1,13 @@
 @font-face {
     font-family: 'agrandir';
-    src: url('../res/fonts/Agrandir-Regular.otf') format('truetype');
+    src: url('../../assets/fonts/Agrandir-Regular.otf') format('truetype');
     font-style: normal;
     font-weight: normal;
 }
 
 @font-face {
     font-family: 'gulfsdisplay';
-    src: url('../res/fonts/GulfsDisplay-Normal.ttf') format('truetype');
+    src: url('../../assets/fonts/GulfsDisplay-Normal.ttf') format('truetype');
     font-style: normal;
     font-weight: normal;
 }
