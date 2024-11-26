@@ -8,14 +8,14 @@
 
 @font-face {
     font-family: 'agrandir';
-    src: url('../res/fonts/Agrandir-Regular.otf') format('truetype');
+    src: url('../../assets/fonts/Agrandir-Regular.otf') format('truetype');
     font-style: normal;
     font-weight: normal;
 }
 
 @font-face {
     font-family: 'gulfsdisplay';
-    src: url('../res/fonts/GulfsDisplay-Normal.ttf') format('truetype');
+    src: url('../../assets/fonts/GulfsDisplay-Normal.ttf') format('truetype');
     font-style: normal;
     font-weight: normal;
 }
@@ -66,7 +66,7 @@ body {
     display: inline-block;
     border: none;
     border-radius: 50%; 
-    background-image: url('../res/imgs/acc-icon.png');
+    background-image: url('../../assets/imgs/acc-icon.png');
     background-repeat: no-repeat;
     background-position: center;
     background-size: 1.5rem;

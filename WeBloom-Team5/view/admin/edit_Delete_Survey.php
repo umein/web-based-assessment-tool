@@ -63,7 +63,7 @@ $conn->close();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Edit / Delete</title>
-    <link rel="stylesheet" type="text/css" href="assets/css/edit_Delete_Survey.css">
+    <link rel="stylesheet" type="text/css" href="../../assets/css/edit_Delete_Survey.css">
 </head>
 
 <body>
@@ -85,11 +85,11 @@ $conn->close();
     <main>
         <div class="search-container">
             <div class="search-icon">
-                <img src="assets/imgs/search-icon.png" alt="Search Icon">
+                <img src="../../assets/imgs/search-icon.png" alt="Search Icon">
             </div>    
             <input type="text" class="search-input" placeholder="Search...">
             <button class="filter-button">
-                <img src="assets/imgs/filter-icon.png" alt="Filter Icon">
+                <img src="../../assets/imgs/filter-icon.png" alt="Filter Icon">
             </button>
         </div>
 

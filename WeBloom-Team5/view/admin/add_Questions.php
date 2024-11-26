@@ -5,13 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Add Questions</title>
-    <link rel="stylesheet" href="assets/css/add_Questions.css">
+    <link rel="stylesheet" href="../../assets/css/add_Questions.css">
 </head>
 
 <body>
 <header>
         <div class="left-section">
-            <img id="go-back" src="assets/imgs/less-than-icon.png" alt="go back icon">
+            <img id="go-back" src="../../assets/imgs/less-than-icon.png" alt="go back icon">
             <p><span id="title">sur</span>v<span id="title">e</span>ytes</p>
         </div>
         <div class="right-section">
@@ -20,9 +20,9 @@
                 <p id="questionnaire-number">98651</p>
             </div>
             <button id="publish-button">PUBLISH</button>
-            <img id="edit" src="assets/imgs/edit-icon.png" alt="edit or cancel button" class="icon" onclick="toggleIcons()">
+            <img id="edit" src="../../assets/imgs/edit-icon.png" alt="edit or cancel button" class="icon" onclick="toggleIcons()">
         </div>
-        <script src="js/admin/add_Questions.js" defer></script>
+        <script src="../../assets/js/admin/add_Questions.js" defer></script>
     </header>
 
     <main>
@@ -49,7 +49,7 @@
 
             <div class="second-bottom-container">
                 <p class="category-placeholder">I. lorem ipsum dolor sit amet</p>
-                <img id="garbage" src="assets/imgs/garbage-icon.png" alt="garbage bin">
+                <img id="garbage" src="../../assets/imgs/garbage-icon.png" alt="garbage bin">
                 <button id="add-button">+ Add Question</button>
                 <hr>
             </div>
