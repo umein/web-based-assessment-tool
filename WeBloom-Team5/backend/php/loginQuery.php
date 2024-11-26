@@ -19,7 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION['role'] = $user['role'];
         
             if ($user['role'] === 'Admin') {
-                header("Location: ../Admin.php");
+                header("Location: ../../Admin.php");
                 die();
             }
         
@@ -31,7 +31,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             if ($student) {
                 $_SESSION['studentID'] = $student['studentID'];
                 $_SESSION['programID'] = $student['programID'];
-                header("Location: ../Student.php");
+                header("Location: ../../view/student/Student.php");
                 die();
             } else {
                 echo "No program assigned for this student.";

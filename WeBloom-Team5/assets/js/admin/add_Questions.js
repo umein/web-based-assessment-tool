@@ -3,9 +3,9 @@ function toggleIcons() {
     var editIcon = document.getElementById("edit");
 
     if (editIcon.src.endsWith("edit-icon.png")) {
-        editIcon.src = "res/imgs/cancel-icon.png";
+        editIcon.src = "assets/imgs/cancel-icon.png";
     } else {
-        editIcon.src = "res/imgs/edit-icon.png";
+        editIcon.src = "assets/imgs/edit-icon.png";
     }
 }
 
