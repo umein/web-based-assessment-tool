@@ -2,7 +2,7 @@
 session_start();
 header('Content-Type: application/json');
 
-require_once '../../shared/dbcon.php';
+require_once '../../backend/php/dbcon.php';
 
 $data = json_decode(file_get_contents('php://input'), true);
 
@@ -60,4 +60,3 @@ try {
 } catch (PDOException $e) {
     echo json_encode(['success' => false, 'message' => 'Error: ' . $e->getMessage()]);
 }
-?>
