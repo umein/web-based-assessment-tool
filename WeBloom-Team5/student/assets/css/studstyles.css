@@ -1,0 +1,577 @@
+/* General */ 
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+@font-face {
+    font-family: 'agrandir';
+    src: url('../../shared/assets/fonts/Agrandir-Regular.otf') format('truetype');
+    font-style: normal;
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: 'gulfsdisplay';
+    src: url('../../../../fonts/GulfsDisplay-Normal.ttf') format('truetype');
+    font-style: normal;
+    font-weight: normal;
+}
+
+
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh; 
+    overflow-y:auto; 
+}
+
+::-webkit-scrollbar {
+    display: none; 
+}
+
+
+/* Navbar */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 4rem;
+    background-color: #000000;
+    /* border-bottom: solid;
+    border-width: 1px;
+    bor
+    der-color: #f4f4f4; */
+}
+
+.logo a {
+    font-size: 1.5rem;
+    color: #fbfaf8; 
+    text-decoration: none;
+    margin-right: auto; 
+    font-family: gulfsdisplay;
+    font-style: italic;
+}
+
+.account-btn {
+    margin-left: auto; 
+}
+
+.account-btn .btn {
+    width: 2rem;
+    height: 2rem;
+    display: inline-block;
+    border: none;
+    border-radius: 50%; 
+    background-image: url('../imgs/acc-icon.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 1.5rem;
+}
+
+
+/* Main */
+
+.welcome-container {
+    height: 100vh;
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    background-color: #000000;
+    border-bottom-left-radius: 25px; 
+    border-bottom-right-radius: 25px;
+}
+
+.welcome-container h1, .welcome-container p {
+    font-family: agrandir;
+    color: #ccc;
+    margin: 0 20px; 
+}
+
+.welcome-container h1 {
+    font-size: 10rem;
+}
+
+.welcome-container p {
+    margin: 10%;
+    font-size: 5rem;
+    margin-top: 20px; 
+    text-align: center;
+}
+
+.highlight {
+    color: #efa9fa; 
+}
+
+.highlight-bg {
+    background-color: #efa9fa;
+    color: #000; 
+}
+/*-----*/
+.orb-container {
+    position: absolute;
+    width: 100%;
+    height: 110vh;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.8;
+    transition: transform 0.23s ease; 
+    filter: blur(50px);
+    overflow: hidden;
+}
+
+.no-results-message {
+    font-family: gulfsdisplay;
+    text-align: center;
+    color: #000;
+    font-size: 2rem;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    width: 100%
+}
+
+.search-bar-container {
+    text-align: left;
+    position: absolute;
+    width: auto;
+    top: 28%; 
+    left: 15%; 
+    right: 15%;
+    display: flex; 
+    flex-direction: row; 
+    align-items: center; 
+    height: 4.5vh; 
+}
+
+.search-bar {
+    font-family: agrandir;
+    width: 63vw;
+    padding: 10px; 
+    font-size: 16px;
+    border: 2px solid #000; 
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0.9);
+    color: white;
+    height: 100%; 
+}
+
+.search-btn {
+    padding: 11px 20px; 
+    font-size: 16px;
+    border: 2px solid #000; 
+    background-color: #efa9fa;
+    color: #000;
+    border-radius: 4px;
+    cursor: pointer;
+    height: 100%; 
+}
+
+.search-btn:hover {
+    background-color: #400d64;
+    color: #ccc;
+}
+
+.survey-container {
+    height: 110vh;
+    flex-grow: 1; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    background-color: transparent;
+    z-index: 2;
+    position: relative;
+}
+
+.surveyh-container {
+    position: absolute; 
+    top: 8%; 
+    left: 15%; 
+    right: 15%;
+    display: flex; 
+    flex-direction: row; 
+    align-items: center; 
+}
+
+.surveyh-container h1 {
+    font-family: agrandir;
+    font-style: bold;
+    font-size: 7rem;
+    margin-right: 20rem; 
+}
+
+.surveyh-container h2 {
+    font-family: agrandir;
+    font-size: 1.5rem;
+}
+
+.survey-card-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    grid-template-rows: repeat(3, auto); 
+    grid-gap: 20px; 
+    width: 80%; 
+    position: absolute; 
+    top: 38%; 
+    left: 50%; 
+    transform: translateX(-50%); 
+}
+
+.survey-card {
+    background-color: #f4f4f4;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    border-color: #000000;
+    border-width: 3px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    height: 15vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.survey-card:hover {
+    background-color:#efa9fa; 
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); 
+}
+
+.survey-card-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    color: inherit;
+}
+
+.survey-card a {
+    text-decoration: none; 
+    color: #000; 
+    flex-grow: 1; 
+}
+
+.survey-card a:hover {
+    color: #000000; 
+    /* text-decoration: underline;  */
+}
+
+.survey-card h3 {
+    font-size: 1.3rem;
+    font-family: agrandir;
+    margin-bottom: auto;
+    /* transition: transform 0.3s, color 0.3s; */
+}
+
+/* .survey-card:hover h3{
+    transform: scale(1.1); 
+    color: #000; 
+} */
+
+.survey-card p {
+    font-family: agrandir;
+    font-size: 1rem;
+    align-self: flex-start; 
+    margin-top: auto; 
+}
+
+.card-arrow {
+    width: 30px; 
+    height: 30px;
+    position: absolute; 
+    bottom: 20px; 
+    right: 20px; 
+    transition: transform 0.3s; 
+}
+
+
+.cardnav-buttons {
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    top: 88%; 
+    left: 75%;
+    position: absolute; 
+}
+
+.arrow { 
+    background-color: #fff; 
+    border: 2px solid #ccc; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    font-size: 1rem; 
+    margin: 0 5px; 
+    padding: 10px 20px; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    font-family: agrandir;
+    width: 6vw;
+    position: relative;
+}
+
+.arrow:hover {
+    background-color: #f0f0f0; 
+    border-color: #efa9fa; 
+    transform: scale(1.05); 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+}
+
+.page-counter {
+    font-family: golfdisplay;
+    font-size: 2.2rem;
+    color: #000;
+    position: absolute;
+    top: 88%;
+    left: 13%;
+}
+
+/*-----*/
+.feedback-cntr {
+    height: 110vh;
+    flex-grow: 1; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    background-color: #000000;
+    border-top-left-radius: 25px; 
+    border-top-right-radius: 25px;
+    position: relative;
+}
+
+.feedback-cntr h1{
+    position: absolute;
+    font-family: agrandir;
+    color: #ccc;
+    margin: 0 20px; 
+    font-size: 4rem;
+    text-align: center;
+    top: 13%;
+    margin-left: 10%;
+    margin-right: 10%;
+}
+
+hr {
+    border: none;
+    height: 2px; 
+    width: 20vw;
+    background-color: #ccc; 
+    margin: 20px 0; 
+    top: 35%;
+    position: absolute;
+}
+
+.feedback-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 250px;
+    background-color: #000; 
+    color: #fff; 
+    padding: 20px; 
+    border-radius: 10px; 
+    width: 90%;
+}
+
+.feedback-form textarea {
+    font-family: agrandir;
+    width: 80%;
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    resize: vertical;  
+    margin-bottom: 15px;
+    color: #fff; 
+    background-color: #000; 
+    height: 30vh;
+}
+
+.feedback-form .submit-btn {
+    padding: 10px 20px;
+    background-color: #ccc;
+    color: #000;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.submit-btn {
+    margin-top: 2%;
+    margin-left: 60%;
+}
+
+.feedback-form .submit-btn:hover {
+    background-color: #efa9fa;
+}
+
+
+/* Footer*/
+.footer-cntr {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #efa9fa; 
+    padding: 20px; 
+    box-sizing: border-box; 
+    overflow: hidden;
+    margin-top: -5%; 
+    border-top-left-radius: 25px; 
+    border-top-right-radius: 25px;
+    position: relative;
+}
+
+.footer-cntr h1 {
+    font-family: gulfsdisplay;
+    /* font-style: italic; */
+    font-size: 17vw;
+    margin-top: 12%;
+    margin-bottom: -10%;
+    text-align: end;
+}
+
+.footer-cntr h2 {
+    font-family: agrandir;
+    font-style: bold;
+    font-size: 2rem;
+    top: 25%;
+    left: 15%;
+    position: absolute;
+}
+
+table {
+    border-collapse: collapse; 
+    position: absolute;
+    top: 18%;
+    right: 15%;
+    font-family: agrandir;
+}
+
+th, td {
+    font-size: 1.5rem;
+    font-style: normal;
+    border: 1px solid transparent; 
+    padding: 4.5px 20px; 
+    text-align: left;
+}
+
+th {
+    font-size: .8rem;
+    opacity: 0.3;
+    padding: 13px 20px;
+}
+
+.footer-btn {
+    font-family: agrandir;
+    font-size: 1.5rem;
+    font-style: normal;
+    border: 1px solid transparent;
+    text-align: left;
+    background: none;
+    border: none;
+    color: #000;
+    cursor: pointer;
+    text-decoration: none;
+    position: relative; 
+}
+
+.footer-btn::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px; 
+    background-color: #000; 
+    transition: width 0.3s ease; 
+}
+
+.footer-btn:hover::after {
+    width: 100%;
+}
+
+/* Media Query*/
+/* @media (max-width: 960px) {
+    .navbar {
+        padding: 1rem 2rem; 
+    }
+
+    .logo a {
+        font-size: 1.2rem;
+    }
+
+    .welcoming-msg {
+        font-size: 5rem;
+        margin-left: 10%;
+        margin-right: 10%;
+    }
+
+    .welcoming-text {
+        font-size: 2rem;
+        margin-left: 10%;
+        margin-right: 10%;
+    }
+
+    .survey-container {
+        height: 100vh;
+    }
+
+    .survey-container h1 {
+        font-size: 6vw;
+        margin-top: -20%;
+        margin-left: -30%;
+    }
+    
+
+    .survey-container h2 {
+        font-size: 0.9vw; 
+        margin-top: -20%;
+        margin-left: 30%;
+        margin-right: 5%;
+    }
+
+    .survey-card-container {
+        grid-template-columns: 1fr; 
+        grid-gap: 15px;
+        margin-top: 5%;
+    }
+
+    .cardnav-buttons {
+        margin-top: 25%;
+        margin-left: 50%;
+    }
+
+    .footer-cntr h1 {
+        font-size: 12vw;
+        margin-top: 10%;
+    }
+
+    .footer-cntr h2 {
+        font-size: 1.2vw;
+        margin-left: -40%;
+    }
+
+    table {
+        margin-top: -10%;
+        margin-left: 25%;
+    }
+
+    th, td {
+        font-size: 0.8vw;
+        padding: 3px 30px;
+    }
+} */
