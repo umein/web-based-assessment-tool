@@ -1,5 +1,4 @@
 <?php
-session_start();
 require_once '../../shared/dbcon.php';
 try {
     if (!isset($_SESSION['programID'])) {
@@ -36,6 +35,7 @@ try {
     $stmt->bindParam(':offset', $offset, PDO::PARAM_INT);  
     $stmt->execute(); 
     $cardIndex = 0; 
+    
     if ($stmt->rowCount() > 0) {
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
             $questionnaireId = isset($row['questionnaireID']) ? htmlspecialchars($row['questionnaireID']) : ''; 
