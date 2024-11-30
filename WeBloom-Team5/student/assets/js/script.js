@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Fetch survey data from the server
 const fetchSurveys = () => {
-    fetch('../../client/backend/php/getSurvey.php')
+    fetch('../../backend/php/getSurvey.php')
         .then(response => response.json())
         .then(data => {
             surveyData = data;
