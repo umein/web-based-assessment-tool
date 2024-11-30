@@ -2,6 +2,10 @@ const questionsPerPage = 3;
 let currentPage = 1;
 const selectedChoices = new Array(questions.length).fill(null);
 
+function getStorageKey(key) {
+    return `${questionnaireID}_${key}`;
+}
+
 function displayQuestions(page) {
     const start = (page - 1) * questionsPerPage;
     const end = start + questionsPerPage;
@@ -11,7 +15,7 @@ function displayQuestions(page) {
     questions.slice(start, end).forEach((q, index) => {
         const questionDiv = document.createElement('div');
         questionDiv.classList.add('question');
-        
+
         const questionText = document.createElement('p');
         questionText.classList.add('question-text');
         questionText.innerText = q.questionText;
@@ -34,6 +38,7 @@ function displayQuestions(page) {
             choiceInput.addEventListener('change', () => {
                 selectedChoices[start + index] = choice;
                 updateProgressBar();
+                sessionStorage.setItem(getStorageKey('selectedChoices'), JSON.stringify(selectedChoices));
             });
 
             choiceLabel.appendChild(choiceInput);
@@ -65,25 +70,13 @@ function updateProgressBar() {
     const submitButton = document.getElementById('submit-btn');
     const isLastPage = currentPage * questionsPerPage >= totalQuestions;
 
-
-    if (currentPage === 1) {
-        prevButton.style.visibility = 'hidden';
-    } else {
-        prevButton.style.visibility = 'visible';
-    }
+    prevButton.style.visibility = currentPage === 1 ? 'hidden' : 'visible';
+    nextButton.style.visibility = isLastPage ? 'hidden' : 'visible';
 
     if (isLastPage) {
-        nextButton.style.visibility = 'hidden';
-        if (progressPercentage === 100) {
-            nextButton.disabled = false;
-            
-            submitButton.style.display = 'inline-block';
-        } else {
-            nextButton.disabled = true;
-            submitButton.style.display = 'none';
-        }
+        nextButton.disabled = true;
+        submitButton.style.display = progressPercentage === 100 ? 'inline-block' : 'none';
     } else {
-        nextButton.style.visibility = 'visible';
         nextButton.onclick = nextPage;
         nextButton.disabled = false;
         submitButton.style.display = 'none';
@@ -94,6 +87,7 @@ function nextPage() {
     if (currentPage * questionsPerPage < questions.length) {
         currentPage++;
         displayQuestions(currentPage);
+        sessionStorage.setItem(getStorageKey('currentPage'), currentPage);
     }
 }
 
@@ -101,40 +95,52 @@ function prevPage() {
     if (currentPage > 1) {
         currentPage--;
         displayQuestions(currentPage);
+        sessionStorage.setItem(getStorageKey('currentPage'), currentPage);
     }
 }
 
-function returnHome(){
-    window.location.href = "../view/Student.php"
+function loadSavedProgress() {
+    const savedAnswers = sessionStorage.getItem(getStorageKey('selectedChoices'));
+    const savedPage = sessionStorage.getItem(getStorageKey('currentPage'));
+
+    if (savedAnswers) {
+        selectedChoices.length = 0;
+        selectedChoices.push(...JSON.parse(savedAnswers));
+    }
+
+    if (savedPage) {
+        currentPage = parseInt(savedPage);
+    } else {
+        currentPage = 1;
+    }
+}
+
+function resetProgress() {
+    selectedChoices.fill(null);
+    currentPage = 1;
+    sessionStorage.removeItem(getStorageKey('selectedChoices'));
+    sessionStorage.removeItem(getStorageKey('currentPage'));
+}
+
+function returnHome() {
+    loadSavedProgress();
+    window.location.href = "../view/Student.php";
 }
 
 function submitSurvey() {
-    const answers = selectedChoices.map((choice, index) => {
-        const answer = choice;
-        console.log(`Answer: ${answer}`);
-        return { answer: answer };
-    });
-    console.log(JSON.stringify({
-        questionnaireID: questionnaireID,
-        studentID: studentID,
-        answers: answers
-    }));
+    const answers = selectedChoices.map((choice, index) => ({ answer: choice }));
 
     fetch('../../student/backend/php/submitSurvey.php', {
         method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            questionnaireID: questionnaireID,
-            studentID: studentID,
-            answers: answers
-        })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ questionnaireID, studentID, answers })
     })
     .then(response => response.json())
     .then(data => {
         if (data.success) {
             alert("Survey submitted successfully!");
+            sessionStorage.removeItem(getStorageKey('selectedChoices'));
+            sessionStorage.removeItem(getStorageKey('currentPage'));
             window.location.href = "../view/Student.php";
         } else {
             alert("Error submitting survey: " + data.message);
@@ -143,4 +149,16 @@ function submitSurvey() {
     .catch(error => console.error('Error:', error));
 }
 
-displayQuestions(currentPage);
+function loadQuestionnaire(newQuestionnaireID) {
+    if (newQuestionnaireID !== questionnaireID) {
+        questionnaireID = newQuestionnaireID;
+        resetProgress();
+    }
+    loadSavedProgress();
+    displayQuestions(currentPage);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadSavedProgress();
+    displayQuestions(currentPage);
+});

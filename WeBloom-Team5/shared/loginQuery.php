@@ -17,21 +17,32 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION['username'] = $user['username'];
             $_SESSION['userID'] = $user['userID'];
             $_SESSION['role'] = $user['role'];
-        
+
+            echo "<script>
+                    sessionStorage.setItem('username', '" . $_SESSION['username'] . "');
+                    sessionStorage.setItem('userID', '" . $_SESSION['userID'] . "');
+                    sessionStorage.setItem('role', '" . $_SESSION['role'] . "');
+                  </script>";
+
             if ($user['role'] === 'Admin') {
-                header("Location: ../admin/view/Admin.php");
+                echo "<script>
+                        window.location.href = '../admin/view/Admin.php';
+                      </script>";
                 die();
             }
-        
+
             $studentQuery = "SELECT * FROM students WHERE userID = ?";
             $studentStmt = $pdo->prepare($studentQuery);
             $studentStmt->execute([$user['userID']]);
             $student = $studentStmt->fetch(PDO::FETCH_ASSOC);
-        
+
             if ($student) {
                 $_SESSION['studentID'] = $student['studentID'];
                 $_SESSION['programID'] = $student['programID'];
-                header("Location: ../student/view/Student.php");
+                
+                echo "<script>
+                        window.location.href = '../student/view/Student.php';
+                      </script>";
                 die();
             } else {
                 echo "No program assigned for this student.";
@@ -49,3 +60,4 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     header("Location: ../Login.php");
     die();
 }
+?>

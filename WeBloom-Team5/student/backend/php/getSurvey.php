@@ -1,5 +1,4 @@
 <?php
-session_start();
 require_once '../../shared/dbcon.php';
 try {
     if (!isset($_SESSION['programID'])) {
@@ -44,7 +43,7 @@ try {
             
             $pageNumber = floor($cardIndex / $cardsPerPage) + 1;
             echo "<div class='survey-card' data-title='{$title}' data-date='{$datePublished}' data-page='{$pageNumber}'>";
-            echo "<a href='../../view/survey.php?id={$questionnaireId}'>"; 
+            echo "<a href='../../student/view/survey.php?id={$questionnaireId}'>"; 
             echo "<h3>{$title}</h3>";
             echo "<p style='color: gray; position: absolute; bottom: 20px; left: 20px;'><small>Published on: {$datePublished}</small></p>";
             echo "<img src='../../student/assets/imgs/arrow.png' alt='Arrow' class='card-arrow'>";
