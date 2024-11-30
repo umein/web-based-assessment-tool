@@ -104,6 +104,10 @@ function prevPage() {
     }
 }
 
+function returnHome(){
+    window.location.href = "../view/Student.php"
+}
+
 function submitSurvey() {
     const answers = selectedChoices.map((choice, index) => {
         const answer = choice;
@@ -116,7 +120,7 @@ function submitSurvey() {
         answers: answers
     }));
 
-    fetch('../../backend/php/student/submitSurvey.php', {
+    fetch('../../student/backend/php/submitSurvey.php', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -131,7 +135,7 @@ function submitSurvey() {
     .then(data => {
         if (data.success) {
             alert("Survey submitted successfully!");
-            window.location.href = "../../view/student/Student.php";
+            window.location.href = "../view/Student.php";
         } else {
             alert("Error submitting survey: " + data.message);
         }

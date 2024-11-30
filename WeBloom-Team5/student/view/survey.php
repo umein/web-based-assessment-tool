@@ -11,8 +11,9 @@ session_start();
     <link rel="stylesheet" type="text/css" href="../../student/assets/css/survey-style.css?v=1.1">
 </head>
 <body>
+    
     <div class="header-container">
-        <button class="back-to-home"><</button>
+        <button class="back-to-home" onclick="returnHome()"><</button>
         <span id="logo">surveytes</span>
         <button id="submit-btn" style="display:none;" onclick="submitSurvey()">Submit</button>
     </div>
