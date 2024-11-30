@@ -1,5 +1,5 @@
 <?php
-include '../shared/dbcon.php';
+include 'C:\wamp64\www\webloom\WeBloom-Team5\shared\dbcon.php';
 
 $sql = "
     SELECT DISTINCT questionnaires.title, programs.programName, programs.programID
@@ -30,7 +30,7 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Questionnaires</title>
-    <link rel="stylesheet" href="../../admin/assets/css/admin_survey.css">
+    <link rel="stylesheet" href="..\..\admin\assets\css\admin_survey.css">
 </head>
 <header>
     <div class="left-section">
