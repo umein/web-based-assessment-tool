@@ -1,26 +1,22 @@
 <?php
 session_start();
-if (!isset($_SESSION['username']) || !isset($_SESSION['programID'])) {
-    header("Location: ../../shared/view/login.php");
-    exit;
-}
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Surveytes</title>
+    <title>surveytes</title>
     <link rel="stylesheet" type="text/css" href="../../student/assets/css/studstyles.css">
 </head>
 <body>
 <header>
     <nav class="navbar">
         <div class="logo">
-            <a href="#">Surveytes</a>
+            <a href="#">surveytes</a>
         </div>
         <div class="account-btn">
-            <a href="../../shared/logout.php" class="btn">Logout</a>
+            <a href="#" class="btn"></a>
         </div>
     </nav>
 </header>
@@ -33,21 +29,25 @@ if (!isset($_SESSION['username']) || !isset($_SESSION['programID'])) {
     
     <div class="survey-container">
         <div class="surveyh-container">
-            <h1>Surveys</h1>
+            <h1>surveys</h1>
             <h2>Help us enhance your experience by sharing your feedback! Your insights are crucial for guiding our improvements and innovations.</h2>
         </div>
         <div class="search-bar-container">
-            <input type="text" id="searchInput" placeholder="Search surveys..." class="search-bar">
-            <button type="button" id="searchButton" class="search-btn">Search</button>
+            <form action="search.php" method="GET">
+                <input type="text" name="search" id="searchInput" placeholder="Search surveys..." class="search-bar">
+                <button type="submit" class="search-btn">Search</button>
+            </form>
         </div>
         <div class="survey-card-container" id="surveyCardContainer">
-            <!-- Survey cards will be dynamically loaded here -->
+            <?php
+            require_once '../../student/backend/php/getSurvey.php';
+            ?>
         </div>
         <div class="orb-container" id="orbContainer"></div>
-        <span class="page-counter" id="pageCounter">1 / 1</span>
+        <span class="page-counter">1 / <?php echo $totalPages; ?></span>
         <div class="cardnav-buttons">
-            <button class="arrow left-arrow" id="prevButton" disabled>Prev</button>
-            <button class="arrow right-arrow" id="nextButton" disabled>Next</button>
+            <button class="arrow left-arrow">Prev</button>
+            <button class="arrow right-arrow">Next</button>
         </div>
     </div>
 
@@ -55,9 +55,9 @@ if (!isset($_SESSION['username']) || !isset($_SESSION['programID'])) {
         <h1>Take a <span class="highlight"><i>moment to share</i></span> your <span class="highlight-bg">feedback</span> about your experience on our website.</h1>
         <hr>
         <form action="#" method="post" class="feedback-form">
-            <textarea id="feedback" name="feedback" rows="5" placeholder="Share your thoughts here..."></textarea>
-            <button type="submit" class="submit-btn">Submit Feedback</button>
-        </form>
+        <textarea id="feedback" name="feedback" rows="5" placeholder="Share your thoughts here..."></textarea>
+        <button type="submit" class="submit-btn">Submit Feedback</button>
+    </form>
     </div>
 </main>
 
@@ -80,9 +80,13 @@ if (!isset($_SESSION['username']) || !isset($_SESSION['programID'])) {
                 <td><button class="footer-btn">terms & conditions</button></td>
                 <td><button class="footer-btn">g-mail</button></td>
             </tr>
+
         </table>
-        <p style="margin: 20px 0;">Powered by WeBloom | © 2024 WeBloom / 9373</p>
-        <h1>Surveytes</h1>
+        <div style="display: flex; justify-content: space-between; width: 100%; position: absolute;">
+            <p style="margin-left: 16%; position: absolute; transform: translateY(60px);">Powered by WeBloom</p>
+            <p style="margin-left: 76%; position: absolute; transform: translateY(60px);">© 2024 WeBloom / 9373</p>
+        </div>
+        <h1>SURVEYTES</h1>
     </div>
 </footer>
 
