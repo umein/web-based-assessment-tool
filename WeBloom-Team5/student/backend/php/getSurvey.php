@@ -1,5 +1,5 @@
 <?php
-require_once '../../shared/dbcon.php';
+include '../../shared/dbcon.php';
 try {
     if (!isset($_SESSION['programID'])) {
         echo "<p>Please log in to view surveys.</p>";
