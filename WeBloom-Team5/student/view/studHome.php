@@ -13,10 +13,12 @@ session_start();
 <header>
     <nav class="navbar">
         <div class="logo">
-            <a href="#">surveytes</a>
+            <a href="studHome.php">surveytes</a>
         </div>
-        <div class="account-btn">
-            <a href="#" class="btn"></a>
+        <div class="navbar-buttons">
+            <a class="nav-btn" href="studHome.php">home</a>
+            <a class="nav-btn" href="studAccounts.php">profile</a>
+            <a class="logout-btn" href="logout.php">logout</a>
         </div>
     </nav>
 </header>
@@ -33,10 +35,10 @@ session_start();
             <h2>Help us enhance your experience by sharing your feedback! Your insights are crucial for guiding our improvements and innovations.</h2>
         </div>
         <div class="search-bar-container">
-            <form action="search.php" method="GET">
-                <input type="text" name="search" id="searchInput" placeholder="Search surveys..." class="search-bar">
-                <button type="submit" class="search-btn">Search</button>
-            </form>
+            <div class="search-bar-container">
+                <input type="text" id="searchInput" placeholder="Search surveys..." class="search-bar">
+                <button type="button" class="search-btn" id="searchBtn">Search</button>
+            </div>
         </div>
         <div class="survey-card-container" id="surveyCardContainer">
             <?php
@@ -55,39 +57,16 @@ session_start();
         <h1>Take a <span class="highlight"><i>moment to share</i></span> your <span class="highlight-bg">feedback</span> about your experience on our website.</h1>
         <hr>
         <form action="#" method="post" class="feedback-form">
-        <textarea id="feedback" name="feedback" rows="5" placeholder="Share your thoughts here..."></textarea>
-        <button type="submit" class="submit-btn">Submit Feedback</button>
-    </form>
+            <textarea id="feedback" name="feedback" rows="5" placeholder="Share your thoughts here..."></textarea>
+            <button type="submit" class="submit-btn">Submit Feedback</button>
+        </form>
     </div>
+
+    <button class="top-btn" id="topBtn">↑</button>
 </main>
 
 <footer>
-    <div class="footer-cntr">
-        <h2>Your Knowledge, Your Test,<br>Your Results.</h2><br>
-        <table>
-            <tr>
-                <th>USEFUL</th>
-                <th>LEGAL</th>
-                <th>UPDATES</th>
-            </tr>
-            <tr>
-                <td><button class="footer-btn">questionnaires</button></td>
-                <td><button class="footer-btn">privacy policy</button></td>
-                <td><button class="footer-btn">facebook</button></td>
-            </tr>
-            <tr>
-                <td><button class="footer-btn">history</button></td>
-                <td><button class="footer-btn">terms & conditions</button></td>
-                <td><button class="footer-btn">g-mail</button></td>
-            </tr>
-
-        </table>
-        <div style="display: flex; justify-content: space-between; width: 100%; position: absolute;">
-            <p style="margin-left: 16%; position: absolute; transform: translateY(60px);">Powered by WeBloom</p>
-            <p style="margin-left: 76%; position: absolute; transform: translateY(60px);">© 2024 WeBloom / 9373</p>
-        </div>
-        <h1>SURVEYTES</h1>
-    </div>
+    <?php include('footer.php'); ?>
 </footer>
 
 <script src="../../student/assets/js/script.js"></script>

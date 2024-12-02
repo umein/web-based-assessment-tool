@@ -41,7 +41,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $_SESSION['programID'] = $student['programID'];
                 
                 echo "<script>
-                        window.location.href = '../student/view/Student.php';
+                        window.location.href = '../student/view/studHome.php';
                       </script>";
                 die();
             } else {
