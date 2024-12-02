@@ -5,9 +5,9 @@ USE webloom;
 
 CREATE TABLE users(
 userID int (20) UNIQUE,
-username varchar(20) NOT NULL,
+username varchar(20) UNIQUE NOT NULL,
 pass varchar(20) NOT NULL,
-email varchar(20) NOT NULL,
+email varchar(20) UNIQUE NOT NULL,
 lastname varchar(20) NOT NULL,
 firstname varchar(20) NOT NULL,
 gender varchar(20) NOT NULL,
