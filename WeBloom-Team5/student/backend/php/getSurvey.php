@@ -1,5 +1,5 @@
 <?php
-require_once '../../shared/dbcon.php';
+include '../../shared/dbcon.php';
 try {
     if (!isset($_SESSION['programID'])) {
         echo "<p>Please log in to view surveys.</p>";
@@ -35,6 +35,7 @@ try {
     $stmt->bindParam(':offset', $offset, PDO::PARAM_INT);  
     $stmt->execute(); 
     $cardIndex = 0; 
+    
     if ($stmt->rowCount() > 0) {
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
             $questionnaireId = isset($row['questionnaireID']) ? htmlspecialchars($row['questionnaireID']) : ''; 

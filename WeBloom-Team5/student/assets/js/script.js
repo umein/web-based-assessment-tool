@@ -1,4 +1,22 @@
-/* orbs*/
+//sticky top
+const scrollToTopBtn = document.getElementById('topBtn');
+
+window.onscroll = function() {
+    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+        scrollToTopBtn.style.display = "block";  
+    } else {
+        scrollToTopBtn.style.display = "none";  
+    }
+};
+
+scrollToTopBtn.onclick = function() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth" 
+    });
+};
+
+//orbs
 const orbs = [];
 const orbCount = 20;
 const avoidanceDistance = 200; 
@@ -57,8 +75,7 @@ window.onload = () => {
     createOrbs();
 };
 
-
-/* number of pages*/
+//pagination
 let currentPage = 1;
 
 function updatePageCounter() {
@@ -110,56 +127,44 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
-// Fetch survey data from the server
-const fetchSurveys = () => {
-    fetch('../../client/backend/php/getSurvey.php')
-        .then(response => response.json())
-        .then(data => {
-            surveyData = data;
-            totalPages = Math.ceil(surveyData.length / 5); // Assuming 5 surveys per page
-            renderSurveys();
-            showPage(currentPage);
-            updatePageCounter();
-        })
-        .catch(error => console.error('Error fetching surveys:', error));
-};
+//search bar
+document.addEventListener("DOMContentLoaded", () => {
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    
+    searchInput.addEventListener('input', filterSurveys);
+    searchBtn.addEventListener('click', filterSurveys);
+});
 
-// Render surveys in the container
-const renderSurveys = () => {
-    const surveyCardContainer = document.getElementById('surveyCardContainer');
-    surveyCardContainer.innerHTML = ''; // Clear any existing surveys
-
-    surveyData.forEach((survey, index) => {
-        const surveyCard = document.createElement('div');
-        surveyCard.classList.add('survey-card');
-        surveyCard.setAttribute('data-page', Math.ceil((index + 1) / 5)); // Add page attribute
-        surveyCard.setAttribute('data-title', survey.title);
-        surveyCard.setAttribute('data-date', survey.datePublished);
-        surveyCard.innerHTML = `
-            <h3>${survey.title}</h3>
-            <p>${survey.datePublished}</p>
-            <button class="view-btn">View Survey</button>
-        `;
-
-        surveyCardContainer.appendChild(surveyCard);
-    });
-};
-
-/* Search Bar */
 const filterSurveys = () => {
     const searchInput = document.getElementById('searchInput').value.toLowerCase();
     const surveyCards = document.querySelectorAll('.survey-card');
-    let noResultsMessage = document.querySelector('.no-results-message');
+    const noResultsMessage = document.querySelector('.no-results-message');
 
     let found = false;
 
+    if (searchInput === '') {
+        surveyCards.forEach(card => {
+            card.style.display = 'block'; 
+        });
+        if (noResultsMessage) {
+            noResultsMessage.style.display = 'none';
+        }
+
+        currentPage = 1;
+        totalPages = Math.ceil(surveyCards.length / 5);
+        showPage(currentPage);
+        updatePageCounter();
+        return;
+    }
+
     surveyCards.forEach(card => {
-        let title = card.getAttribute('data-title').toLowerCase();
-        let datePublished = card.getAttribute('data-date').toLowerCase();
+        const title = card.getAttribute('data-title').toLowerCase();
+        const datePublished = card.getAttribute('data-date').toLowerCase();
 
         if (title.includes(searchInput) || datePublished.includes(searchInput)) {
             card.style.display = 'block'; 
-            found = true; 
+            found = true;
         } else {
             card.style.display = 'none'; 
         }
@@ -167,7 +172,7 @@ const filterSurveys = () => {
 
     if (found) {
         if (noResultsMessage) {
-            noResultsMessage.style.display = 'none'; 
+            noResultsMessage.style.display = 'none';
         }
     } else {
         if (!noResultsMessage) {
@@ -177,7 +182,58 @@ const filterSurveys = () => {
             document.querySelector('.survey-card-container').appendChild(newMessage);
         } else {
             noResultsMessage.textContent = `No results for "${searchInput}"`;
-            noResultsMessage.style.display = 'block'; 
+            noResultsMessage.style.display = 'block';
         }
     }
-}
+
+    updatePaginationAfterSearch();
+};
+
+const updatePaginationAfterSearch = () => {
+    const cards = document.querySelectorAll('.survey-card');
+    let visibleCards = Array.from(cards).filter(card => card.style.display === 'block');
+    const cardsPerPage = 5;
+
+    totalPages = Math.ceil(visibleCards.length / cardsPerPage);
+
+    visibleCards.forEach((card, index) => {
+        card.setAttribute('data-page', Math.ceil((index + 1) / cardsPerPage));
+    });
+
+    if (currentPage > totalPages) {
+        currentPage = totalPages; 
+    }
+    showPage(currentPage);
+    updatePageCounter();
+};
+
+//parallax
+window.addEventListener('scroll', () => {
+    const scrollPosition = window.scrollY; 
+
+    const accountCntr = document.querySelector('.account-cntr');
+    accountCntr.style.transform = `translateY(${scrollPosition * 0.5}px)`; 
+
+    // const moreInfoCntr = document.querySelector('.moreinfo-cntr');
+    // moreInfoCntr.style.transform = `translateY(${scrollPosition * 0.1}px)`; 
+});
+
+//account menu
+document.addEventListener("DOMContentLoaded", () => {
+    const aboutBtn = document.querySelector('.about-btn');
+    const actsBtn = document.querySelector('.acts-btn');
+    const aboutContainer = document.querySelector('#aboutContainer');
+    const activitiesContainer = document.querySelector('#activitiesContainer');
+
+    aboutBtn.addEventListener('click', () => {
+        aboutBtn.classList.add('active');
+        actsBtn.classList.remove('active');
+    });
+
+    actsBtn.addEventListener('click', () => {
+        actsBtn.classList.add('active');
+        aboutBtn.classList.remove('active');
+
+    });
+});
+

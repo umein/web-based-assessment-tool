@@ -21,11 +21,11 @@
 }
 
 
-body {
+body{
     margin: 0;
     padding: 0;
     height: 100vh; 
-    overflow-y:auto; 
+    overflow-y:auto;
 }
 
 ::-webkit-scrollbar {
@@ -34,46 +34,93 @@ body {
 
 
 /* Navbar */
-
 .navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
     padding: 2rem 4rem;
-    background-color: #000000;
-    /* border-bottom: solid;
-    border-width: 1px;
-    bor
-    der-color: #f4f4f4; */
+    background-color: #000; 
+    color: #fff;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    position: relative;
+}
+
+.navbar-buttons {
+    display: flex; 
+    gap: 1vw; 
+}
+
+.logo a, .nav-btn, .logout-btn {
+    padding: 8px 16px;
+    font-size: 1.2rem;
+    border: none; 
+    background-color: #000; 
+    color: #fff; 
+    cursor: pointer;
+    border-radius: 4px; 
+    text-decoration: none;
+    font-family: agrandir;
 }
 
 .logo a {
     font-size: 1.5rem;
-    color: #fbfaf8; 
-    text-decoration: none;
-    margin-right: auto; 
-    font-family: gulfsdisplay;
+    font-weight: bold;
     font-style: italic;
 }
 
-.account-btn {
-    margin-left: auto; 
+.logout-btn {
+    border: 1px solid #efa9fa;
+    color: #efa9fa;
 }
 
-.account-btn .btn {
-    width: 2rem;
-    height: 2rem;
-    display: inline-block;
-    border: none;
-    border-radius: 50%; 
-    background-image: url('../imgs/acc-icon.png');
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 1.5rem;
+.nav-btn:hover, .logout-btn:hover {
+    background-color: #efa9fa; 
+    color: #000;
 }
 
+/* On studAccounts.php */
+#stud-accounts .navbar {
+    background-color: transparent;  
+    color: #000;  
+    z-index: 4;
+}
+
+#stud-accounts .logo a, #stud-accounts .nav-btn, #stud-accounts .logout-btn {
+    background-color: transparent;  
+    color: #000;  
+}
+
+#stud-accounts .logout-btn {
+    border: 1px solid #000;
+    color: #000;
+}
+
+#stud-accounts .nav-btn:hover, #stud-accounts .logout-btn:hover {
+    background-color: #efa9fa; 
+    color: #000;
+}
 
 /* Main */
+
+.top-btn {
+    position: fixed;  
+    bottom: 1rem;    
+    right: 1rem;     
+    padding: 13px 20px;
+    background-color: #efa9fa; 
+    color: #000;      
+    font-size: 1.5rem; 
+    border: none;     
+    border-radius: 50%; 
+    cursor: pointer; 
+    display: none;    
+    transition: background-color 0.3s ease;
+    z-index: 3;
+}
+
+.top-btn:hover {
+    background-color: #fff; 
+}
 
 .welcome-container {
     height: 100vh;
@@ -116,9 +163,10 @@ body {
 .orb-container {
     position: relative;
     width: 100%;
-    height: 110vh;
+    height: 100vh;
     overflow: hidden;
     z-index: -1;
+    background-color: transparent;
 }
 
 .orb {
@@ -130,7 +178,7 @@ body {
     overflow: hidden;
 }
 
-.no-results-message {
+/* .no-results-message {
     font-family: gulfsdisplay;
     text-align: center;
     color: #000;
@@ -140,7 +188,7 @@ body {
     left: 50%;
     transform: translate(-50%, -50%); 
     width: 100%
-}
+} */
 
 .search-bar-container {
     text-align: left;
@@ -184,7 +232,7 @@ body {
 }
 
 .survey-container {
-    height: 110vh;
+    height: 100vh;
     flex-grow: 1; 
     display: flex; 
     justify-content: center; 
@@ -200,7 +248,6 @@ body {
     left: 15%; 
     right: 15%;
     display: flex; 
-    flex-direction: row; 
     align-items: center; 
 }
 
@@ -341,7 +388,7 @@ body {
 
 /*-----*/
 .feedback-cntr {
-    height: 110vh;
+    height: 100vh;
     flex-grow: 1; 
     display: flex; 
     justify-content: center; 
@@ -429,16 +476,17 @@ hr {
     padding: 20px; 
     box-sizing: border-box; 
     overflow: hidden;
-    margin-top: -5%; 
+    margin-top: -2%; 
     border-top-left-radius: 25px; 
     border-top-right-radius: 25px;
     position: relative;
+    z-index: 2;
 }
 
 .footer-cntr h1 {
     font-family: gulfsdisplay;
     /* font-style: italic; */
-    font-size: 17vw;
+    font-size: 20rem ;
     margin-top: 12%;
     margin-bottom: -10%;
     text-align: end;
@@ -504,74 +552,83 @@ th {
     width: 100%;
 }
 
-/* Media Query*/
-/* @media (max-width: 960px) {
-    .navbar {
-        padding: 1rem 2rem; 
-    }
+/*StudAccount*/
+.account-cntr {
+    height: 65vh;
+    flex-grow: 1; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    background-color: transparent;
+    z-index: 2;
+    position: relative;
+}
 
-    .logo a {
-        font-size: 1.2rem;
-    }
+.moreinfo-cntr {
+    height: 110vh;
+    flex-grow: 1; 
+    display: flex; 
+    justify-content: center; 
+    background-color: #000000;
+    border-top-left-radius: 25px; 
+    border-top-right-radius: 25px;
+    position: relative;
+    margin-top: -2%;
+    z-index: 2;
+}
 
-    .welcoming-msg {
-        font-size: 5rem;
-        margin-left: 10%;
-        margin-right: 10%;
-    }
+.account-cntr, .moreinfo-cntr {
+    will-change: transform; 
+}
 
-    .welcoming-text {
-        font-size: 2rem;
-        margin-left: 10%;
-        margin-right: 10%;
-    }
+.account-menu {
+    justify-content:center; 
+    align-items: center; 
+    padding: 2rem 4rem;
+    background-color: #000; 
+    color: #fff;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    position: relative;
+    margin:0% ;
+}
 
-    .survey-container {
-        height: 100vh;
-    }
+.about-btn, .acts-btn {
+    padding: 2vh 12vw;
+    font-size: 1.2rem;
+    border: 1px solid #fff;
+    background-color: #000; 
+    color: #fff; 
+    cursor: pointer;
+    border-radius: 4px; 
+    text-decoration: none;
+    font-family: agrandir;
+    margin-top: 12%;
+}
 
-    .survey-container h1 {
-        font-size: 6vw;
-        margin-top: -20%;
-        margin-left: -30%;
-    }
-    
+.about-btn.active, .acts-btn.active{
+    background-color: #efa9fa;
+    color: #000;
+}
 
-    .survey-container h2 {
-        font-size: 0.9vw; 
-        margin-top: -20%;
-        margin-left: 30%;
-        margin-right: 5%;
-    }
+.acts-btn {
+    border-left: none;
+}
 
-    .survey-card-container {
-        grid-template-columns: 1fr; 
-        grid-gap: 15px;
-        margin-top: 5%;
-    }
+.about-btn:hover, .acts-btn:hover {
+    background-color: #efa9fa; 
+    color: #000;
+}
 
-    .cardnav-buttons {
-        margin-top: 25%;
-        margin-left: 50%;
-    }
+.about-cntr {
+    background-color: #f4f4f4;
+    border: 1px solid #000;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    height: 60vh; 
+    width: 60vw;
+    margin-top: 16%;
+    position: absolute;
+    display: block;
+}
 
-    .footer-cntr h1 {
-        font-size: 12vw;
-        margin-top: 10%;
-    }
-
-    .footer-cntr h2 {
-        font-size: 1.2vw;
-        margin-left: -40%;
-    }
-
-    table {
-        margin-top: -10%;
-        margin-left: 25%;
-    }
-
-    th, td {
-        font-size: 0.8vw;
-        padding: 3px 30px;
-    }
-} */
