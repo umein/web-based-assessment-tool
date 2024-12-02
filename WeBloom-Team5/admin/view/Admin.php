@@ -75,7 +75,7 @@
         <div class="right-section">
             <ul class="nav">
                 <li><a href="#">home</a></li>
-                <li><a href="#">surveys</a></li>
+                <li><a href="edit_delete_Survey.php">surveys</a></li>
                 <li><a href="#">drafts</a></li>
                 <li><a href="#">questions</a></li>
                 <li><a href="#">logout</a></li>

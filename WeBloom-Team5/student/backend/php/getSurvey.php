@@ -10,13 +10,13 @@ try {
     $countQuery = "SELECT COUNT(DISTINCT title) as total 
         FROM questionnaires 
         WHERE (programID = :programID OR programID = 001) 
-        AND evalautionPeriod = 'AY 2022-2023 First Semester' 
+        AND evalautionPeriod = 'AY 2023-2024 First Semester' 
         AND publicationStatus = 'Published'";
 
     $countStmt = $pdo->prepare($countQuery);
     $countStmt->execute(['programID' => $programID]);
     $totalQuestionnaires = $countStmt->fetch(PDO::FETCH_ASSOC)['total'];  
-    $cardsPerPage = 6; 
+    $cardsPerPage = 4; 
     $totalPages = ceil($totalQuestionnaires / $cardsPerPage);
     $currentPage = isset($_GET['page']) ? (int)$_GET['page'] : 1;  
     $offset = ($currentPage - 1) * $cardsPerPage;  
@@ -24,15 +24,12 @@ try {
     $query = "SELECT DISTINCT questionnaireID, title, MAX(datePublished) as datePublished 
     FROM questionnaires 
     WHERE (programID = :programID OR programID = 001) 
-    AND evalautionPeriod = 'AY 2022-2023 First Semester' 
+    AND evalautionPeriod = 'AY 2023-2024 First Semester' 
     AND publicationStatus = 'Published' 
-    GROUP BY questionnaireID, title 
-    LIMIT :limit OFFSET :offset";
+    GROUP BY questionnaireID, title";
 
     $stmt = $pdo->prepare($query);
     $stmt->bindParam(':programID', $programID, PDO::PARAM_INT);  
-    $stmt->bindParam(':limit', $cardsPerPage, PDO::PARAM_INT);  
-    $stmt->bindParam(':offset', $offset, PDO::PARAM_INT);  
     $stmt->execute(); 
     $cardIndex = 0; 
     
