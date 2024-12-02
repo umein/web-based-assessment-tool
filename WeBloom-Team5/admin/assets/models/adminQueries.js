@@ -1,4 +1,4 @@
-const createConnection = require('../../../shared/dbcon.js'); 
+const createConnection = require('../../backend/node/dbcon.js'); 
 
 async function getAllQuestionnaires() {
     const query = `
