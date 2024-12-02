@@ -29,7 +29,7 @@ session_start();
         <p>Welcome back! Your <span class="highlight-bg">insights</span> are <span class="highlight">INVALUABLE</span> to us—share your thoughts and help shape a <span class="highlight"><i>better experience.</i></span></p>
     </div>
     
-    <div class="survey-container">
+    <div class="survey-container" id="surveyContainer">
         <div class="surveyh-container">
             <h1>surveys</h1>
             <h2>Help us enhance your experience by sharing your feedback! Your insights are crucial for guiding our improvements and innovations.</h2>

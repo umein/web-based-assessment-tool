@@ -20,6 +20,10 @@
     font-weight: normal;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 
 body{
     margin: 0;
@@ -178,7 +182,7 @@ body{
     overflow: hidden;
 }
 
-/* .no-results-message {
+.no-results-message {
     font-family: gulfsdisplay;
     text-align: center;
     color: #000;
@@ -188,15 +192,15 @@ body{
     left: 50%;
     transform: translate(-50%, -50%); 
     width: 100%
-} */
+}
 
 .search-bar-container {
     text-align: left;
     position: absolute;
     width: auto;
     top: 28%; 
-    left: 15%; 
-    right: 15%;
+    left: 10%; 
+    right: 10%;
     display: flex; 
     flex-direction: row; 
     align-items: center; 
@@ -213,6 +217,7 @@ body{
     background-color: rgba(0, 0, 0, 0.9);
     color: white;
     height: 100%; 
+    margin-right: .7vw;
 }
 
 .search-btn {
@@ -270,7 +275,7 @@ body{
     grid-gap: 20px; 
     width: 80%; 
     position: absolute; 
-    top: 38%; 
+    top: 42%; 
     left: 50%; 
     transform: translateX(-50%); 
 }
@@ -285,11 +290,12 @@ body{
     padding: 20px;
     height: 15vh;
     box-sizing: border-box;
-    display: flex;
+    /* display: flex; */
     flex-direction: column;
     justify-content: space-between;
     position: relative;
     transition: background-color 0.3s, box-shadow 0.3s;
+    display: none;
 }
 
 .survey-card:hover {
@@ -349,7 +355,7 @@ body{
     display: flex; 
     justify-content: center; 
     align-items: center; 
-    top: 88%; 
+    top: 82%; 
     left: 75%;
     position: absolute; 
 }
@@ -382,7 +388,7 @@ body{
     font-size: 2.2rem;
     color: #000;
     position: absolute;
-    top: 88%;
+    top: 82%;
     left: 13%;
 }
 
@@ -453,6 +459,7 @@ hr {
     color: #000;
     border: none;
     font-size: 1rem;
+    font-family: agrandir;
     cursor: pointer;
     border-radius: 5px;
     transition: background-color 0.3s;
@@ -610,25 +617,27 @@ th {
     color: #000;
 }
 
-.acts-btn {
-    border-left: none;
-}
-
 .about-btn:hover, .acts-btn:hover {
     background-color: #efa9fa; 
     color: #000;
 }
 
-.about-cntr {
-    background-color: #f4f4f4;
-    border: 1px solid #000;
+.about-cntr, .acts-cntr {
+    background-color: transparent;
+    color: #fff;
+    border: 1px solid #fff;
     border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     padding: 20px;
     height: 60vh; 
     width: 60vw;
     margin-top: 16%;
     position: absolute;
     display: block;
+    transition: opacity 0.3s ease;
 }
+
+.acts-cntr {
+    display: none;
+}
+
 
