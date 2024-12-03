@@ -32,7 +32,7 @@ const createOrbs = () => {
     for (let i = 0; i < orbCount; i++) {
         const orb = document.createElement('div');
         orb.classList.add('orb');
-        const size = Math.random() * 300 + 80; 
+        const size = Math.random() * 380; 
         orb.style.width = `${size}px`;
         orb.style.height = `${size}px`;
 
@@ -104,9 +104,6 @@ function updateNavigationButtons() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    const cards = document.querySelectorAll('.survey-card');
-    const cardsPerPage = 6; 
-
     showPage(currentPage);
     updatePageCounter();
 
@@ -128,92 +125,136 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 //search bar
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('searchInput');
-    const searchBtn = document.getElementById('searchBtn');
+    const searchButton = document.getElementById('searchBtn');
+    const cardsContainer = document.getElementById('surveyCardContainer');
+    const surveyCards = cardsContainer.querySelectorAll('.survey-card');
+    const noResultsMessage = document.createElement('div');
+    noResultsMessage.classList.add('no-results-message');
+    noResultsMessage.textContent = 'No match found for "';
     
-    searchInput.addEventListener('input', filterSurveys);
-    searchBtn.addEventListener('click', filterSurveys);
-});
+    let currentSearchPage = 1;
+    const cardsPerPage = 4;
 
-const filterSurveys = () => {
-    const searchInput = document.getElementById('searchInput').value.toLowerCase();
-    const surveyCards = document.querySelectorAll('.survey-card');
-    const noResultsMessage = document.querySelector('.no-results-message');
+    function filterCards() {
+        const searchTerm = searchInput.value.trim().toLowerCase();
+        let matches = [];
 
-    let found = false;
-
-    if (searchInput === '') {
         surveyCards.forEach(card => {
-            card.style.display = 'block'; 
+            const title = card.getAttribute('data-title').toLowerCase();
+            if (title.includes(searchTerm)) {
+                matches.push(card);
+            }
         });
-        if (noResultsMessage) {
-            noResultsMessage.style.display = 'none';
-        }
 
-        currentPage = 1;
-        totalPages = Math.ceil(surveyCards.length / 5);
-        showPage(currentPage);
-        updatePageCounter();
-        return;
+        displaySearchResults(matches);
     }
 
-    surveyCards.forEach(card => {
-        const title = card.getAttribute('data-title').toLowerCase();
-        const datePublished = card.getAttribute('data-date').toLowerCase();
+    function displaySearchResults(matches) {
+        const totalPages = Math.ceil(matches.length / cardsPerPage);
+        updatePageCounter(totalPages);
 
-        if (title.includes(searchInput) || datePublished.includes(searchInput)) {
-            card.style.display = 'block'; 
-            found = true;
+        surveyCards.forEach(card => {
+            card.style.display = 'none';
+        });
+
+        const startIndex = (currentSearchPage - 1) * cardsPerPage;
+        const endIndex = startIndex + cardsPerPage;
+
+        matches.slice(startIndex, endIndex).forEach(card => {
+            card.style.display = 'block';
+        });
+
+        if (matches.length === 0) {
+            noResultsMessage.textContent = `No match found for "${searchInput.value}"`;
+            if (!cardsContainer.contains(noResultsMessage)) {
+                cardsContainer.appendChild(noResultsMessage);
+            }
+            updateNavigationButtons(0);
         } else {
-            card.style.display = 'none'; 
+            if (cardsContainer.contains(noResultsMessage)) {
+                cardsContainer.removeChild(noResultsMessage);
+            }
+            updateNavigationButtons(totalPages);
+        }
+    }
+
+    function updatePageCounter(totalPages) {
+        const pageCounter = document.querySelector('.page-counter'); 
+        pageCounter.textContent = `${currentSearchPage} / ${totalPages}`;
+    }
+
+    function updateNavigationButtons(totalPages) {
+        const prevButton = document.querySelector('.left-arrow');
+        const nextButton = document.querySelector('.right-arrow');
+
+        if (totalPages === 0) {
+            prevButton.disabled = true;
+            nextButton.disabled = true;
+            prevButton.style.opacity = 0.5;
+            nextButton.style.opacity = 0.5;
+            return;
+        }
+
+        prevButton.disabled = currentSearchPage === 1;
+        nextButton.disabled = currentSearchPage === totalPages;
+
+        prevButton.style.opacity = currentSearchPage === 1 ? 0.5 : 1;
+        nextButton.style.opacity = currentSearchPage === totalPages ? 0.5 : 1;
+    }
+
+    searchButton.addEventListener('click', () => {
+        currentSearchPage = 1;
+        filterCards();
+    });
+
+    searchInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            currentSearchPage = 1;
+            filterCards();
         }
     });
 
-    if (found) {
-        if (noResultsMessage) {
-            noResultsMessage.style.display = 'none';
-        }
-    } else {
-        if (!noResultsMessage) {
-            const newMessage = document.createElement('p');
-            newMessage.classList.add('no-results-message');
-            newMessage.textContent = `No results for "${searchInput}"`;
-            document.querySelector('.survey-card-container').appendChild(newMessage);
+    searchInput.addEventListener('input', () => {
+        const searchTerm = searchInput.value.trim().toLowerCase();
+        if (searchTerm === '') {
+            showAllCards();
+            updateNavigationButtons(totalPages)
         } else {
-            noResultsMessage.textContent = `No results for "${searchInput}"`;
-            noResultsMessage.style.display = 'block';
+            currentSearchPage = 1;
+            filterCards();
         }
-    }
-
-    updatePaginationAfterSearch();
-};
-
-const updatePaginationAfterSearch = () => {
-    const cards = document.querySelectorAll('.survey-card');
-    let visibleCards = Array.from(cards).filter(card => card.style.display === 'block');
-    const cardsPerPage = 5;
-
-    totalPages = Math.ceil(visibleCards.length / cardsPerPage);
-
-    visibleCards.forEach((card, index) => {
-        card.setAttribute('data-page', Math.ceil((index + 1) / cardsPerPage));
     });
 
-    if (currentPage > totalPages) {
-        currentPage = totalPages; 
-    }
-    showPage(currentPage);
-    updatePageCounter();
-};
+    document.querySelector('.left-arrow').addEventListener('click', () => {
+        if (currentSearchPage > 1) {
+            currentSearchPage--; 
+            filterCards();
+        }
+    });
+
+    document.querySelector('.right-arrow').addEventListener('click', () => {
+        const totalPages = Math.ceil(Array.from(surveyCards).filter(card => {
+            const title = card.getAttribute('data-title').toLowerCase();
+            return title.includes(searchInput.value.trim().toLowerCase());
+        }).length / cardsPerPage);
+
+        if (currentSearchPage < totalPages) {
+            currentSearchPage++; 
+            filterCards();
+        }
+    });
+});
 
 //parallax
 window.addEventListener('scroll', () => {
     const scrollPosition = window.scrollY; 
-
     const accountCntr = document.querySelector('.account-cntr');
-    accountCntr.style.transform = `translateY(${scrollPosition * 0.5}px)`; 
 
+    if (accountCntr) { 
+        accountCntr.style.transform = `translateY(${scrollPosition * 0.5}px)`;
+    }
     // const moreInfoCntr = document.querySelector('.moreinfo-cntr');
     // moreInfoCntr.style.transform = `translateY(${scrollPosition * 0.1}px)`; 
 });
@@ -225,15 +266,42 @@ document.addEventListener("DOMContentLoaded", () => {
     const aboutContainer = document.querySelector('#aboutContainer');
     const activitiesContainer = document.querySelector('#activitiesContainer');
 
+    const urlParams = new URLSearchParams(window.location.search);
+    const section = urlParams.get('section');
+
+    if (section === 'activities') {
+        actsBtn.classList.add('active');
+        aboutBtn.classList.remove('active');
+        activitiesContainer.style.display = 'block';
+        aboutContainer.style.display = 'none';
+        activitiesContainer.scrollIntoView({ behavior: 'smooth' });
+    }
+
     aboutBtn.addEventListener('click', () => {
         aboutBtn.classList.add('active');
         actsBtn.classList.remove('active');
+        aboutContainer.style.display = 'block';
+        activitiesContainer.style.display = 'none';
     });
 
     actsBtn.addEventListener('click', () => {
         actsBtn.classList.add('active');
         aboutBtn.classList.remove('active');
-
+        activitiesContainer.style.display = 'block';
+        aboutContainer.style.display = 'none';
     });
 });
 
+
+//AJAX
+fetch('../../student/backend/getCredentials.php')
+    .then(response => response.json())
+    .then(data => {
+        if (data.error) {
+            console.error(data.error);
+        } else {
+            document.querySelector('.surveyh-container h1').textContent = data.username;
+            document.querySelector('.surveyh-container h3').textContent = `${data.programName} | ${data.evalautionPeriod}`;
+        }
+    })
+    .catch(error => console.error('Fetch error:', error));
