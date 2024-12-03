@@ -3,184 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= survey.title %></title>  <!-- Display the title of the survey -->
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #fdfdfd;
-        }
-
-        .container {
-            width: 90%;
-            margin: 20px auto;
-            border: 1px solid #ccc;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            background-color: #fff;
-            border-radius: 30px;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 20px;
-            border-bottom: 1px solid #ccc;
-        }
-
-        .header-left {
-            font-weight: bold;
-            font-size: 20px;
-            color: #040404;
-        }
-
-        .header-right {
-            font-size: 14px;
-            color: #333;
-        }
-
-        .banner {
-            background-color: #EFA9FA;
-            height: 150px;
-        }
-
-        .content {
-            padding: 20px;
-            text-align: center;
-        }
-
-        .table-container {
-            margin: 20px auto;
-            width: 80%;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th {
-            background-color: #040404;
-            color: white;
-            padding: 10px;
-            text-align: center;
-            font-size: 18px;
-        }
-
-        td {
-            border: 1px solid #ddd;
-            padding: 10px;
-            text-align: left;
-            font-size: 14px;
-        }
-
-        tr:nth-child(even) {
-            background-color: #f9f9f9;
-        }
-
-        .footer {
-            border-top: 1px solid #ccc;
-            display: flex;
-            justify-content: center;
-            padding: 10px;
-        }
-
-        .footer .button {
-            margin: 0 10px;
-            padding: 10px 20px;
-            background-color: #040404;
-            color: #fff;
-            text-decoration: none;
-            border-radius: 20px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-            font-size: 14px;
-            transition: background-color 0.3s ease;
-        }
-
-        .footer .button:hover {
-            background-color: #fff;
-            color: #EFA9FA;
-            border: 2px solid #EFA9FA;
-        }
-
-        /* Selected Button Style */
-        .footer .button.selected {
-            background-color: #EFA9FA;
-            color: black;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
-        }
-
-        .questions-container, .statistics-container, .respondents-container {
-            display: none;
-            margin-top: 30px;
-            padding: 20px;
-            background-color: #f9f9f9;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .question-table-container {
-            margin-bottom: 20px;
-        }
-
-        .question-table-container table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 0 auto;
-            background-color: #fff;
-            border: 1px solid #ddd;
-        }
-
-        .question-table-container table th {
-            background-color: #f4f4f4;
-            font-weight: bold;
-            text-align: center;
-            padding: 10px;
-            font-size: 18px;
-            color: #444;
-        }
-
-        .question-table-container table td {
-            padding: 10px;
-            border: 1px solid #ddd;
-            font-size: 16px;
-            color: #333;
-            text-align: left;
-        }
-
-        .question-table-container table td:nth-child(1) {
-            text-align: center;
-            width: 15%;
-            font-weight: bold;
-        }
-
-        .no-choices {
-            text-align: center;
-            font-style: italic;
-            color: #999;
-        }
-    </style>
+    <title><%= survey.title %></title>
+    <link rel="stylesheet" href="/admin/assets/css/inside_survey.css">
 </head>
 <body>
     <div class="container">
         <div class="header">
             <div class="header-left">surVEytes</div>
             <div class="header-right">
-                questionnaire #: <strong><%= survey.questionnaireID %></strong>  <!-- Display the questionnaire's ID -->
+                questionnaire #: <strong><%= survey.questionnaireID %></strong>  
             </div>
         </div>
 
-        <!-- Banner Section -->
         <div class="banner"></div>
 
-        <!-- Content Section -->
         <div class="content">
             <div class="table-container">
                 <table>
                     <thead>
                         <tr>
-                            <th><%= survey.title %></th>  <!-- Display the title of the survey -->
+                            <th><%= survey.title %></th>  
                         </tr>
                     </thead>
                     <tbody>
@@ -192,7 +34,7 @@
                                         <td>Date Published: <%= survey.formattedDatePublished %></td>
                                     </tr>
                                     <tr>
-                                        <td><strong><%= programName %></strong></td>  <!-- Display the program name -->
+                                        <td><strong><%= programName %></strong></td>  
                                         <td>Date Expiry: <%= survey.formattedExpirationDate %></td>
                                     </tr>
                                 </table>
@@ -203,7 +45,6 @@
             </div>
         </div>
 
-        <!-- Footer Section -->
         <div class="footer">
             <a href="#" class="button selected" id="btn-questionnaire">QUESTIONS</a>
             <a href="#" class="button" id="btn-statistics">STATISTICS</a>
@@ -211,8 +52,8 @@
         </div>
     </div>
 
-    <!-- Questions Container -->
-    <div class="questions-container" id="questions-container">
+    <!-- QUESTIONS SECTION -->
+    <div class="questions-container">
         <% questions.forEach((question) => { %>
             <div class="question-table-container">
                 <table>
@@ -225,7 +66,7 @@
                     </thead>
                     <tbody>
                         <% if (question.choices.length > 0) { %>
-                            <% question.choices.forEach((choice, index) => { %>
+                            <% question.choices.forEach((choice) => { %>
                                 <tr>
                                     <td><%= choice %></td>
                                 </tr>
@@ -241,16 +82,45 @@
         <% }); %>
     </div>
 
-     <!-- Statistics Container -->
-     <div class="statistics-container" id="statistics-container">
-        <p>No statistics available at the moment.</p> <!-- Replace with actual statistics content -->
+    <!-- STATISTICS SECTION -->
+    <div class="statistics-container">
+        <div class="statistics-table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Statistics Section</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>No statistics data available.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
-    <!-- Respondents Container -->
-    <div class="respondents-container" id="respondents-container">
-        <p>No respondents available at the moment.</p> <!-- Replace with actual respondents content -->
+    <!-- RESPONDENTS SECTION -->
+    <div class="respondents-container">
+        <div class="respondent-table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Respondents Section</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>No respondents data available.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
-    <script src="../assets/js/inside_survey.js"></script> <!-- Include the JS -->
+    <!-- Link to the external JS file -->
+    <script src="/admin/assets/js/inside_survey.js"></script>
+
+
 </body>
 </html>
