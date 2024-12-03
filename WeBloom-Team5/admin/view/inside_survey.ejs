@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Survey Layout</title>
+    <title><%= survey.title %></title>  <!-- Display the title of the survey -->
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -18,6 +18,7 @@
             border: 1px solid #ccc;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
             background-color: #fff;
+            border-radius: 30px;
         }
 
         .header {
@@ -109,14 +110,65 @@
             color: black;
             box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
         }
+
+        .questions-container, .statistics-container, .respondents-container {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-table-container {
+            margin-bottom: 20px;
+        }
+
+        .question-table-container table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto;
+            background-color: #fff;
+            border: 1px solid #ddd;
+        }
+
+        .question-table-container table th {
+            background-color: #f4f4f4;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            font-size: 18px;
+            color: #444;
+        }
+
+        .question-table-container table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+            color: #333;
+            text-align: left;
+        }
+
+        .question-table-container table td:nth-child(1) {
+            text-align: center;
+            width: 15%;
+            font-weight: bold;
+        }
+
+        .no-choices {
+            text-align: center;
+            font-style: italic;
+            color: #999;
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- Header Section -->
         <div class="header">
             <div class="header-left">surVEytes</div>
-            <div class="header-right">questionnaire no.: <strong>986521</strong></div>
+            <div class="header-right">
+                questionnaire #: <strong><%= survey.questionnaireID %></strong>  <!-- Display the questionnaire's ID -->
+            </div>
         </div>
 
         <!-- Banner Section -->
@@ -124,12 +176,11 @@
 
         <!-- Content Section -->
         <div class="content">
-            <!-- Table Section -->
             <div class="table-container">
                 <table>
                     <thead>
                         <tr>
-                            <th>Student Satisfaction with Learning Resources and Facilities</th>
+                            <th><%= survey.title %></th>  <!-- Display the title of the survey -->
                         </tr>
                     </thead>
                     <tbody>
@@ -137,12 +188,12 @@
                             <td>
                                 <table>
                                     <tr>
-                                        <td><strong>S.Y. 2024 - 2025 | 1st sem</strong></td>
-                                        <td>Date Published: 00/00/000</td>
+                                        <td><strong><%= survey.evalautionPeriod %></strong></td>
+                                        <td>Date Published: <%= survey.formattedDatePublished %></td>
                                     </tr>
                                     <tr>
-                                        <td><strong>Information Technology</strong></td>
-                                        <td>Date Expiry: 00/00/000</td>
+                                        <td><strong><%= programName %></strong></td>  <!-- Display the program name -->
+                                        <td>Date Expiry: <%= survey.formattedExpirationDate %></td>
                                     </tr>
                                 </table>
                             </td>
@@ -160,23 +211,46 @@
         </div>
     </div>
 
-    <script>
-        // Select all buttons
-        const buttons = document.querySelectorAll('.footer .button');
+    <!-- Questions Container -->
+    <div class="questions-container" id="questions-container">
+        <% questions.forEach((question) => { %>
+            <div class="question-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th colspan="2">
+                                <%= question.questionText %>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (question.choices.length > 0) { %>
+                            <% question.choices.forEach((choice, index) => { %>
+                                <tr>
+                                    <td><%= choice %></td>
+                                </tr>
+                            <% }); %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="2" class="no-choices">No choices available</td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        <% }); %>
+    </div>
 
-        // Add click event to each button
-        buttons.forEach(button => {
-            button.addEventListener('click', function (event) {
-                // Prevent default anchor behavior
-                event.preventDefault();
+     <!-- Statistics Container -->
+     <div class="statistics-container" id="statistics-container">
+        <p>No statistics available at the moment.</p> <!-- Replace with actual statistics content -->
+    </div>
 
-                // Remove 'selected' class from all buttons
-                buttons.forEach(btn => btn.classList.remove('selected'));
+    <!-- Respondents Container -->
+    <div class="respondents-container" id="respondents-container">
+        <p>No respondents available at the moment.</p> <!-- Replace with actual respondents content -->
+    </div>
 
-                // Add 'selected' class to the clicked button
-                this.classList.add('selected');
-            });
-        });
-    </script>
+    <script src="../assets/js/inside_survey.js"></script> <!-- Include the JS -->
 </body>
 </html>
