@@ -1,17 +1,34 @@
-const createConnection = require('../../backend/node/dbcon.js'); 
+const mysql = require('C:/wamp64/www/webloom/WeBloom-Team5/admin/backend/node/node_modules/mysql2/promise');
 
+// Create a connection to the database
+const createConnection = async () => {
+    return mysql.createConnection({
+        host: 'localhost', // Replace with your database host if needed
+        user: 'root',      // Replace with your database username
+        password: '',      // Replace with your database password
+        database: 'webloom', // Replace with your database name
+    });
+};
+
+/**
+ * Fetch all distinct questionnaires with program details.
+ * @returns {Promise<Array>} List of questionnaires with associated program names.
+ */
 async function getAllQuestionnaires() {
     const query = `
-        SELECT DISTINCT questionnaires.title, programs.programName, programs.programID
+        SELECT DISTINCT 
+            questionnaires.title, 
+            programs.programName, 
+            programs.programID
         FROM questionnaires
         JOIN programs ON questionnaires.programID = programs.programID
-        ORDER BY 1
+        ORDER BY questionnaires.title ASC;
     `;
 
     try {
-        const connection = await createConnection();
+        const connection = await createConnection(); // Establish a new connection
         const [rows] = await connection.execute(query);
-        await connection.end();
+        await connection.end(); // Close the connection
         return rows;
     } catch (error) {
         console.error("Error fetching questionnaires:", error.message);
@@ -19,16 +36,21 @@ async function getAllQuestionnaires() {
     }
 }
 
+/**
+ * Fetch all programs from the database.
+ * @returns {Promise<Array>} List of programs.
+ */
 async function getAllPrograms() {
     const query = `
         SELECT programID, programName
         FROM programs
+        ORDER BY programName ASC;
     `;
 
     try {
-        const connection = await createConnection();
+        const connection = await createConnection(); // Establish a new connection
         const [rows] = await connection.execute(query);
-        await connection.end();
+        await connection.end(); // Close the connection
         return rows;
     } catch (error) {
         console.error("Error fetching programs:", error.message);
@@ -36,6 +58,7 @@ async function getAllPrograms() {
     }
 }
 
+// Export the functions for use in other files
 module.exports = {
     getAllQuestionnaires,
     getAllPrograms,

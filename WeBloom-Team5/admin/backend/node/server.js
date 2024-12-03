@@ -18,7 +18,6 @@ const pool = mysql.createPool({
 
 app.use('/admin/assets', express.static(path.join(__dirname, '../../assets')));
 
-
 // Middleware
 app.use(express.json());
 app.set('view engine', 'ejs');
@@ -65,6 +64,78 @@ app.get('/admin_survey', async (req, res) => {
     } catch (error) {
         console.error("Error in admin survey route:", error.message);
         res.status(500).send('Internal Server Error');
+    }
+});
+
+app.get('/inside_survey/:title', async (req, res) => {
+    const title = decodeURIComponent(req.params.title); // Decode the title from the URL
+
+    try {
+        // Query the database for the questionnaire details by title
+        const [questionnaireRows] = await pool.query(
+            'SELECT * FROM questionnaires WHERE title = ?',
+            [title]
+        );
+
+        if (questionnaireRows.length === 0) {
+            return res.status(404).send('Questionnaire not found');
+        }
+
+        const questionnaire = questionnaireRows[0];
+
+        // Query the database for the program name
+        const [programRows] = await pool.query(
+            'SELECT programName FROM programs WHERE programID = ?',
+            [questionnaire.programID]
+        );
+
+        const programName = programRows.length > 0 ? programRows[0].programName : 'Unknown Program';
+
+        // Format dates
+        const formattedDatePublished = questionnaire.datePublished
+            ? new Date(questionnaire.datePublished).toLocaleDateString('en-US', {
+                  weekday: 'long',
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+              })
+            : 'Not Published';
+
+        const formattedExpirationDate = questionnaire.expirationDate
+            ? new Date(questionnaire.expirationDate).toLocaleDateString('en-US', {
+                  weekday: 'long',
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+              })
+            : 'No Expiration';
+
+        // Query the questions for the questionnaire
+        const [questions] = await pool.query(
+            'SELECT q.questionID, q.questionText, q.questionType FROM questions q JOIN questionnaires qt ON q.questionID = qt.questionID WHERE qt.title = ?',
+            [title]
+        );
+
+        // For each question, fetch its choices
+        const questionsWithChoices = await Promise.all(
+            questions.map(async (question) => {
+                const [choices] = await pool.query(
+                    'SELECT choice FROM choices WHERE questionID = ?',
+                    [question.questionID]
+                );
+                return { ...question, choices: choices.map((c) => c.choice) };
+            })
+        );
+
+        // Render the inside_survey view
+        res.render('inside_survey', {
+            survey: { ...questionnaire, formattedDatePublished, formattedExpirationDate },
+            programName, // Pass the program name to the view
+            questions: questionsWithChoices, // Pass questions with choices to the view
+        });
+    } catch (error) {
+        console.error('Error fetching data:', error);
+        res.status(500).send('Server error');
     }
 });
 
