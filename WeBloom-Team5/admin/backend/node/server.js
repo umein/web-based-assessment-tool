@@ -99,7 +99,7 @@ app.get('/inside_survey/:title', async (req, res) => {
                   month: 'long',
                   day: 'numeric',
               })
-            : 'Not Published';
+            : '';
 
         const formattedExpirationDate = questionnaire.expirationDate
             ? new Date(questionnaire.expirationDate).toLocaleDateString('en-US', {
@@ -108,7 +108,7 @@ app.get('/inside_survey/:title', async (req, res) => {
                   month: 'long',
                   day: 'numeric',
               })
-            : 'No Expiration';
+            : '';
 
         // Query the questions for the questionnaire
         const [questions] = await pool.query(
