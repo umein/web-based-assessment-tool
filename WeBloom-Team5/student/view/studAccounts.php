@@ -19,7 +19,16 @@
             <div class="navbar-buttons">
                 <a class="nav-btn" href="studHome.php">home</a>
                 <a class="nav-btn" href="studAccounts.php">profile</a>
-                <a class="logout-btn" href="logout.php">logout</a>
+                <a class="logout-btn" href="#" id="logoutBtn">logout</a>
+                <div class="overlay" id="logoutOverlay">
+                    <div class="overlay-content">
+                        <h2>Are you sure you want to log out?</h2>
+                        <div class="overlay-actions">
+                            <button id="confirmLogout" class="confirm-btn">Yes</button>
+                            <button id="cancelLogout" class="cancel-btn">No</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </nav>
     </header>
@@ -27,9 +36,7 @@
     <main>
         <div class="account- " id="accountContainer">
             <div class="surveyh-container" style="margin-top: 15vh; display: block;">
-                <?php
-                require_once '../../student/backend/php/getCredentials.php';
-                ?>
+
             </div>
             <div class="orb-container" id="orbContainer" style="height: 90vh; margin-top: -15%"></div>
         </div>
@@ -41,8 +48,9 @@
             </div>
 
             <div class="about-cntr" id="aboutContainer">
-                <h2>About</h2>
-                <p>Sample sample sample sample sample.</p>
+                <?php
+                require_once '../../student/backend/php/getCredentials.php';
+                ?>
             </div>
 
             <div class="acts-cntr" id="activitiesContainer">
