@@ -7,12 +7,12 @@
             <th>UPDATES</th>
         </tr>
         <tr>
-            <td><button class="footer-btn">questionnaires</button></td>
+            <td><a href="studHome.php#surveyContainer" class="footer-btn">questionnaires</a></td>
             <td><button class="footer-btn">privacy policy</button></td>
             <td><button class="footer-btn">facebook</button></td>
         </tr>
         <tr>
-            <td><button class="footer-btn">history</button></td>
+            <td><a href="studAccounts.php?section=activities" class="footer-btn">history</a></td>
             <td><button class="footer-btn">terms & conditions</button></td>
             <td><button class="footer-btn">g-mail</button></td>
         </tr>
