@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey Layout</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fdfdfd;
+        }
+
+        .container {
+            width: 90%;
+            margin: 20px auto;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .header-left {
+            font-weight: bold;
+            font-size: 20px;
+            color: #040404;
+        }
+
+        .header-right {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .banner {
+            background-color: #EFA9FA;
+            height: 150px;
+        }
+
+        .content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .table-container {
+            margin: 20px auto;
+            width: 80%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #040404;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .footer {
+            border-top: 1px solid #ccc;
+            display: flex;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        .footer .button {
+            margin: 0 10px;
+            padding: 10px 20px;
+            background-color: #040404;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+
+        .footer .button:hover {
+            background-color: #fff;
+            color: #EFA9FA;
+            border: 2px solid #EFA9FA;
+        }
+
+        /* Selected Button Style */
+        .footer .button.selected {
+            background-color: #EFA9FA;
+            color: black;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="header-left">surVEytes</div>
+            <div class="header-right">questionnaire no.: <strong>986521</strong></div>
+        </div>
+
+        <!-- Banner Section -->
+        <div class="banner"></div>
+
+        <!-- Content Section -->
+        <div class="content">
+            <!-- Table Section -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Satisfaction with Learning Resources and Facilities</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <table>
+                                    <tr>
+                                        <td><strong>S.Y. 2024 - 2025 | 1st sem</strong></td>
+                                        <td>Date Published: 00/00/000</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Information Technology</strong></td>
+                                        <td>Date Expiry: 00/00/000</td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Footer Section -->
+        <div class="footer">
+            <a href="#" class="button selected" id="btn-questionnaire">QUESTIONS</a>
+            <a href="#" class="button" id="btn-statistics">STATISTICS</a>
+            <a href="#" class="button" id="btn-respondents">RESPONDENTS</a>
+        </div>
+    </div>
+
+    <script>
+        // Select all buttons
+        const buttons = document.querySelectorAll('.footer .button');
+
+        // Add click event to each button
+        buttons.forEach(button => {
+            button.addEventListener('click', function (event) {
+                // Prevent default anchor behavior
+                event.preventDefault();
+
+                // Remove 'selected' class from all buttons
+                buttons.forEach(btn => btn.classList.remove('selected'));
+
+                // Add 'selected' class to the clicked button
+                this.classList.add('selected');
+            });
+        });
+    </script>
+</body>
+</html>
