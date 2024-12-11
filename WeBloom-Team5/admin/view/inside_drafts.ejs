@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= survey.title %></title>
+    <link rel="stylesheet" href="/admin/assets/css/inside_drafts.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-left">surVEytes</div>
+            <div class="header-right">
+                questionnaire #: <strong><%= survey.questionnaireID %></strong>  
+            </div>
+        </div>
+
+        <div class="banner"></div>
+
+        <div class="content">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><%= survey.title %></th>  
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <table>
+                                    <tr>
+                                        <td><strong><%= survey.evalautionPeriod %></strong></td>
+                                        <td>Date Published: <%= survey.formattedDatePublished %></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong><%= programName %></strong></td>  
+                                        <td>Date Expiry: <%= survey.formattedExpirationDate %></td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUESTIONS SECTION -->
+    <div class="questions-container">
+        <% questions.forEach((question) => { %>
+            <div class="question-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th colspan="2">
+                                <%= question.questionText %>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (question.choices.length > 0) { %>
+                            <% question.choices.forEach((choice) => { %>
+                                <tr>
+                                    <td><%= choice %></td>
+                                </tr>
+                            <% }); %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="2" class="no-choices">No choices available</td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        <% }); %>
+    </div>
+
+
+</body>
+</html>

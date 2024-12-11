@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const programID = box.getAttribute("data-program-id");
             const title = box.querySelector(".box-title").textContent;
             // Redirect to inside_survey with the title as a URL parameter
-            window.location.href = `/inside_survey/${encodeURIComponent(title)}`;
+            window.location.href = `/inside_drafts/${encodeURIComponent(title)}`;
         });
     });
 
