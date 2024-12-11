@@ -21,11 +21,12 @@ session_start();
             <a class="logout-btn" href="#" id="logoutBtn">logout</a>
             <div class="overlay" id="logoutOverlay">
                 <div class="overlay-content">
-                    <h2>Are you sure you want to log out?</h2>
+                    <h2 id="logout-message">Are you sure you want to log out?</h2>
                     <div class="overlay-actions">
                         <button id="confirmLogout" class="confirm-btn">Yes</button>
-                        <button id="cancelLogout" class="cancel-btn">No</button>
+                        <button id="cancelLogout" class="cancel-btn">No</button>  
                     </div>
+                    <h2 class= "logout-warning" style="color:red;">WARNING: Answers won't be saved when you log out.</h2>
                 </div>
             </div>
         </div>
