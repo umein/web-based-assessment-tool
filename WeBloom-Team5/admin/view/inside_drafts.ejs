@@ -13,6 +13,14 @@
             <div class="header-right">
                 questionnaire #: <strong><%= survey.questionnaireID %></strong>  
             </div>
+            <button class="delete-button">
+                <img src="/admin/assets/imgs/garbage-icon.png" alt="Delete Icon" class="delete-img">
+                <span>DELETE</span>
+            </button>
+            <button class="publish-button">
+                PUBLISH
+            </button>
+            
         </div>
 
         <div class="banner"></div>
@@ -44,11 +52,16 @@
                 </table>
             </div>
         </div>
+        <button class="add-question">+ Add Questions</button>
     </div>
 
     <!-- QUESTIONS SECTION -->
     <div class="questions-container">
         <% questions.forEach((question) => { %>
+            <button class="delete-question">
+                <img src="/admin/assets/imgs/garbage-icon.png" alt="Delete Icon" class="delete-img">
+                <span>Delete Question</span>
+            </button>
             <div class="question-table-container">
                 <table>
                     <thead>
