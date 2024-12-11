@@ -1,4 +1,4 @@
-const mysql = require('C:/wamp64/www/webloom/WeBloom-Team5/admin/backend/node/node_modules/mysql2/promise');
+const mysql = require('../../backend/node/node_modules/mysql2/promise');
 
 // Create a connection to the database
 const createConnection = async () => {
