@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" type="text/css" href="../../admin/assets/css/Admin_home.css">
+</head>
+
+<body>
+    <header>
+    <div class="left-section">
+            <p><span id="title">sur</span>v<span id="title">e</span>ytes</p>
+        </div>
+        <div class="right-section">
+            <ul class="nav">
+                <li><a href="#">home</a></li>
+                <li><a href="#">surveys</a></li>
+                <li><a href="#">drafts</a></li>
+                <li><a href="#">questions</a></li>
+                <li><a href="#">logout</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+    <div class= intro_container>
+        <h1>Welcome back, <?php echo htmlspecialchars(ucfirst($_SESSION['username'])); ?>!</h1>
+        <p>You have the power to improve the educational experience <br> for the future generations.</p>
+        <button onclick="location.href='#QC'">Get Started</button>
+    </div>
+
+    <section id=QC>
+        <div class= questionaires_container>
+            <h1>Questionnaires</h1>
+            <button onclick="location.href='/admin_survey'" class="viewAll_button">View All Questionnaires</button>
+            <div class= search_container>
+                <input type="text" class="searchTF" id="searchInput" placeholder="Search here...">
+                <button class="filter_button" >
+                    <img src="..\..\admin\assets\imgs\filter-icon.png" alt="Filter Icon">
+                </button>
+                <button type= "button" class="search_button" id="searchBtn">Search</button>
+            </div>
+            <div class= card_container id= "cards">
+                <% if (questionnaires.length > 0) { %>
+                    <% questionnaires.forEach(questionnaire => { %>
+                        <div class="survey-holder">
+                            <a href="/inside_survey.ejs?id=<%= questionnaire.questionnaireID %>">
+                                <h1><%= questionnaire.title %></h1>
+                                <p style="color: gray;"><small>Status: <%= questionnaire.publicationStatus %> <br>Last updated: <%= questionnaire.datePublished %></small></p>
+                                <img src="../../student/assets/imgs/arrow.png" alt="Arrow" class="card-arrow">
+                            </a>
+                        </div>
+                    <% }) %>
+                <% } else { %>
+                    <p>No questionnaires available.</p>
+                <% } %>
+            </div> 
+        </div>
+    </section>
+
+    <div class= stats_container>
+        <h1>sjdhfsewoieyruowincm nlksdcskldfj</h1> 
+
+    </div>
+
+    </main>
+
+    <footer></footer>
+</body>
+</html>

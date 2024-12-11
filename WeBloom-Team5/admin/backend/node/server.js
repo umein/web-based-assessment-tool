@@ -24,6 +24,17 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, '../../view'));  
 
 // Routes
+// Route to render Admin_home
+app.get('/Admin_home', async (req, res) => {
+    try {
+        const questionnaires = await getAllQuestionnaires();
+        res.render('Admin_home', { questionnaires});
+    } catch (error) {
+        console.error("Error in Admin home route:", error.message);
+        res.status(500).send('Internal Server Error');
+    }
+});
+
 app.get('/questionnaires', async (req, res) => {
     try {
         const [rows] = await pool.query('SELECT * FROM questionnaires');
