@@ -33,7 +33,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 if ($user['role'] === 'Admin') {
                     echo "<script>
-                            window.location.href = '../admin/view/Admin.php';
+                            window.location.href = '../admin/view/Admin_home.php';
                           </script>";
                     die();
                 }

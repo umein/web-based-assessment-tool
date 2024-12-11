@@ -24,6 +24,17 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, '../../view'));  
 
 // Routes
+// Route to render Admin_home
+app.get('/Admin_home', async (req, res) => {
+    try {
+        const questionnaires = await getAllQuestionnaires();
+        res.render('Admin_home', { questionnaires});
+    } catch (error) {
+        console.error("Error in Admin home route:", error.message);
+        res.status(500).send('Internal Server Error');
+    }
+});
+
 app.get('/questionnaires', async (req, res) => {
     try {
         const [rows] = await pool.query('SELECT * FROM questionnaires');
@@ -146,22 +157,11 @@ app.get('/inside_survey/:title', async (req, res) => {
             })
         );
 
-        // Query the respondents for the questionnaire
-        const [respondents] = await pool.query(
-            `SELECT r.studentID, r.responseDate, u.lastName, u.firstName 
-            FROM responses r 
-            INNER JOIN students s ON r.studentID = s.studentID 
-            INNER JOIN users u ON s.userID = u.userID 
-            WHERE r.questionnaireID = ?`,
-            [questionnaire.questionnaireID]
-        );
-
         // Render the inside_survey view
         res.render('inside_survey', {
             survey: { ...questionnaire, formattedDatePublished, formattedExpirationDate },
             programName, // Pass the program name to the view
             questions: questionsWithChoices, // Pass questions with choices to the view
-            respondents // Pass the respondents to the view
         });
     } catch (error) {
         console.error('Error fetching data:', error);
@@ -240,20 +240,6 @@ app.get('/inside_drafts/:title', async (req, res) => {
         res.status(500).send('Server error');
     }
 });
-
-app.get('/add_questionnaire', async (req, res) => {
-    try {
-        // Fetch the programs from the database
-        const [programs] = await pool.query('SELECT programID, programName FROM programs');
-        
-        // Render the add_questionnaire page, passing the programs list
-        res.render('add_questionnaire', { programs });
-    } catch (error) {
-        console.error("Error fetching programs:", error.message);
-        res.status(500).send('Error fetching programs');
-    }
-});
-
 
 // Start the Server
 app.listen(3000, () => {

@@ -9,7 +9,7 @@
 <body>
     <div class="container">
         <div class="header">
-            <div class="header-left"><span class="title">sur</span>v<span class="title">e</span>ytes</div>
+            <div class="header-left">surVEytes</div>
             <div class="header-right">
                 questionnaire #: <strong><%= survey.questionnaireID %></strong>  
             </div>
@@ -85,33 +85,18 @@
     <!-- STATISTICS SECTION -->
     <div class="statistics-container">
         <div class="statistics-table-container">
-            <% questions.forEach((question) => { %>
-                <div class="question-table-container">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th colspan="2">
-                                    <%= question.questionText %>
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <% if (question.choices.length > 0) { %>
-                                <% question.choices.forEach((choice) => { %>
-                                    <tr>
-                                        <td><%= choice %></td>
-                                        <td>Responses:</td>
-                                    </tr>
-                                <% }); %>
-                            <% } else { %>
-                                <tr>
-                                    <td colspan="2" class="no-choices">No choices available</td>
-                                </tr>
-                            <% } %>
-                        </tbody>
-                    </table>
-                </div>
-            <% }); %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Statistics Section</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>No statistics data available.</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </div>
 
@@ -121,27 +106,13 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Student ID</th>
-                        <th>Last Name</th>
-                        <th>First Name</th>
-                        <th>Response Date</th>
+                        <th>Respondents Section</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <% if (respondents.length > 0) { %>
-                        <% respondents.forEach((respondent) => { %>
-                            <tr>
-                                <td><%= respondent.studentID %></td>
-                                <td><%= respondent.lastName %></td>
-                                <td><%= respondent.firstName %></td>
-                                <td><%= new Date(respondent.responseDate).toLocaleDateString('en-US') %></td>
-                            </tr>
-                        <% }); %>
-                    <% } else { %>
-                        <tr>
-                            <td colspan="4" class="no-respondents">No respondents data available.</td>
-                        </tr>
-                    <% } %>
+                    <tr>
+                        <td>No respondents data available.</td>
+                    </tr>
                 </tbody>
             </table>
         </div>
