@@ -36,6 +36,34 @@ async function getAllQuestionnaires() {
     }
 }
 
+async function getAllRespondents() {
+    const query = `
+        SELECT 
+            u.lastname AS LastName,
+            u.firstname AS FirstName,
+            r.responseDate AS ResponseDate
+        FROM 
+            responses r
+        INNER JOIN 
+            students s ON r.studentID = s.studentID
+        INNER JOIN 
+            users u ON s.userID = u.userID
+        ORDER BY 
+            r.responseDate DESC;
+
+    `;
+
+    try {
+        const connection = await createConnection(); // Establish a new connection
+        const [rows] = await connection.execute(query);
+        await connection.end(); // Close the connection
+        return rows;
+    } catch (error) {
+        console.error("Error fetching respondents:", error.message);
+        throw error;
+    }
+}
+
 async function getAllDraftQuestionnaires() {
     const query = `
         SELECT DISTINCT 

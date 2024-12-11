@@ -146,11 +146,22 @@ app.get('/inside_survey/:title', async (req, res) => {
             })
         );
 
+        // Query the respondents for the questionnaire
+        const [respondents] = await pool.query(
+            `SELECT r.studentID, r.responseDate, u.lastName, u.firstName 
+            FROM responses r 
+            INNER JOIN students s ON r.studentID = s.studentID 
+            INNER JOIN users u ON s.userID = u.userID 
+            WHERE r.questionnaireID = ?`,
+            [questionnaire.questionnaireID]
+        );
+
         // Render the inside_survey view
         res.render('inside_survey', {
             survey: { ...questionnaire, formattedDatePublished, formattedExpirationDate },
             programName, // Pass the program name to the view
             questions: questionsWithChoices, // Pass questions with choices to the view
+            respondents // Pass the respondents to the view
         });
     } catch (error) {
         console.error('Error fetching data:', error);
