@@ -5,7 +5,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const filterButton = document.querySelector(".filter-button");
     const dropdownMenu = document.getElementById("dropdown-menu");
     const boxes = Array.from(dataContainer.getElementsByClassName("box"));
-    const addQuestion = document.querySelector(".add-questionnaire");
 
     // Filter functionality
     filterButton.addEventListener("click", () => {
@@ -55,8 +54,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Initial rendering of boxes
     renderBoxes(boxes);
-
-    addQuestion.addEventListener("click", () => {
-        window.location.href = `/add_questionnaire`;
-    });
 });
