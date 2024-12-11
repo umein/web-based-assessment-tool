@@ -1,7 +1,7 @@
 const path = require('path');
 const mysql = require('mysql2/promise'); 
 const express = require('express');
-const { getAllQuestionnaires, getAllPrograms } = require('../../assets/models/adminQueries.js');
+const { getAllQuestionnaires, getAllPrograms, getAllDraftQuestionnaires } = require('../../assets/models/adminQueries.js');
 
 const app = express();
 
@@ -63,6 +63,25 @@ app.get('/admin_survey', async (req, res) => {
         res.render('admin_survey', { data: questionnaires, programs: programMap });
     } catch (error) {
         console.error("Error in admin survey route:", error.message);
+        res.status(500).send('Internal Server Error');
+    }
+});
+
+// Admin Drafts Route
+app.get('/admin_drafts', async (req, res) => {
+    try {
+        const questionnaires = await getAllDraftQuestionnaires();
+        const programs = await getAllPrograms();
+
+        // Map programs to easily reference program names by programID
+        const programMap = programs.reduce((acc, program) => {
+            acc[program.programID] = program.programName;
+            return acc;
+        }, {});
+
+        res.render('admin_drafts', { data: questionnaires, programs: programMap });
+    } catch (error) {
+        console.error("Error in admin drafts route:", error.message);
         res.status(500).send('Internal Server Error');
     }
 });

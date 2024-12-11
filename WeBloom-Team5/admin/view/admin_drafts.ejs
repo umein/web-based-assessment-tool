@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questionnaires</title>
+    <link rel="stylesheet" href="/admin/assets/css/admin_drafts.css">
+</head>
+<body>
+    <header>
+        <div class="left-section">
+            <p><span id="title">sur</span>v<span id="title">e</span>ytes</p>
+        </div>
+        <div class="right-section">
+            <ul class="nav">
+                <li><a href="#">home</a></li>
+                <li><a href="#">surveys</a></li>
+                <li><a href="#">drafts</a></li>
+                <li><a href="#">questions</a></li>
+                <li><a href="#">logout</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="search-container">
+        <input type="text" class="search-input" placeholder="Search...">
+        <div class="search-icon">
+            <img src="/admin/assets/imgs/search-icon.png" alt="Search Icon">
+        </div>
+        <button class="erase-button">
+            <img src="/admin/assets/imgs/cancel-icon.png" alt="Erase Icon">
+        </button>
+        <button class="filter-button">
+            <img src="/admin/assets/imgs/filter-icon.png" alt="Filter Icon">
+        </button>
+        <div class="dropdown-menu" id="dropdown-menu">
+            <% Object.keys(programs).forEach(programID => { %>
+                <div class="dropdown-item" data-program-id="<%= programID %>">
+                    <%= programs[programID] %>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+    <button class="add-questionnaire">+ Add Questionnaire</button>
+    <div class="search-rectangle"></div>
+    <div class="container-grid" id="data-container">
+        <% data.forEach(item => { %>
+            <a href="/inside_survey/<%= encodeURIComponent(item.title) %>">
+                <div class="box" data-program-id="<%= item.programID %>">
+                    <div class="box-title"><%= item.title %></div>
+                    <div class="capsule"><%= programs[item.programID] %></div>
+                </div>
+            </a>            
+        <% }) %>
+    </div>
+    
+    <script src="/admin/assets/js/admin_drafts.js"></script>
+</body>
+</html>

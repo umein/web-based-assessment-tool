@@ -36,6 +36,30 @@ async function getAllQuestionnaires() {
     }
 }
 
+async function getAllDraftQuestionnaires() {
+    const query = `
+        SELECT DISTINCT 
+            questionnaires.title, 
+            programs.programName, 
+            programs.programID
+        FROM questionnaires
+        JOIN programs ON questionnaires.programID = programs.programID
+        WHERE questionnaires.publicationStatus LIKE 'Not Published'
+        ORDER BY questionnaires.title ASC;
+
+    `;
+
+    try {
+        const connection = await createConnection(); // Establish a new connection
+        const [rows] = await connection.execute(query);
+        await connection.end(); // Close the connection
+        return rows;
+    } catch (error) {
+        console.error("Error fetching questionnaires:", error.message);
+        throw error;
+    }
+}
+
 /**
  * Fetch all programs from the database.
  * @returns {Promise<Array>} List of programs.
@@ -62,4 +86,5 @@ async function getAllPrograms() {
 module.exports = {
     getAllQuestionnaires,
     getAllPrograms,
+    getAllDraftQuestionnaires
 };
