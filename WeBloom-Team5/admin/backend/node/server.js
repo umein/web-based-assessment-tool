@@ -230,6 +230,20 @@ app.get('/inside_drafts/:title', async (req, res) => {
     }
 });
 
+app.get('/add_questionnaire', async (req, res) => {
+    try {
+        // Fetch the programs from the database
+        const [programs] = await pool.query('SELECT programID, programName FROM programs');
+        
+        // Render the add_questionnaire page, passing the programs list
+        res.render('add_questionnaire', { programs });
+    } catch (error) {
+        console.error("Error fetching programs:", error.message);
+        res.status(500).send('Error fetching programs');
+    }
+});
+
+
 // Start the Server
 app.listen(3000, () => {
     console.log(`Server running at http://localhost:3000`);

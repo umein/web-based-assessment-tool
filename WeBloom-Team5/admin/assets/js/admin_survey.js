@@ -54,4 +54,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Initial rendering of boxes
     renderBoxes(boxes);
+
+    
 });
