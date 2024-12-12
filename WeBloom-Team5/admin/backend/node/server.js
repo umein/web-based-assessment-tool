@@ -242,7 +242,6 @@ app.get('/inside_drafts/:title', async (req, res) => {
     }
 });
 
-<<<<<<< HEAD
 app.get('/add_questionnaire', async (req, res) => {
     try {
         const questions = await getQuestions();
@@ -320,8 +319,141 @@ app.post('/save-questionnaire', async (req, res) => {
     }
 });
 
-=======
->>>>>>> 80c4a0131c5f95593630f1a7a68266916ac6417e
+//Route for edit delete survey
+app.get('/editDeleteSurvey', async (req, res) => {
+    try {
+        const [questionnaires] = await pool.query('SELECT * FROM questionnaires');
+        const [questions] = await pool.query('SELECT * FROM questions');
+        const questionsWithChoices = await Promise.all(
+            questions.map(async (question) => {
+                const [choices] = await pool.query(
+                    'SELECT choice FROM choices WHERE questionID = ?',
+                    [question.questionID]
+                );
+                return { ...question, choices: choices.map(c => c.choice) };
+            })
+        );
+        const successMessage = req.query.success || ''; 
+        res.render('editDeleteSurvey', { questionnaires, questions: questionsWithChoices, successMessage });
+    } catch (error) {
+        console.error('Error fetching surveys or questions:', error);
+        res.status(500).send('Server Error: Unable to fetch survey data');
+    }
+});
+
+app.post('/addQuestion', async (req, res) => {
+    const { category_id, type, question, choices } = req.body;
+    if (!category_id || !type || !question || !choices) {
+        return res.status(400).json({ success: false, message: 'All fields are required.' });
+    }
+
+    try {
+
+        const [result] = await pool.query(
+            'INSERT INTO questions (categoryID, questionType, questionText) VALUES (?, ?, ?)',
+            [category_id, type, question]
+        );
+        const questionID = result.insertId;
+        const choicesArray = choices.split(',').map(choice => choice.trim());
+        for (const choice of choicesArray) {
+            await pool.query(
+                'INSERT INTO choices (questionID, choice) VALUES (?, ?)',
+                [questionID, choice]
+            );
+        }
+
+        res.json({ success: true, message: 'Question added successfully!' });
+    } catch (error) {
+        console.error('Error adding question:', error.message);
+        res.status(500).json({ success: false, message: 'Failed to add the question. Please try again.' });
+    }
+});
+
+app.get('/searchQuestions', async (req, res) => {
+    const searchQuery = req.query.search.toLowerCase();
+    try {
+        const [questions] = await pool.query('SELECT * FROM questions');
+        const questionsWithChoices = await Promise.all(questions.map(async (question) => {
+            const [choices] = await pool.query('SELECT choice FROM choices WHERE questionID = ?', [question.questionID]);
+            return { ...question, choices: choices.map(c => c.choice) };
+        }));
+
+        const filteredQuestions = questionsWithChoices.filter(q =>
+            q.questionText.toLowerCase().includes(searchQuery) ||
+            q.choices.some(choice => choice.toLowerCase().includes(searchQuery))
+        );
+        res.json(filteredQuestions);
+    } catch (error) {
+        console.error('Error fetching questions:', error);
+        res.status(500).json({ error: 'Failed to fetch questions' });
+    }
+});
+
+app.delete('/deleteQuestion/:questionID', async (req, res) => {
+    const questionID = req.params.questionID;
+    try {
+        const resultChoices = await pool.query('DELETE FROM choices WHERE questionID = ?', [questionID]);
+        const resultQuestion = await pool.query('DELETE FROM questions WHERE questionID = ?', [questionID]);
+        if (resultQuestion.affectedRows > 0) {
+            return res.json({ success: true, message: 'Question and related entries deleted successfully!' });
+        } else {
+            return res.status(404).json({ success: false, message: 'Question not found or already deleted' });
+        }
+    } catch (err) {
+        console.error('Error during deletion process:', err);
+        return res.status(500).json({ success: false, message: 'An error occurred during the deletion process' });
+    }
+});
+
+
+
+app.post('/editQuestion/:questionID', async (req, res) => {
+    const { questionID } = req.params;
+    const { categoryID, type, questionText, choices } = req.body;
+    try {
+        await pool.query(
+            'UPDATE questions SET categoryID = ?, questionType = ?, questionText = ? WHERE questionID = ?',
+            [categoryID, type, questionText, questionID]
+        );
+
+        await pool.query('DELETE FROM choices WHERE questionID = ?', [questionID]);
+        const choicesArray = choices.split(',').map(choice => choice.trim());
+        for (const choice of choicesArray) {
+            await pool.query(
+                'INSERT INTO choices (questionID, choice) VALUES (?, ?)',
+                [questionID, choice]
+            );
+        }
+
+        res.redirect('/editDeleteSurvey?success=Question+updated+successfully');
+    } catch (error) {
+        console.error('Error editing question:', error.message);
+        res.status(500).json({ success: false, message: 'Error editing question' });
+    }
+});
+
+app.get('/getQuestionDetails/:questionID', async (req, res) => {
+    const { questionID } = req.params;
+    try {
+        const [question] = await pool.query('SELECT * FROM questions WHERE questionID = ?', [questionID]);
+        const [choices] = await pool.query('SELECT choice FROM choices WHERE questionID = ?', [questionID]);
+
+        if (question) {
+            res.json({
+                categoryID: question.categoryID,
+                type: question.questionType,
+                questionText: question.questionText,
+                choices: choices.map(choice => choice.choice)
+            });
+        } else {
+            res.status(404).json({ message: 'Question not found' });
+        }
+    } catch (error) {
+        console.error('Error fetching question details:', error.message);
+        res.status(500).json({ message: 'Error fetching question details' });
+    }
+});
+
 // Start the Server
 app.listen(3000, () => {
     console.log(`Server running at http://localhost:3000`);
