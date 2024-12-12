@@ -292,7 +292,7 @@ main {
 td{
     font-family: 'agrandir';
 }
-#delete{
+.delete, .edit, .add-new-question {
     font-family: 'agrandir';
     border: transparent;
     border-radius: 20px;
@@ -302,18 +302,12 @@ td{
     padding-bottom: 7px;
     padding-left: 17px;
     padding-right: 17px;
+    cursor: pointer;
 }
 
-#edit{
-    font-family: 'agrandir';
-    border: transparent;
-    border-radius: 20px;
-    background-color: #000000;
-    color: #f4f4f4;
-    padding-top: 7px;
-    padding-bottom: 7px;
-    padding-left: 17px;
-    padding-right: 17px;
+.delete:hover, .edit:hover, .add-new-question:hover {
+    background-color: rgb(255, 126, 236);
+    transition: background-color 0.3s ease;
 }
 
 @media (min-width: 980px) {
