@@ -61,7 +61,6 @@ app.post('/questionnaires', async (req, res) => {
     }
 });
 
-// Admin Survey Route
 app.get('/admin_survey', async (req, res) => {
     try {
         const questionnaires = await getAllQuestionnaires();
@@ -242,7 +241,6 @@ app.get('/inside_drafts/:title', async (req, res) => {
     }
 });
 
-<<<<<<< HEAD
 app.get('/add_questionnaire', async (req, res) => {
     try {
         const questions = await getQuestions();
@@ -270,58 +268,67 @@ app.get('/api/questions', async (req, res) => {
     }
 });
 
-// New Route for Saving Questionnaires
 app.post('/save-questionnaire', async (req, res) => {
     const {
         title,
         program,
+        schoolYear,
         semester,
-        evaluationPeriod,
-        expiryDate,
+        datePublished,
+        expirationDate,
         publicationStatus,
-        questions
+        selectedQuestions
     } = req.body;
 
+    // Combine school year and semester into one evaluationPeriod
+    const evaluationPeriod = `${schoolYear} ${semester}`;
+
+    // Backend validation
+    if (!title) {
+        return res.status(400).json({ success: false, message: "The title is required." });
+    }
+
+    if (!selectedQuestions || selectedQuestions.length === 0) {
+        return res.status(400).json({ success: false, message: "At least one question must be selected." });
+    }
+
     try {
-        // Get the last questionnaire ID and increment it
-        const [result] = await pool.query('SELECT MAX(questionnaireID) AS lastID FROM questionnaires');
-        const newQuestionnaireID = result[0].lastID + 1;
+        // Step 1: Retrieve the latest questionnaireID
+        const [latestIDResult] = await pool.execute(`
+            SELECT MAX(questionnaireID) AS latestID FROM questionnaires
+        `);
+        const latestID = latestIDResult[0].latestID || 0; // If no questionnaires, start from 0
+        const newQuestionnaireID = latestID + 1; // Increment by 1 for the new ID
 
-        // Insert questionnaire data into the questionnaires table
-        const questionnaireData = {
-            questionnaireID: newQuestionnaireID,
+        // Step 2: Insert into the database
+        const values = selectedQuestions.map(questionID => [
+            newQuestionnaireID,
             title,
-            programID: program,
-            evalautionPeriod: evaluationPeriod,
-            publicationStatus: publicationStatus,
-            expirationDate: expiryDate
-        };
+            questionID,
+            program,
+            evaluationPeriod,
+            publicationStatus,
+            expirationDate || null, // Insert expirationDate or NULL
+            datePublished || null // Insert datePublished or NULL
+        ]);
 
-        // Insert the questionnaire
-        await pool.query('INSERT INTO questionnaires SET ?', questionnaireData);
+        // Insert the questionnaire and questions into the database
+        if (values.length > 0) {
+            await pool.query(`
+                INSERT INTO questionnaires 
+                (questionnaireID, title, questionID, programID, evaluationPeriod, publicationStatus, expirationDate, datePublished) 
+                VALUES ?
+            `, [values]);
+        }
 
-        // Insert selected questions into the questionnaires_questions junction table
-        const questionInserts = questions.map(questionID => {
-            return pool.query(
-                'INSERT INTO questionnaires_questions (questionnaireID, questionID) VALUES (?, ?)',
-                [newQuestionnaireID, questionID]
-            );
-        });
-
-        // Wait for all question insertions to complete
-        await Promise.all(questionInserts);
-
-        // Return success response
-        res.json({ success: true, message: 'Questionnaire saved successfully' });
-
-    } catch (err) {
-        console.error('Error saving questionnaire:', err);
+        res.json({ success: true });
+    } catch (error) {
+        console.error('Error saving questionnaire:', error);
         res.status(500).json({ success: false, message: 'Error saving questionnaire' });
     }
 });
 
-=======
->>>>>>> 80c4a0131c5f95593630f1a7a68266916ac6417e
+
 // Start the Server
 app.listen(3000, () => {
     console.log(`Server running at http://localhost:3000`);
