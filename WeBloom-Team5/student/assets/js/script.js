@@ -370,6 +370,7 @@ document.addEventListener("DOMContentLoaded", () => {
         console.log("Loading missed responses");
         fetch("../../student/backend/php/getMissed.php")
             .then(response => {
+                console.log("Response status:", response.status); // Log the response status
                 if (!response.ok) {
                     throw new Error(`HTTP error! Status: ${response.status}`);
                 }
@@ -388,6 +389,45 @@ document.addEventListener("DOMContentLoaded", () => {
 function viewResponse() {
     window.location.href = "../../student/view/responses.php";
 }
+
+document.addEventListener("DOMContentLoaded", function() {
+    const questionnaireID = new URLSearchParams(window.location.search).get('questionnaireID');
+    
+    if (questionnaireID) {
+        fetch(`../../student/backend/php/getAnswers.php?questionnaireID=${questionnaireID}`)
+            .then(response => response.json())
+            .then(data => {
+                const container = document.getElementById('questionnaireContainer');
+
+                if (data.error) {
+                    container.innerHTML = `<p>${data.error}</p>`;
+                } else if (data.message) {
+                    container.innerHTML = `<p>${data.message}</p>`;
+                } else {
+                    data.forEach(question => {
+                        const questionDiv = document.createElement('div');
+                        questionDiv.classList.add('question-container');
+                        questionDiv.innerHTML = `
+                            <div class="question-row">
+                                <strong>Question:</strong><br>
+                                <span>${question.questionText}</span>
+                            </div>
+                            <div class="answer-row"></div>
+                        `;
+                        container.appendChild(questionDiv);
+                    });
+                }
+            })
+            .catch(error => {
+                const container = document.getElementById('questionnaireContainer');
+                container.innerHTML = `<p>Error: ${error.message}</p>`;
+            });
+    } else {
+        const container = document.getElementById('questionnaireContainer');
+        container.innerHTML = `<p>No questionnaire ID provided.</p>`;
+    }
+});
+
 
 //AJAX
 fetch('../../student/backend/getCredentials.php')

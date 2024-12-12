@@ -1,6 +1,5 @@
 <?php
 include '../../../shared/dbcon.php';
-
 session_start();
 
 if (isset($_SESSION['userID'])) {
@@ -8,11 +7,13 @@ if (isset($_SESSION['userID'])) {
 
     try {
         $query = "
-            SELECT DISTINCT q.title
+            SELECT DISTINCT q.questionnaireID, q.title
             FROM questionnaires q
-            LEFT JOIN responses r ON q.questionnaireID = r.questionnaireID AND r.studentID = (SELECT studentID FROM students WHERE userID = ?)
-            WHERE r.questionnaireID IS NULL
-            ORDER BY q.title";
+            LEFT JOIN responses r ON q.questionnaireID = r.questionnaireID 
+            AND r.studentID = (SELECT studentID FROM students WHERE userID = ?)
+            WHERE q.publicationStatus = 'expired' 
+            AND r.responseID IS NULL
+            AND (q.programID = (SELECT programID FROM students WHERE userID = ?) OR q.programID = 100);";
 
         $stmt = $pdo->prepare($query);
         $stmt->execute([$userID]);
@@ -20,30 +21,24 @@ if (isset($_SESSION['userID'])) {
         $missed_results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         if (!empty($missed_results)) {
-            echo "<div class='missed-container'>";
             foreach ($missed_results as $row) {
                 echo "<div class='response-item'>";
-                
                 echo "<div class='response-title'>";
                 echo "<label><strong>Title:</strong></label><br>"; 
                 echo "<span>" . htmlspecialchars($row['title']) . "</span>"; 
                 echo "</div>";
-                
                 echo "<div class='response-period'>";
                 echo "<div class='icon-container'>";
                 echo "<img class='view-icon' src='../../student/assets/imgs/eye-icon.png' alt='View Icon'>";
                 echo "</div>";
                 echo "</div>";
-
                 echo "<div class='response-published-date'>";
                 echo "<div class='icon-container'>";
                 echo "<img class='download-icon' src='../../student/assets/imgs/dl-icon.png' alt='Download Icon'>";
                 echo "</div>";
                 echo "</div>";
-
                 echo "</div>"; 
             }
-            echo "</div>"; 
         } else {
             echo "<p>No missed questionnaires.</p>";
         }
