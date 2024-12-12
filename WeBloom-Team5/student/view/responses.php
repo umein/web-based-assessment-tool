@@ -37,9 +37,10 @@ if (!$pdo) {
 
                     try {
                         $query = "
-                        SELECT q.questionText
+                        SELECT q.questionText, c.choice
                         FROM questions q
                         INNER JOIN questionnaires qs ON q.questionID = qs.questionID
+                        LEFT JOIN choices c ON q.questionID = c.questionID
                         WHERE qs.questionnaireID = :questionnaireID;
                         ";
 
@@ -49,15 +50,21 @@ if (!$pdo) {
                         $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                         if (!empty($results)) {
+                            $questions = [];
                             foreach ($results as $row) {
-                                echo "<div class='question-container'>"; 
+                                $questions[$row['questionText']][] = $row['choice'];
+                            }
+
+                            foreach ($questions as $questionText => $choices) {
+                                $randomChoice = $choices[array_rand($choices)]; 
                                 
+                                echo "<div class='question-container'>"; 
                                 echo "<div class='question-row'>";
-                                echo "<span>" . htmlspecialchars($row['questionText']) . "</span>";
+                                echo "<span>" . htmlspecialchars($questionText) . "</span>";
                                 echo "</div>"; 
                                 
                                 echo "<div class='answer-row'>";
-                                // Placeholder for answers (You can add answer logic here later)
+                                echo "<span>" . htmlspecialchars($randomChoice) . "</span>"; 
                                 echo "</div>";  
                                 
                                 echo "</div>";  
