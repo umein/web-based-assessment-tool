@@ -343,7 +343,7 @@ app.post('/save-questionnaire', async (req, res) => {
             title,
             questionID,
             program,
-            evaluationPeriod,
+            evalautionPeriod,
             publicationStatus,
             expirationDate || null, 
             datePublished || null 
@@ -352,7 +352,7 @@ app.post('/save-questionnaire', async (req, res) => {
         if (values.length > 0) {
             await pool.query(`
                 INSERT INTO questionnaires 
-                (questionnaireID, title, questionID, programID, evaluationPeriod, publicationStatus, expirationDate, datePublished) 
+                (questionnaireID, title, questionID, programID, evalautionPeriod, publicationStatus, expirationDate, datePublished) 
                 VALUES ?
             `, [values]);
         }
