@@ -207,21 +207,53 @@ app.get('/inside_survey/:title', async (req, res) => {
         );
 
         // For each question, fetch its choices
-        const questionsWithChoices = await Promise.all(
+        const questionsWithChoicesAndStats = await Promise.all(
             questions.map(async (question) => {
                 const [choices] = await pool.query(
                     'SELECT choice FROM choices WHERE questionID = ?',
                     [question.questionID]
                 );
-                return { ...question, choices: choices.map((c) => c.choice) };
+
+                // Fetch response counts for each choice
+                const [responseCounts] = await pool.query(
+                    `SELECT c.choice, COUNT(ra.answer) AS count
+                     FROM responseAnswer ra
+                     JOIN responses r ON ra.responseID = r.responseID
+                     JOIN choices c ON ra.answer = c.choice
+                     WHERE c.questionID = ?
+                     GROUP BY c.choice, c.questionID`,
+                    [question.questionID]
+                );
+                // Create a map for easy access to counts
+                const choiceCounts = {};
+                responseCounts.forEach((row) => {
+                    choiceCounts[row.choice] = row.count;
+                });
+
+                return { 
+                    ...question, 
+                    choices: choices.map((c) => c.choice), 
+                    choiceCounts, 
+                };
             })
+        );
+
+        // Query the respondents for the questionnaire
+        const [respondents] = await pool.query(
+            `SELECT r.studentID, r.responseDate, u.lastName, u.firstName 
+            FROM responses r 
+            INNER JOIN students s ON r.studentID = s.studentID 
+            INNER JOIN users u ON s.userID = u.userID 
+            WHERE r.questionnaireID = ?`,
+            [questionnaire.questionnaireID]
         );
 
         // Render the inside_survey view
         res.render('inside_survey', {
             survey: { ...questionnaire, formattedDatePublished, formattedExpirationDate },
             programName, // Pass the program name to the view
-            questions: questionsWithChoices, // Pass questions with choices to the view
+            questions: questionsWithChoicesAndStats, // Pass questions with choices to the view
+            respondents // Pass the respondents to the view
         });
     } catch (error) {
         console.error('Error fetching data:', error);
