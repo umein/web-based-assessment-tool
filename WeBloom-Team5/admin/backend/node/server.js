@@ -1,9 +1,10 @@
 const path = require('path');
-const mysql = require('mysql2/promise'); 
+const mysql = require('mysql2/promise');
 const express = require('express');
-const { getAllQuestionnaires, getAllPrograms, getAllDraftQuestionnaires } = require('../../assets/models/adminQueries.js');
+const { getAllQuestionnaires, getAllPrograms, getAllDraftQuestionnaires, getCategories, getQuestions } = require('../../assets/models/adminQueries.js');
 
 const app = express();
+const bodyParser = require('body-parser');
 
 // MySQL Pool Configuration
 const pool = mysql.createPool({
@@ -21,7 +22,8 @@ app.use('/admin/assets', express.static(path.join(__dirname, '../../assets')));
 // Middleware
 app.use(express.json());
 app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, '../../view'));  
+app.set('views', path.join(__dirname, '../../view'));
+app.use(bodyParser.json());
 
 // Routes
 app.get('/questionnaires', async (req, res) => {
@@ -232,17 +234,80 @@ app.get('/inside_drafts/:title', async (req, res) => {
 
 app.get('/add_questionnaire', async (req, res) => {
     try {
-        // Fetch the programs from the database
-        const [programs] = await pool.query('SELECT programID, programName FROM programs');
-        
-        // Render the add_questionnaire page, passing the programs list
-        res.render('add_questionnaire', { programs });
+        const questions = await getQuestions();
+        const categories = await getCategories();
+        const programs = await getAllPrograms();
+        res.render('add_questionnaire', {
+            questions: questions,
+            categories: categories,
+            programs: programs
+        });
     } catch (error) {
-        console.error("Error fetching programs:", error.message);
-        res.status(500).send('Error fetching programs');
+        console.error(error);
+        res.status(500).send("Error retrieving data");
     }
 });
 
+// API route to fetch questions
+app.get('/api/questions', async (req, res) => {
+    try {
+        const questions = await getQuestions();
+        res.json(questions);
+    } catch (error) {
+        console.error('Error fetching questions:', error);
+        res.status(500).json({ error: 'Failed to fetch questions' });
+    }
+});
+
+// New Route for Saving Questionnaires
+app.post('/save-questionnaire', async (req, res) => {
+    const {
+        title,
+        program,
+        semester,
+        evaluationPeriod,
+        expiryDate,
+        publicationStatus,
+        questions
+    } = req.body;
+
+    try {
+        // Get the last questionnaire ID and increment it
+        const [result] = await pool.query('SELECT MAX(questionnaireID) AS lastID FROM questionnaires');
+        const newQuestionnaireID = result[0].lastID + 1;
+
+        // Insert questionnaire data into the questionnaires table
+        const questionnaireData = {
+            questionnaireID: newQuestionnaireID,
+            title,
+            programID: program,
+            evalautionPeriod: evaluationPeriod,
+            publicationStatus: publicationStatus,
+            expirationDate: expiryDate
+        };
+
+        // Insert the questionnaire
+        await pool.query('INSERT INTO questionnaires SET ?', questionnaireData);
+
+        // Insert selected questions into the questionnaires_questions junction table
+        const questionInserts = questions.map(questionID => {
+            return pool.query(
+                'INSERT INTO questionnaires_questions (questionnaireID, questionID) VALUES (?, ?)',
+                [newQuestionnaireID, questionID]
+            );
+        });
+
+        // Wait for all question insertions to complete
+        await Promise.all(questionInserts);
+
+        // Return success response
+        res.json({ success: true, message: 'Questionnaire saved successfully' });
+
+    } catch (err) {
+        console.error('Error saving questionnaire:', err);
+        res.status(500).json({ success: false, message: 'Error saving questionnaire' });
+    }
+});
 
 // Start the Server
 app.listen(3000, () => {
