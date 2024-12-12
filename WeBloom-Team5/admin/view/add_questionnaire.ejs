@@ -10,17 +10,18 @@
     <div class="add-questionnaire-text">add questionnaire</div>
 
     <button class="publish-button" onclick="confirmPublish()">PUBLISH</button>
+<button class="drafts-button" onclick="confirmDrafts()">DRAFTS</button>
 
-    <button class="drafts-button" onclick="confirmDrafts()">DRAFTS</button>
-
+<!-- Modal -->
 <div id="confirmation-modal" class="modal">
     <div class="modal-content">
         <span class="close-button" onclick="closeConfirmationModal()">&times;</span>
         <h2>Are you sure you want to proceed?</h2>
-        <button onclick="saveQuestionnaire(true)">YES</button>
+        <button id="confirm-yes">YES</button>
         <button onclick="closeConfirmationModal()">NO</button>
     </div>
 </div>
+
 
 </header>
 <body onload="setSchoolYear()">
@@ -29,7 +30,7 @@
             <th colspan="4">Questionnaire Title:</th>
         </tr>
         <tr>
-            <td colspan="4"><input type="text" placeholder="Enter title here"></td>
+            <td colspan="4"><input type="text" id="title" placeholder="Enter title here"></td>
         </tr>
 
         <tr class="input-row">
@@ -51,7 +52,7 @@
             <td class="input"><input type="text" id="school-year" readonly></td>
             <th class="label">Semester:</th>
             <td class="input">
-                <select>
+                <select id="semester">
                     <option value="First Semester">First Semester</option>
                     <option value="Second Semester">Second Semester</option>
                 </select>
@@ -61,6 +62,7 @@
 
     <button class="select-questions" onclick="openModal()">SELECT QUESTIONS</button>
     
+    <!-- Modal for Selecting Questions -->
     <div id="question-modal" class="modal">
         <div class="modal-content">
             <span class="close-button" onclick="closeModal()">&times;</span>
@@ -85,7 +87,6 @@
                 </table>
             </div>
 
-    
             <!-- Scrollable Questions List -->
             <div id="questions-list" class="questions-container">
                 <% questions.forEach((question) => { %>
@@ -102,21 +103,18 @@
                     </div>
                 <% }); %>
             </div>
-    
+
             <!-- Modal Buttons (Save/Cancel) -->
             <div class="modal-buttons">
                 <button class="save-button" onclick="saveSelectedQuestions()">SAVE</button>
-                <button class ="cancel-button "onclick="closeModal()">CANCEL</button>
+                <button class="cancel-button" onclick="closeModal()">CANCEL</button>
             </div>
         </div>
     </div>
 
-
     <!-- Placeholder for Selected Questions -->
     <div id="selected-questions" class="questions-container"></div>
 
-    <script src="/admin/assets/js/add_questionnaire.js">
-            const questions = <%- JSON.stringify(questions) %>;
-    </script>
+    <script src="/admin/assets/js/add_questionnaire.js"></script>
 </body>
 </html>
