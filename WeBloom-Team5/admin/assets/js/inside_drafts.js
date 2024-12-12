@@ -3,7 +3,7 @@ function setSchoolYear() {
     document.getElementById("school-year").value = `AY ${currentYear}-${currentYear + 1}`;
 }
 
-let selectedQuestions = new Set(); // Use a Set to store unique question IDs
+let selectedQuestions = new Set(); 
 
 function openModal() {
     let overlay = document.createElement('div');
@@ -112,32 +112,28 @@ function saveQuestionnaire(isPublish) {
     const semester = document.getElementById('semester').value;
     const selectedQuestionsList = Array.from(selectedQuestions);
 
-    // Validation: Title must not be empty
     if (!title) {
         alert("Please provide a title for the questionnaire.");
         return;
     }
 
-    // Validation: At least one question must be selected
     if (selectedQuestionsList.length === 0) {
         alert("Please select at least one question.");
         return;
     }
 
-    // Determine dates based on the action (Publish or Drafts)
     let datePublished = null;
     let expirationDate = null;
 
     if (isPublish) {
-        datePublished = new Date().toISOString().split('T')[0]; // Current date in YYYY-MM-DD
+        datePublished = new Date().toISOString().split('T')[0]; 
         expirationDate = new Date();
-        expirationDate.setMonth(expirationDate.getMonth() + 6); // Add 6 months
-        expirationDate = expirationDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+        expirationDate.setMonth(expirationDate.getMonth() + 6); 
+        expirationDate = expirationDate.toISOString().split('T')[0];
     }
 
     const publicationStatus = isPublish ? "Published" : "Not Published";
 
-    // Send the data to the backend
     fetch('/save-questionnaire', {
         method: 'POST',
         headers: {
@@ -148,8 +144,8 @@ function saveQuestionnaire(isPublish) {
             program,
             schoolYear,
             semester,
-            datePublished, // Include the datePublished
-            expirationDate, // Include the expirationDate
+            datePublished, 
+            expirationDate, 
             publicationStatus,
             selectedQuestions: selectedQuestionsList
         })
@@ -158,8 +154,7 @@ function saveQuestionnaire(isPublish) {
     .then(data => {
         if (data.success) {
             alert("Questionnaire saved successfully!");
-            window.location.reload(); // Reload to reflect changes
-        } else {
+            window.location.reload(); 
             alert(data.message || "Error saving questionnaire.");
         }
     })
@@ -172,11 +167,11 @@ function saveQuestionnaire(isPublish) {
 }
 
 document.querySelector('.publish-button').addEventListener('click', function() {
-    const questionnaireID = this.getAttribute('data-questionnaire-id');  // Get the questionnaire ID from the button
+    const questionnaireID = this.getAttribute('data-questionnaire-id');  
     const confirmation = confirm("Are you sure you want to publish this questionnaire?");
     
     if (confirmation) {
-        fetch(`/publish_questionnaire/${encodeURIComponent(questionnaireID)}`, {  // Make sure to encode the ID
+        fetch(`/publish_questionnaire/${encodeURIComponent(questionnaireID)}`, {  
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -184,7 +179,7 @@ document.querySelector('.publish-button').addEventListener('click', function() {
         })
         .then(response => response.json())
         .then(data => {
-            console.log('Response data:', data);  // Log the response data for debugging
+            console.log('Response data:', data);  
             if (data.success) {
                 alert("Questionnaire published successfully!");
                 location.reload();
@@ -202,7 +197,7 @@ document.querySelector('.publish-button').addEventListener('click', function() {
 
 document.querySelectorAll('.delete-button').forEach(button => {
     button.addEventListener('click', async function () {
-        const questionnaireID = this.getAttribute('data-questionnaire-id'); // Fetch questionnaireID
+        const questionnaireID = this.getAttribute('data-questionnaire-id'); 
 
         if (!questionnaireID) {
             alert("Error: No questionnaire ID found.");
@@ -221,7 +216,7 @@ document.querySelectorAll('.delete-button').forEach(button => {
 
                 if (data.success) {
                     alert('Questionnaire deleted successfully!');
-                    window.location.href = '/admin_drafts'; // Navigate to the admin drafts page
+                    window.location.href = '/admin_drafts'; 
                 } else {
                     alert(data.message || 'Error deleting questionnaire.');
                 }
@@ -240,7 +235,6 @@ document.querySelectorAll('.delete-question').forEach(button => {
 
         if (confirmation) {
             try {
-                // Assuming questions have a unique questionID and questionnaireID in the backend
                 const questionID = this.getAttribute('data-question-id');
                 const questionnaireID = this.getAttribute('data-questionnaire-id');
 

@@ -3,7 +3,7 @@ function setSchoolYear() {
     document.getElementById("school-year").value = `AY ${currentYear}-${currentYear + 1}`;
 }
 
-let selectedQuestions = new Set(); // Use a Set to store unique question IDs
+let selectedQuestions = new Set(); 
 
 function openModal() {
     let overlay = document.createElement('div');
@@ -112,32 +112,28 @@ function saveQuestionnaire(isPublish) {
     const semester = document.getElementById('semester').value;
     const selectedQuestionsList = Array.from(selectedQuestions);
 
-    // Validation: Title must not be empty
     if (!title) {
         alert("Please provide a title for the questionnaire.");
         return;
     }
 
-    // Validation: At least one question must be selected
     if (selectedQuestionsList.length === 0) {
         alert("Please select at least one question.");
         return;
     }
 
-    // Determine dates based on the action (Publish or Drafts)
     let datePublished = null;
     let expirationDate = null;
 
     if (isPublish) {
-        datePublished = new Date().toISOString().split('T')[0]; // Current date in YYYY-MM-DD
+        datePublished = new Date().toISOString().split('T')[0]; 
         expirationDate = new Date();
-        expirationDate.setMonth(expirationDate.getMonth() + 6); // Add 6 months
-        expirationDate = expirationDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+        expirationDate.setMonth(expirationDate.getMonth() + 6); 
+        expirationDate = expirationDate.toISOString().split('T')[0]; 
     }
 
     const publicationStatus = isPublish ? "Published" : "Not Published";
 
-    // Send the data to the backend
     fetch('/save-questionnaire', {
         method: 'POST',
         headers: {
@@ -148,8 +144,8 @@ function saveQuestionnaire(isPublish) {
             program,
             schoolYear,
             semester,
-            datePublished, // Include the datePublished
-            expirationDate, // Include the expirationDate
+            datePublished, 
+            expirationDate, 
             publicationStatus,
             selectedQuestions: selectedQuestionsList
         })
@@ -158,7 +154,7 @@ function saveQuestionnaire(isPublish) {
     .then(data => {
         if (data.success) {
             alert("Questionnaire saved successfully!");
-            window.location.reload(); // Reload to reflect changes
+            window.location.reload(); 
         } else {
             alert(data.message || "Error saving questionnaire.");
         }

@@ -31,23 +31,19 @@ app.get('/Admin_home', async (req, res) => {
     try {
         const [questionnaires] = await pool.query(
             'SELECT DISTINCT questionnaireID, title, datePublished, publicationStatus FROM questionnaires WHERE publicationStatus IN ("Published", "Draft", "Expired") GROUP BY questionnaireID, title, publicationStatus ORDER BY RAND() LIMIT 6');
-        // Query to get total surveys (all questionnaires)
+
         const [totalSurveys] = await pool.query(
             'SELECT COUNT(DISTINCT questionnaireID) AS totalSurveys FROM questionnaires');
 
-        // Query to get active surveys (published questionnaires)
         const [activeSurveys] = await pool.query(
             'SELECT COUNT(DISTINCT questionnaireID) AS activeSurveys FROM questionnaires WHERE publicationStatus = "Published"');
 
-        // Query to get pending surveys (questionnaires not published)
         const [pendingSurveys] = await pool.query(
             'SELECT COUNT(DISTINCT questionnaireID) AS pendingSurveys FROM questionnaires WHERE publicationStatus = "Not Published"');
 
-        // Query to get expired surveys (questionnaires that are already expired)
         const [expiredSurveys] = await pool.query(
             'SELECT COUNT(DISTINCT questionnaireID) AS expiredSurveys FROM questionnaires WHERE publicationStatus = "Expired"');
         
-        // Combine statistics into one object
         const statistics = {
             totalSurveys: totalSurveys[0].totalSurveys,
             activeSurveys: activeSurveys[0].activeSurveys,
@@ -55,7 +51,6 @@ app.get('/Admin_home', async (req, res) => {
             expiredSurveys: expiredSurveys[0].expiredSurveys,
         };
 
-        // Render the Admin_home.ejs page and pass the statistics
         res.render('Admin_home', {questionnaires, statistics });
     } catch (error) {
         console.error('Error fetching statistics:', error);
@@ -63,10 +58,8 @@ app.get('/Admin_home', async (req, res) => {
     }
 });
 
-// Unified API endpoint for survey details
 app.get('/api/surveyDetails', async (req, res) => {
     try {
-        // Fetch detailed data for all survey types
         const [totalSurveys] = await pool.query(
             'SELECT DISTINCT questionnaireID, title FROM questionnaires'
         );
@@ -83,7 +76,6 @@ app.get('/api/surveyDetails', async (req, res) => {
             'SELECT DISTINCT questionnaireID, title FROM questionnaires WHERE publicationStatus = "Expired"'
         );
 
-        // Combine all survey details into one response object
         res.json({
             totalSurveys,
             activeSurveys,
@@ -125,7 +117,6 @@ app.get('/admin_survey', async (req, res) => {
         const questionnaires = await getAllQuestionnaires();
         const programs = await getAllPrograms();
 
-        // Map programs to easily reference program names by programID
         const programMap = programs.reduce((acc, program) => {
             acc[program.programID] = program.programName;
             return acc;
@@ -138,13 +129,11 @@ app.get('/admin_survey', async (req, res) => {
     }
 });
 
-// Admin Drafts Route
 app.get('/admin_drafts', async (req, res) => {
     try {
         const questionnaires = await getAllDraftQuestionnaires();
         const programs = await getAllPrograms();
 
-        // Map programs to easily reference program names by programID
         const programMap = programs.reduce((acc, program) => {
             acc[program.programID] = program.programName;
             return acc;
@@ -158,10 +147,9 @@ app.get('/admin_drafts', async (req, res) => {
 });
 
 app.get('/inside_survey/:title', async (req, res) => {
-    const title = decodeURIComponent(req.params.title); // Decode the title from the URL
+    const title = decodeURIComponent(req.params.title); 
 
     try {
-        // Query the database for the questionnaire details by title
         const [questionnaireRows] = await pool.query(
             'SELECT * FROM questionnaires WHERE title = ?',
             [title]
@@ -173,7 +161,6 @@ app.get('/inside_survey/:title', async (req, res) => {
 
         const questionnaire = questionnaireRows[0];
 
-        // Query the database for the program name
         const [programRows] = await pool.query(
             'SELECT programName FROM programs WHERE programID = ?',
             [questionnaire.programID]
@@ -181,7 +168,6 @@ app.get('/inside_survey/:title', async (req, res) => {
 
         const programName = programRows.length > 0 ? programRows[0].programName : 'Unknown Program';
 
-        // Format dates
         const formattedDatePublished = questionnaire.datePublished
             ? new Date(questionnaire.datePublished).toLocaleDateString('en-US', {
                   weekday: 'long',
@@ -200,13 +186,11 @@ app.get('/inside_survey/:title', async (req, res) => {
               })
             : '';
 
-        // Query the questions for the questionnaire
         const [questions] = await pool.query(
             'SELECT q.questionID, q.questionText, q.questionType FROM questions q JOIN questionnaires qt ON q.questionID = qt.questionID WHERE qt.title = ?',
             [title]
         );
 
-        // For each question, fetch its choices
         const questionsWithChoicesAndStats = await Promise.all(
             questions.map(async (question) => {
                 const [choices] = await pool.query(
@@ -214,7 +198,6 @@ app.get('/inside_survey/:title', async (req, res) => {
                     [question.questionID]
                 );
 
-                // Fetch response counts for each choice
                 const [responseCounts] = await pool.query(
                     `SELECT c.choice, COUNT(ra.answer) AS count
                      FROM responseAnswer ra
@@ -224,7 +207,6 @@ app.get('/inside_survey/:title', async (req, res) => {
                      GROUP BY c.choice, c.questionID`,
                     [question.questionID]
                 );
-                // Create a map for easy access to counts
                 const choiceCounts = {};
                 responseCounts.forEach((row) => {
                     choiceCounts[row.choice] = row.count;
@@ -238,7 +220,6 @@ app.get('/inside_survey/:title', async (req, res) => {
             })
         );
 
-        // Query the respondents for the questionnaire
         const [respondents] = await pool.query(
             `SELECT r.studentID, r.responseDate, u.lastName, u.firstName 
             FROM responses r 
@@ -248,12 +229,11 @@ app.get('/inside_survey/:title', async (req, res) => {
             [questionnaire.questionnaireID]
         );
 
-        // Render the inside_survey view
         res.render('inside_survey', {
             survey: { ...questionnaire, formattedDatePublished, formattedExpirationDate },
-            programName, // Pass the program name to the view
-            questions: questionsWithChoicesAndStats, // Pass questions with choices to the view
-            respondents // Pass the respondents to the view
+            programName, 
+            questions: questionsWithChoicesAndStats, 
+            respondents 
         });
     } catch (error) {
         console.error('Error fetching data:', error);
@@ -262,12 +242,11 @@ app.get('/inside_survey/:title', async (req, res) => {
 });
 
 app.get('/inside_drafts/:title', async (req, res) => {
-    const title = decodeURIComponent(req.params.title); // Decode the title from the URL
+    const title = decodeURIComponent(req.params.title); 
     const categories = await getCategories();
     const allquestions = await getQuestions();
 
     try {
-        // Query the database for the questionnaire details by title
         const [questionnaireRows] = await pool.query(
             'SELECT * FROM questionnaires WHERE title = ?',
             [title]
@@ -286,7 +265,6 @@ app.get('/inside_drafts/:title', async (req, res) => {
 
         const programName = programRows.length > 0 ? programRows[0].programName : 'Unknown Program';
 
-        // Format dates
         const formattedDatePublished = questionnaire.datePublished
             ? new Date(questionnaire.datePublished).toLocaleDateString('en-US', {
                   weekday: 'long',
@@ -305,13 +283,11 @@ app.get('/inside_drafts/:title', async (req, res) => {
               })
             : '';
 
-        // Query the questions for the questionnaire
         const [questions] = await pool.query(
             'SELECT q.questionID, q.questionText, q.questionType FROM questions q JOIN questionnaires qt ON q.questionID = qt.questionID WHERE qt.title = ?',
             [title]
         );
 
-        // For each question, fetch its choices
         const questionsWithChoices = await Promise.all(
             questions.map(async (question) => {
                 const [choices] = await pool.query(
@@ -322,12 +298,11 @@ app.get('/inside_drafts/:title', async (req, res) => {
             })
         );
 
-        // Render the inside_survey view
         res.render('inside_drafts', {
             survey: { ...questionnaire, formattedDatePublished, formattedExpirationDate },
-            programName, // Pass the program name to the view
+            programName, 
             categories: categories,
-            questions: questionsWithChoices, // Pass questions with choices to the view
+            questions: questionsWithChoices, 
             allquestions: allquestions
         });
     } catch (error) {
@@ -353,8 +328,6 @@ app.get('/add_questionnaire', async (req, res) => {
 });
 
 
-
-// API route to fetch questions
 app.get('/api/questions', async (req, res) => {
     try {
         const questions = await getQuestions();
@@ -377,10 +350,8 @@ app.post('/save-questionnaire', async (req, res) => {
         selectedQuestions
     } = req.body;
 
-    // Combine school year and semester into one evaluationPeriod
     const evaluationPeriod = `${schoolYear} ${semester}`;
 
-    // Backend validation
     if (!title) {
         return res.status(400).json({ success: false, message: "The title is required." });
     }
@@ -390,14 +361,12 @@ app.post('/save-questionnaire', async (req, res) => {
     }
 
     try {
-        // Step 1: Retrieve the latest questionnaireID
         const [latestIDResult] = await pool.execute(`
             SELECT MAX(questionnaireID) AS latestID FROM questionnaires
         `);
-        const latestID = latestIDResult[0].latestID || 0; // If no questionnaires, start from 0
-        const newQuestionnaireID = latestID + 1; // Increment by 1 for the new ID
+        const latestID = latestIDResult[0].latestID || 0; 
+        const newQuestionnaireID = latestID + 1; 
 
-        // Step 2: Insert into the database
         const values = selectedQuestions.map(questionID => [
             newQuestionnaireID,
             title,
@@ -405,11 +374,10 @@ app.post('/save-questionnaire', async (req, res) => {
             program,
             evaluationPeriod,
             publicationStatus,
-            expirationDate || null, // Insert expirationDate or NULL
-            datePublished || null // Insert datePublished or NULL
+            expirationDate || null, 
+            datePublished || null 
         ]);
 
-        // Insert the questionnaire and questions into the database
         if (values.length > 0) {
             await pool.query(`
                 INSERT INTO questionnaires 
@@ -430,7 +398,6 @@ app.get('/api/available-questions/:questionnaireID', async (req, res) => {
     const questionnaireID = req.params.questionnaireID;
 
     try {
-        // Fetch existing question IDs from the questionnaire
         const [existingQuestions] = await pool.query(
             'SELECT questionID FROM questionnaires WHERE questionnaireID = ?',
             [questionnaireID]
@@ -438,12 +405,11 @@ app.get('/api/available-questions/:questionnaireID', async (req, res) => {
 
         const existingQuestionIDs = existingQuestions.map(q => q.questionID);
 
-        // Fetch questions not yet added to the draft
         const [availableQuestions] = await pool.query(
             `SELECT questionID, questionText 
              FROM questions 
              WHERE questionID NOT IN (?)`,
-            [existingQuestionIDs.length ? existingQuestionIDs : [0]] // Avoid empty IN clause
+            [existingQuestionIDs.length ? existingQuestionIDs : [0]] 
         );
 
         res.json(availableQuestions);
@@ -453,8 +419,6 @@ app.get('/api/available-questions/:questionnaireID', async (req, res) => {
     }
 });
 
-
-// API route to save selected questions
 app.post('/api/add-questions', async (req, res) => {
     const { questionnaireID, selectedQuestionIDs } = req.body;
 
@@ -463,13 +427,11 @@ app.post('/api/add-questions', async (req, res) => {
     }
 
     try {
-        // Prepare the values to insert into the questionnaires table
         const values = selectedQuestionIDs.map(questionID => [
             questionnaireID,
             questionID
         ]);
 
-        // Insert selected questions into the questionnaire draft
         await pool.query(
             `INSERT INTO questionnaires (questionnaireID, questionID) 
              VALUES ?`,
@@ -483,7 +445,6 @@ app.post('/api/add-questions', async (req, res) => {
     }
 });
 
-// In survey.js
 
 app.post('/publish_questionnaire/:questionnaireID', async (req, res) => {
     const { questionnaireID } = req.params;
@@ -495,7 +456,7 @@ app.post('/publish_questionnaire/:questionnaireID', async (req, res) => {
 
     const today = new Date();
     const expirationDate = new Date(today);
-    expirationDate.setMonth(today.getMonth() + 6); // Add 6 months for expirationDate
+    expirationDate.setMonth(today.getMonth() + 6);
 
     try {
         const query = `UPDATE questionnaires 
@@ -534,8 +495,6 @@ app.post('/publish_questionnaire/:questionnaireID', async (req, res) => {
         res.status(500).json({ success: false, message: 'Server error' });
     }
 });
-
-// In survey.js
 
 app.delete('/delete_questionnaire/:questionnaireID', async (req, res) => {
     const { questionnaireID } = req.params;
@@ -595,9 +554,6 @@ app.delete('/delete_question_from_questionnaire', async (req, res) => {
     }
 });
 
-
-
-//Route for edit delete survey
 app.get('/editDeleteSurvey', async (req, res) => {
     try {
         const [questionnaires] = await pool.query('SELECT * FROM questionnaires');
@@ -682,7 +638,6 @@ app.delete('/deleteQuestion/:questionID', async (req, res) => {
         return res.status(500).json({ success: false, message: 'An error occurred during the deletion process' });
     }
 });
-
 
 
 app.post('/editQuestion/:questionID', async (req, res) => {
