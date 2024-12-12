@@ -3,8 +3,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const searchInput = document.querySelector(".search-input");
     const eraseButton = document.querySelector(".erase-button");
     const filterButton = document.querySelector(".filter-button");
+    const addQuestionnaire = document.querySelector(".add-questionnaire");
     const dropdownMenu = document.getElementById("dropdown-menu");
     const boxes = Array.from(dataContainer.getElementsByClassName("box"));
+
 
     // Filter functionality
     filterButton.addEventListener("click", () => {
@@ -54,4 +56,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Initial rendering of boxes
     renderBoxes(boxes);
+    
+
+    addQuestionnaire.addEventListener("click", () => {
+        window.location.href = `/add_questionnaire`;
+    });
+
 });
