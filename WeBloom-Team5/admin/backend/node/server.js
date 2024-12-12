@@ -26,6 +26,17 @@ app.set('views', path.join(__dirname, '../../view'));
 app.use(bodyParser.json());
 
 // Routes
+// Route to render Admin_home
+app.get('/Admin_home', async (req, res) => {
+    try {
+        const questionnaires = await getAllQuestionnaires();
+        res.render('Admin_home', { questionnaires});
+    } catch (error) {
+        console.error("Error in Admin home route:", error.message);
+        res.status(500).send('Internal Server Error');
+    }
+});
+
 app.get('/questionnaires', async (req, res) => {
     try {
         const [rows] = await pool.query('SELECT * FROM questionnaires');
@@ -232,6 +243,7 @@ app.get('/inside_drafts/:title', async (req, res) => {
     }
 });
 
+<<<<<<< HEAD
 app.get('/add_questionnaire', async (req, res) => {
     try {
         const questions = await getQuestions();
@@ -309,6 +321,8 @@ app.post('/save-questionnaire', async (req, res) => {
     }
 });
 
+=======
+>>>>>>> 80c4a0131c5f95593630f1a7a68266916ac6417e
 // Start the Server
 app.listen(3000, () => {
     console.log(`Server running at http://localhost:3000`);
