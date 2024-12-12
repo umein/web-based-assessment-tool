@@ -14,9 +14,9 @@
         </div>
         <div class="right-section">
             <ul class="nav">
-                <li><a href="#">home</a></li>
-                <li><a href="#">surveys</a></li>
-                <li><a href="#">drafts</a></li>
+                <li><a href="/Admin_home">home</a></li>
+                <li><a href="/admin_survey">surveys</a></li>
+                <li><a href="/admin_drafts">drafts</a></li>
                 <li><a href="#">questions</a></li>
                 <li><a href="#">logout</a></li>
             </ul>
@@ -33,7 +33,6 @@
     <section id=QC>
         <div class= questionaires_container>
             <h1>Questionnaires</h1>
-            <button onclick="location.href='/admin_survey'" class="viewAll_button">View All Questionnaires</button>
             <div class= search_container>
                 <input type="text" class="searchTF" id="searchInput" placeholder="Search here...">
                 <button class="filter_button" >
@@ -45,27 +44,65 @@
                 <% if (questionnaires.length > 0) { %>
                     <% questionnaires.forEach(questionnaire => { %>
                         <div class="survey-holder">
-                            <a href="/inside_survey.ejs?id=<%= questionnaire.questionnaireID %>">
+                            <a href="/inside_survey/<%= encodeURIComponent(questionnaire.title) %>">
                                 <h1><%= questionnaire.title %></h1>
-                                <p style="color: gray;"><small>Status: <%= questionnaire.publicationStatus %> <br>Last updated: <%= questionnaire.datePublished %></small></p>
-                                <img src="../../student/assets/imgs/arrow.png" alt="Arrow" class="card-arrow">
+                                <p><small>Status: <%= questionnaire.publicationStatus %> <br>Last updated: <%= questionnaire.datePublished.toLocaleDateString() %></small></p>
                             </a>
                         </div>
                     <% }) %>
                 <% } else { %>
                     <p>No questionnaires available.</p>
                 <% } %>
-            </div> 
+            </div>
+            <button onclick="location.href='/admin_survey'" class="viewAll_button">View All Questionnaires</button>
         </div>
     </section>
 
-    <div class= stats_container>
-        <h1>sjdhfsewoieyruowincm nlksdcskldfj</h1> 
-
+    <div class="stats_container">
+        <h1>Statistics</h1>
+        <div class="stat-boxes">
+            <div class="stat-box">
+                <h3>Total Surveys: <%= statistics.totalSurveys %></h3>
+                <button id="total-surveys-btn" class="stat-btn">
+                    View > <span id="total-surveys"></span>
+                </button>
+            </div>
+            <div class="stat-box">
+                <h3>Active Survey: <%= statistics.activeSurveys %></h3>
+                <button id="active-surveys-btn" class="stat-btn">
+                    View > <span id="active-surveys"></span>
+                </button>
+            </div>
+            <div class="stat-box">
+                <h3>Pending Surveys: <%= statistics.pendingSurveys %></h3>
+                <button id="pending-surveys-btn" class="stat-btn">
+                    View > <span id="pending-surveys"></span>
+                </button>
+            </div>
+            <div class="stat-box">
+                <h3>Expired Surveys: <%= statistics.expiredSurveys %></h3>
+                <button id="expired-surveys-btn" class="stat-btn">
+                    View > <span id="expired-surveys"></span>
+                </button>
+            </div>
+        </div>
+    
+        <!-- Pop-Out Panel -->
+        <div id="survey-panel" class="pop-out-panel hidden">
+            <div class="panel-header">
+                <h3 id="panel-title">Surveys</h3>
+                <button id="close-panel" class="close-btn">&times;</button>
+            </div>
+            <div id="panel-content">
+                <!-- Dynamic content goes here -->
+            </div>
+        </div>
     </div>
-
+    
     </main>
 
     <footer></footer>
+
+    <script src="../../admin/assets/js/Admin_home.js"></script>
 </body>
 </html>

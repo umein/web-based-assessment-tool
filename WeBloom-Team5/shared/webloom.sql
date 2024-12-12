@@ -55,7 +55,7 @@ questionnaireID int(11) NOT NULL,
 title varchar(100) NOT NULL,
 questionID int NOT NULL, 
 programID int NOT NULL,
-evalautionPeriod varchar(50) NOT NULL,
+evaluationPeriod varchar(50) NOT NULL,
 publicationStatus varchar(50) NOT NULL,
 datePublished date DEFAULT NULL,
 expirationDate date DEFAULT NULL,
@@ -585,7 +585,7 @@ VALUES
 ('Disagree', 89),
 ('Strongly Disagree', 89);
 
-INSERT INTO `questionnaires` (`questionnaireID`, `title`, `questionID`, `programID`, `evalautionPeriod`, `publicationStatus`, `datePublished`, `expirationDate`) VALUES
+INSERT INTO `questionnaires` (`questionnaireID`, `title`, `questionID`, `programID`, `evaluationPeriod`, `publicationStatus`, `datePublished`, `expirationDate`) VALUES
 (1, 'Academic and Career Preparedness', 1, 1, 'AY 2022-2023 First Semester', 'Expired', '2023-01-01', '2023-06-30'),
 (1, 'Academic and Career Preparedness', 2, 1, 'AY 2022-2023 First Semester', 'Expired', '2023-01-01', '2023-06-30'),
 (1, 'Academic and Career Preparedness', 3, 1, 'AY 2022-2023 First Semester', 'Expired', '2023-01-01', '2023-06-30'),
@@ -923,13 +923,13 @@ INSERT INTO `questionnaires` (`questionnaireID`, `title`, `questionID`, `program
 
 INSERT INTO `responses`(`studentID`, `questionnaireID`, `responseDate`) 
 VALUES
-(2230003, 10, '2024-09-15'),
-(2234060, 10, '2023-04-09'),
-(2234073, 10, '2024-05-08'),
-(2233171, 10, '2024-08-13'),
-(2230714, 10, '2024-10-29'),
-(2191299, 5, '2024-02-18'),
-(2191300, 5, '2023-05-04'),
+(2230003, 10, '2023-02-15'),
+(2234060, 10, '2023-11-09'),
+(2234073, 10, '2023-11-08'),
+(2233171, 10, '2023-12-13'),
+(2230714, 10, '2024-02-19'),
+(2191299, 5, '2023-09-18'),
+(2191300, 5, '2023-08-04'),
 (2191298, 5, '2023-12-05');
 
 INSERT INTO responseAnswer(responseID, answer)

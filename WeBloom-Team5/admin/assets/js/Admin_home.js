@@ -1,69 +1,88 @@
-document.addEventListener("DOMContentLoaded", function () {
-  const searchInput = document.getElementById("searchInput");
-  const filterButton = document.querySelector(".filter_button");
-  const cardContainer = document.getElementById("cards");
+document.addEventListener('DOMContentLoaded', () => {
+    const surveyHolders = document.querySelectorAll('.survey-holder');
+    const panel = document.getElementById('survey-panel');
+    const panelTitle = document.getElementById('panel-title');
+    const panelContent = document.getElementById('panel-content');
+    const closePanelBtn = document.getElementById('close-panel');
 
-  // Simulated data (replace with server data)
-  const data = [
-      { title: "Academic and Career Preparedness", date: "2023-01-01", status: "Published", program: "BSCS" },
-      { title: "Student Satisfaction Survey", date: "2023-06-15", status: "Draft", program: "BSIT" },
-      { title: "Program Feedback", date: "2023-08-10", status: "Published", program: "BSMMA" },
-      { title: "Faculty Performance Review", date: "2023-07-01", status: "Expired", program: "BSCS" }
-  ];
+    const fetchAndDisplaySurveys = async (endpoint, title) => {
+        try {
+            const response = await fetch(endpoint);
+            if (!response.ok) throw new Error('Failed to fetch surveys');
 
-  // Initial filter state
-  let filters = {
-      status: null, // No filter by default
-      program: null
-  };
+            const surveysData = await response.json();
+            panelTitle.textContent = title;
 
-  // Display cards based on filters
-  function displayCards(items) {
-      cardContainer.innerHTML = ""; // Clear previous results
-      if (items.length === 0) {
-          cardContainer.innerHTML = "<p>No results found.</p>";
-          return;
-      }
-      items.forEach(item => {
-          const card = document.createElement("div");
-          card.classList.add("card");
-          card.innerHTML = `
-              <h3>${item.title}</h3>
-              <p><small>Date: ${item.date}</small></p>
-              <p><small>Status: ${item.status}</small></p>
-              <p><small>Program: ${item.program}</small></p>
-          `;
-          cardContainer.appendChild(card);
-      });
-  }
+            // Choose the relevant surveys array based on the title
+            let surveys = [];
+            if (title === 'Total Surveys') {
+                surveys = surveysData.totalSurveys;
+            } else if (title === 'Active Surveys') {
+                surveys = surveysData.activeSurveys;
+            } else if (title === 'Pending Surveys') {
+                surveys = surveysData.pendingSurveys;
+            } else if (title === 'Expired Surveys') {
+                surveys = surveysData.expiredSurveys;
+            }
 
-  // Initial display
-  displayCards(data);
+            // Display the surveys
+            if (surveys.length === 0) {
+                panelContent.innerHTML = '<p>No surveys available.</p>';
+            } else {
+                panelContent.innerHTML = surveys
+                    .map((survey) => `<p>${survey.title}</p>`)
+                    .join('');
+            }
 
-  // Search functionality
-  searchInput.addEventListener("input", function () {
-      const query = searchInput.value.toLowerCase();
-      const filteredData = data.filter(item =>
-          item.title.toLowerCase().includes(query) &&
-          (!filters.status || item.status.toLowerCase() === filters.status.toLowerCase()) &&
-          (!filters.program || item.program.toLowerCase() === filters.program.toLowerCase())
-      );
-      displayCards(filteredData);
-  });
+            panel.classList.remove('hidden'); // Show the panel
+        } catch (error) {
+            console.error('Error fetching surveys:', error);
+            alert('Could not fetch surveys. Please try again.');
+        }
+    };
 
-  // Filter functionality
-  filterButton.addEventListener("click", function () {
-      const statusFilter = prompt("Enter a status to filter (Published, Expired, Draft):");
-      const programFilter = prompt("Enter a program to filter (BSCS, BSIT, BSMMA):");
+    // Event listeners for buttons
+    document.getElementById('total-surveys-btn').addEventListener('click', () => {
+        fetchAndDisplaySurveys('/api/totalSurveys', 'Total Surveys');
+    });
 
-      filters.status = statusFilter || null; // Keep the existing filter if empty
-      filters.program = programFilter || null;
+    document.getElementById('active-surveys-btn').addEventListener('click', () => {
+        fetchAndDisplaySurveys('/api/activeSurveys', 'Active Surveys');
+    });
 
-      const filteredData = data.filter(item =>
-          (!filters.status || item.status.toLowerCase() === filters.status.toLowerCase()) &&
-          (!filters.program || item.program.toLowerCase() === filters.program.toLowerCase())
-      );
+    document.getElementById('pending-surveys-btn').addEventListener('click', () => {
+        fetchAndDisplaySurveys('/api/pendingSurveys', 'Pending Surveys');
+    });
 
-      displayCards(filteredData);
-  });
+    document.getElementById('expired-surveys-btn').addEventListener('click', () => {
+        fetchAndDisplaySurveys('/api/expiredSurveys', 'Expired Surveys');
+    });
+
+    // Close button
+    closePanelBtn.addEventListener('click', () => {
+        panel.classList.add('hidden'); // Hide the panel
+    });
+
+
+    // Fetch statistics passed from the server and update the DOM
+    const statistics = {
+        totalSurveys: stats.totalSurveys.textContent,
+        activeSurveys: stats.activeSurveys.textContent,
+        pendingSurveys: stats.pendingSurveys.textContent,
+        expiredSurveys: stats.expiredSurveys.textContent
+    };
+    
+    // Updating statistics on the page
+    stats.totalSurveys.textContent = statistics.totalSurveys;
+    stats.activeSurveys.textContent = statistics.activeSurveys;
+    stats.pendingSurveys.textContent = statistics.pendingSurveys;
+    stats.expiredSurveys.textContent = statistics.expiredSurveys;
+
+    // Handle click on survey holder to navigate to survey details page
+    surveyHolders.forEach(holder => {
+        holder.addEventListener('click', () => {
+            const title = holder.querySelector('h1').textContent;
+            window.location.href = `/inside_survey/${encodeURIComponent(title)}`;
+        });
+    });
 });

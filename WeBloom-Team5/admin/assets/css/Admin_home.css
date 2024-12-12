@@ -74,12 +74,12 @@ header {
 .intro_container h1{
   top: 25%;
   font-size: 15vh;
-  font-family: agrandir;
+  font-family: Gulf;
 }
 
 .intro_container p{
   font-size: 5vh;
-  font-family: agrandir;
+  font-family: Gulf;
   text-align: center;
 }
 
@@ -116,7 +116,7 @@ header {
   right: 10%;
   display: flex; 
   align-items: center; 
-  font-family: agrandir;
+  font-family: Gulf;
   font-style: bold;
   font-size: 5.5rem;
   margin-right: 20rem; 
@@ -191,11 +191,11 @@ header {
   top: 30%; 
   left: 50%; 
   transform: translateX(-50%); 
-  background-color: transparent;
+  background-color: transport;
 }
 
 .survey-holder{
-  background-color: #f4f4f4;
+  background-color: transparent;
   border: 1px solid #ccc;
   border-radius: 10px;
   border-color: #000000;
@@ -209,8 +209,9 @@ header {
 }
 
 .survey-holder:hover {
-  background-color:  rgb(204, 29, 204);
+  background-color:  rgb(255, 128, 255);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); 
+  color: white ;
 }
 
 .survey-holder a {
@@ -222,17 +223,20 @@ header {
 .survey-holder h1 {
   top: 5%;
   left: 5%;
-  width: 80%;
+  width: 90%;
+  align-items: baseline;
   background-color: transparent;
   font-size: 1.3rem;
-  font-family: Agrandir;
+  font-family: Gulf;
   margin-bottom: auto;
   /* transition: transform 0.3s, color 0.3s; */
 }
 
 .survey-holder p{
   width: 50%;
+  height: 30%;
   gap: 0;
+  color: rgb(89, 89, 89);
   margin-top: 25%;
   margin-left: 5%;
   margin-right: 5%;
@@ -240,16 +244,18 @@ header {
   font-size: 1rem;
   background-color: transparent;
 }
+.survey-holder p:hover{
+  color:white;
+}
 
 .survey-holder img{
   background-color: #fff; 
   border: 2px solid #efa9fa;
   cursor: pointer; 
   font-size: 1rem;
-  margin: 0 5px; 
-  left: 90%;    
-  
-  justify-content: center; 
+  margin: 0 5px;
+  left: 90%;
+  justify-content: center;
   align-items: center;
   font-family: agrandir;
   width: 2vw;
@@ -265,26 +271,135 @@ header {
   border-radius: 5px;
   cursor: pointer;
   height: 10%; 
+  top: 38%;
+  position: relative;
 }
 
 .viewAll_button:hover{
   background-color: rgb(204, 29, 204);
-  color: #ccc;
+  color:white;
 }
-
-
 
 .stats_container{
   height: 100vh;
-  display: flex; 
-  flex-direction: column; 
-  justify-content: center; 
-  align-items: center; 
+  display: flex;
+  flex-direction: column;
   color: #ccc;
-  background-image: radial-gradient(red, violet, black);
+  background-image: radial-gradient( violet, black);
   background-image: linear-gradient(180deg,black,black, black,#efa9fa,black, black, black);
-  border-bottom-left-radius: 25px; 
+  border-bottom-left-radius: 25px;
   border-bottom-right-radius: 25px;
 }
+
+.stats_container h1{
+  color: white;
+  position: absolute; 
+  left:42%;
+  display: flex; 
+  font-family: Agrandir;
+  font-style: bold;
+  font-size: 5.5rem;
+  background-color: transparent;
+}
+
+.stat-boxes {
+  font-size: 2rem;
+  position: relative;
+  width: 50vw;
+  top: 20%;
+  left: 25%;
+  height:70%;
+  background-color: transparent;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  grid-template-rows: repeat(2, auto); 
+  grid-gap: 20px; 
+  text-align: center;
+  align-items: center;
+  border: 5px;
+  border-color: black;
+  border-radius: 25px;
+}
+
+.stat-boxes :hover{
+  background-color: pink;
+}
+
+.stat-box {
+  border-color: #000;
+  height: 70%;
+  border: 4px;
+  border-radius: 3px;
+  align-items: center;
+  text-align: center;
+  background-color: pink;
+  border: 5px;
+  border-color: black;
+  border-radius: 25px;
+}
+
+.stat-btn{
+  font-size: 1rem;
+  height: 30%;
+  width: 40%;
+  border: 4px;
+  border-radius: 3px;
+  align-items: center;
+  text-align: center;
+  background-color: whitesmoke;
+  border: 5px;
+  border-color: black;
+  border-radius: 25px;
+}
+
+.stat-box h3{
+  font-size: 4 rem;
+  font-family: Argandir;
+  color: black;
+
+}
+
+.stat-box p{
+  font-size: 2 rem;
+  font-family: Gulf;
+  color: black;
+}
+
+.pop-out-panel {
+  position: fixed;
+  top: 10%;
+  left: 50%;
+  transform: translate(-50%, 0);
+  width: 80%;
+  max-width: 600px;
+  background: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  padding: 20px;
+  z-index: 1000;
+  display: none; /* Initially hidden */
+}
+
+.pop-out-panel.hidden {
+  display: none;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+
 
 
