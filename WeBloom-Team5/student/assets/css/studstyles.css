@@ -82,6 +82,53 @@ body{
     color: #000;
 }
 
+.overlay .overlay-actions .confirm-btn,
+.overlay .overlay-actions .cancel-btn {
+    justify-content: center;
+    font-size: 1.2rem;
+    font-family: sans-serif;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 50%;
+    transition: background-color 0.3s ease, color 0.3s ease;
+
+}
+
+
+.overlay .overlay-actions .confirm-btn {
+    background-color: #efa9fa;
+    color: #fff;
+}
+
+.overlay .overlay-actions .confirm-btn:hover {
+    background-color: #e748ff;
+}
+
+.overlay .overlay-actions .cancel-btn {
+    background-color: #000; 
+    color: #fff;
+}
+
+.overlay .overlay-actions .cancel-btn:hover {
+    color:#fff;
+    background-color: #e559fb;
+}
+
+.overlay .overlay-actions {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+.overlay #logout-message{
+    color: #000;
+    margin-bottom: 3rem;
+}
+.logout-warning{
+    margin-top: 3rem;
+    font-size: 0.8rem;
+    opacity: 50%;
+}
 /* On studAccounts.php */
 #stud-accounts .navbar {
     background-color: transparent;  

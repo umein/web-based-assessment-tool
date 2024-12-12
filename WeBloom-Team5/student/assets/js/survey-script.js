@@ -124,7 +124,7 @@ function resetProgress() {
 
 function returnHome() {
     loadSavedProgress();
-    window.location.href = "../view/Student.php";
+    window.location.href = "../view/studHome.php";
 }
 
 function submitSurvey() {
