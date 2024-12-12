@@ -67,8 +67,54 @@ async function getAllDraftQuestionnaires() {
 async function getAllPrograms() {
     const query = `
         SELECT programID, programName
-        FROM programs
-        ORDER BY programName ASC;
+        FROM programs;
+    `;
+
+    try {
+        const connection = await createConnection(); // Establish a new connection
+        const [rows] = await connection.execute(query);
+        await connection.end(); // Close the connection
+        return rows;
+    } catch (error) {
+        console.error("Error fetching programs:", error.message);
+        throw error;
+    }
+}
+
+async function getQuestions() {
+    const query = `
+        SELECT 
+            q.questionID, 
+            q.questionText, 
+            q.questionType, 
+            c.categoryID, 
+            c.categoryName,
+            GROUP_CONCAT(ch.choice ORDER BY ch.optionsID) AS choices
+        FROM questions q
+        LEFT JOIN category c ON q.categoryID = c.categoryID
+        LEFT JOIN choices ch ON q.questionID = ch.questionID
+        GROUP BY q.questionID
+        ORDER BY q.questionText ASC;
+    `;
+
+    try {
+        const connection = await createConnection(); // Establish a new connection
+        const [rows] = await connection.execute(query);
+        await connection.end(); // Close the connection
+        return rows;
+    } catch (error) {
+        console.error("Error fetching questions:", error.message);
+        throw error;
+    }
+}
+
+
+async function getCategories() {
+    const query = `
+        SELECT categoryID, categoryName
+        FROM category
+        ORDER BY categoryName ASC;
+
     `;
 
     try {
@@ -86,5 +132,7 @@ async function getAllPrograms() {
 module.exports = {
     getAllQuestionnaires,
     getAllPrograms,
-    getAllDraftQuestionnaires
+    getAllDraftQuestionnaires,
+    getQuestions,
+    getCategories
 };

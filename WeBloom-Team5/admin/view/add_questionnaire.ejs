@@ -6,6 +6,23 @@
     <title>Questionnaire Form</title>
     <link rel="stylesheet" href="/admin/assets/css/add_questionnaire.css">
 </head>
+<header>
+    <div class="add-questionnaire-text">add questionnaire</div>
+
+    <button class="publish-button" onclick="confirmPublish()">PUBLISH</button>
+
+    <button class="drafts-button" onclick="confirmDrafts()">DRAFTS</button>
+
+<div id="confirmation-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-button" onclick="closeConfirmationModal()">&times;</span>
+        <h2>Are you sure you want to proceed?</h2>
+        <button onclick="saveQuestionnaire(true)">YES</button>
+        <button onclick="closeConfirmationModal()">NO</button>
+    </div>
+</div>
+
+</header>
 <body onload="setSchoolYear()">
     <table>
         <tr>
@@ -30,7 +47,6 @@
         <tr>
             <th colspan="4">Evaluation Period</th>
         </tr>
-        <!-- Modified row for School Year and Semester -->
         <tr class="input-row">
             <th class="label">School Year:</th>
             <td class="input"><input type="text" id="school-year" readonly></td>
@@ -43,6 +59,65 @@
             </td>
         </tr>
     </table>
-    <script src="/admin/assets/js/add_questionnaire.js"></script>
+
+    <button class="select-questions" onclick="openModal()">SELECT QUESTIONS</button>
+    
+    <div id="question-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal()">&times;</span>
+            <h2>Select Questions</h2>
+            
+            <!-- Modal Header with Filter and Select Questions button -->
+            <div class="modal-header">
+                <table style="width: 100%;">
+                    <tr>
+                        <td style="width: 30%; text-align: left; padding-right: 10px;">
+                            <label for="filter-category">Filter by Category:</label>
+                        </td>
+                        <td style="width: 70%; text-align: left;">
+                            <select id="filter-category" onchange="filterQuestions()">
+                                <option value="all">All</option>
+                                <% categories.forEach((category) => { %>
+                                    <option value="<%= category.categoryID %>"><%= category.categoryName %></option>
+                                <% }); %>
+                            </select>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+    
+            <!-- Scrollable Questions List -->
+            <div id="questions-list" class="questions-container">
+                <% questions.forEach((question) => { %>
+                    <div class="question-item" data-category-id="<%= question.categoryID %>">
+                        <input 
+                            type="checkbox" 
+                            id="question-<%= question.questionID %>" 
+                            value="<%= question.questionID %>" 
+                            onchange="handleQuestionSelection(<%= question.questionID %>)"
+                        >
+                        <label for="question-<%= question.questionID %>">
+                            <%= question.questionText %>
+                        </label>
+                    </div>
+                <% }); %>
+            </div>
+    
+            <!-- Modal Buttons (Save/Cancel) -->
+            <div class="modal-buttons">
+                <button class="save-button" onclick="saveSelectedQuestions()">SAVE</button>
+                <button class ="cancel-button "onclick="closeModal()">CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Placeholder for Selected Questions -->
+    <div id="selected-questions" class="questions-container"></div>
+
+    <script src="/admin/assets/js/add_questionnaire.js">
+            const questions = <%- JSON.stringify(questions) %>;
+    </script>
 </body>
 </html>
