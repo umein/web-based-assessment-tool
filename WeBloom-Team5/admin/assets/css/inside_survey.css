@@ -60,6 +60,10 @@ body {
     width: 80%;
 }
 
+#title {
+    color: #EFA9FA;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -76,7 +80,7 @@ th {
 }
 
 td {
-    border: 1px solid #fff;
+    border: 1px solid white;
     padding: 10px;
     text-align: left;
     font-size: 14px;
@@ -179,11 +183,11 @@ td {
 
 .statistics-table-container table,
 .respondent-table-container table {
-    width: 100%;
+    width: 74%;
+    border: 1.5px solid #000; 
     border-collapse: collapse;
     margin: 0 auto;
     background-color: #fff;
-    border: 1px solid #ddd;
 }
 
 .statistics-table-container table th,
@@ -193,15 +197,16 @@ td {
     text-align: center;
     padding: 10px;
     font-size: 18px;
-    color: #444;
+    color: #040404; 
+    border: 1.5px solid #000; 
 }
 
 .statistics-table-container table td,
 .respondent-table-container table td {
     padding: 10px;
-    border: 1px solid #ddd;
+    border: 1.5px solid #040404;
     font-size: 16px;
-    color: #333;
+    color: #040404;
     text-align: left;
 }
 

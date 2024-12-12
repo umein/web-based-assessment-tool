@@ -9,7 +9,7 @@
 <body>
     <div class="container">
         <div class="header">
-            <div class="header-left">surVEytes</div>
+            <div class="header-left"><span id="title">sur</span>v<span id="title">e</span>ytes</div>
             <div class="header-right">
                 questionnaire #: <strong><%= survey.questionnaireID %></strong>  
             </div>
@@ -30,7 +30,7 @@
                             <td>
                                 <table>
                                     <tr>
-                                        <td><strong><%= survey.evalautionPeriod %></strong></td>
+                                        <td><strong><%= survey.evaluationPeriod %></strong></td>
                                         <td>Date Published: <%= survey.formattedDatePublished %></td>
                                     </tr>
                                     <tr>
@@ -88,13 +88,21 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Statistics Section</th>
+                        <th colspan="2">Statistics Section</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>No statistics data available.</td>
-                    </tr>
+                    <% questions.forEach((question) => { %>
+                        <tr>
+                            <th colspan="2"><strong><%= question.questionText %></strong></th>
+                                <% question.choices.forEach((choice) => { %>
+                                    <tr>
+                                        <td><%= choice %></td>
+                                        <td><%= question.choiceCounts[choice] ? question.choiceCounts[choice] : 0 %> responses</td>
+                                    </tr>
+                                <% }); %>
+                        </tr>
+                    <% }); %>
                 </tbody>
             </table>
         </div>
@@ -106,17 +114,32 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Respondents Section</th>
+                        <th>Student ID</th>
+                        <th>Last Name</th>
+                        <th>First Name</th>
+                        <th>Response Date</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>No respondents data available.</td>
-                    </tr>
+                    <% if (respondents.length > 0) { %>
+                        <% respondents.forEach((respondent) => { %>
+                            <tr>
+                                <td><%= respondent.studentID %></td>
+                                <td><%= respondent.lastName %></td>
+                                <td><%= respondent.firstName %></td>
+                                <td><%= new Date(respondent.responseDate).toLocaleDateString('en-US') %></td>
+                            </tr>
+                        <% }); %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="4" class="no-respondents">No respondents data available.</td>
+                        </tr>
+                    <% } %>
                 </tbody>
             </table>
         </div>
     </div>
+
 
     <!-- Link to the external JS file -->
     <script src="/admin/assets/js/inside_survey.js"></script>
