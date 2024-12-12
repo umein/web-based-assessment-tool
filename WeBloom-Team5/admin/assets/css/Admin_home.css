@@ -149,21 +149,6 @@ header {
   height: 100%; 
 }
 
-.filter_button{
-  position: absolute;
-  top: 55%;
-  left:80%;
-  transform: translateY(-50%);
-  background-color: transparent;
-  border: none;
-  cursor: pointer;
-}
-
-.filter_button img{
-  width: 30px;
-  height: 30px;
-}
-
 .search_button{
   padding: 11px 20px; 
   font-size: 16px;
@@ -248,20 +233,6 @@ header {
   color:white;
 }
 
-.survey-holder img{
-  background-color: #fff; 
-  border: 2px solid #efa9fa;
-  cursor: pointer; 
-  font-size: 1rem;
-  margin: 0 5px;
-  left: 90%;
-  justify-content: center;
-  align-items: center;
-  font-family: agrandir;
-  width: 2vw;
-  position: relative;
-}
-
 .viewAll_button{
   padding: 11px 20px; 
   font-size: 16px;
@@ -316,13 +287,24 @@ header {
   grid-gap: 20px; 
   text-align: center;
   align-items: center;
-  border: 5px;
-  border-color: black;
-  border-radius: 25px;
 }
 
 .stat-boxes :hover{
-  background-color: pink;
+  background: linear-gradient(45deg, #EFA9FA, #8984e7, #EFA9FA);
+  background-size: 400% 400%;
+  animation: gradientMove 3s ease infinite; 
+}
+
+@keyframes gradientMove {
+  0% {
+      background-position: 0% 50%;
+  }
+  50% {
+      background-position: 100% 50%;
+  }
+  100% {
+      background-position: 0% 50%;
+  }
 }
 
 .stat-box {
@@ -332,22 +314,8 @@ header {
   border-radius: 3px;
   align-items: center;
   text-align: center;
-  background-color: pink;
-  border: 5px;
-  border-color: black;
-  border-radius: 25px;
-}
-
-.stat-btn{
-  font-size: 1rem;
-  height: 30%;
-  width: 40%;
-  border: 4px;
-  border-radius: 3px;
-  align-items: center;
-  text-align: center;
-  background-color: whitesmoke;
-  border: 5px;
+  background-color: rgb(255, 163, 240);
+  border: 8px;
   border-color: black;
   border-radius: 25px;
 }
@@ -356,6 +324,7 @@ header {
   font-size: 4 rem;
   font-family: Argandir;
   color: black;
+  background-color: transparent;
 
 }
 
@@ -364,42 +333,4 @@ header {
   font-family: Gulf;
   color: black;
 }
-
-.pop-out-panel {
-  position: fixed;
-  top: 10%;
-  left: 50%;
-  transform: translate(-50%, 0);
-  width: 80%;
-  max-width: 600px;
-  background: white;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  border-radius: 8px;
-  padding: 20px;
-  z-index: 1000;
-  display: none; /* Initially hidden */
-}
-
-.pop-out-panel.hidden {
-  display: none;
-}
-
-.panel-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #ddd;
-  padding-bottom: 10px;
-  margin-bottom: 15px;
-}
-
-.close-btn {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  cursor: pointer;
-}
-
-
-
 

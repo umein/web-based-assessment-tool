@@ -1,9 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById("searchInput");
+    const searchBtn = document.getElementById("searchBtn");
+    const cards = document.getElementById("cards");
     const surveyHolders = document.querySelectorAll('.survey-holder');
     const panel = document.getElementById('survey-panel');
     const panelTitle = document.getElementById('panel-title');
     const panelContent = document.getElementById('panel-content');
-    const closePanelBtn = document.getElementById('close-panel');
 
     const fetchAndDisplaySurveys = async (endpoint, title) => {
         try {
@@ -58,12 +60,6 @@ document.addEventListener('DOMContentLoaded', () => {
         fetchAndDisplaySurveys('/api/expiredSurveys', 'Expired Surveys');
     });
 
-    // Close button
-    closePanelBtn.addEventListener('click', () => {
-        panel.classList.add('hidden'); // Hide the panel
-    });
-
-
     // Fetch statistics passed from the server and update the DOM
     const statistics = {
         totalSurveys: stats.totalSurveys.textContent,
@@ -77,7 +73,30 @@ document.addEventListener('DOMContentLoaded', () => {
     stats.activeSurveys.textContent = statistics.activeSurveys;
     stats.pendingSurveys.textContent = statistics.pendingSurveys;
     stats.expiredSurveys.textContent = statistics.expiredSurveys;
+    
+    // Function to filter questionnaires based on search input
+    const filterQuestionnaires = () => {
+        searchTerm = searchInput.value.toLowerCase(); 
+        const surveyHolders = Array.from(cards.getElementsByClassName("survey-holder"));
+            
+    // Filter functionality
+    filterButton.addEventListener("click", () => {
+        dropdownMenu.style.display = dropdownMenu.style.display === "block" ? "none" : "block";
+    });
 
+    searchInput.addEventListener("input", () => {
+        const searchText = searchInput.value.toLowerCase();
+        const filteredData = boxes.filter(box => {
+            const title = box.querySelector(".box-title").textContent.toLowerCase();
+            return title.includes(searchText);
+        });
+        renderBoxes(filteredData);
+    });
+
+    eraseButton.addEventListener("click", () => {
+        searchInput.value = "";
+        renderBoxes(boxes);
+    });
     // Handle click on survey holder to navigate to survey details page
     surveyHolders.forEach(holder => {
         holder.addEventListener('click', () => {
@@ -85,4 +104,5 @@ document.addEventListener('DOMContentLoaded', () => {
             window.location.href = `/inside_survey/${encodeURIComponent(title)}`;
         });
     });
+    }
 });
