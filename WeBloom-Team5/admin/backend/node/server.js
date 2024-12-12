@@ -329,6 +329,62 @@ app.post('/save-questionnaire', async (req, res) => {
 });
 
 
+app.get('/api/available-questions/:questionnaireID', async (req, res) => {
+    const questionnaireID = req.params.questionnaireID;
+
+    try {
+        // Fetch existing question IDs from the questionnaire
+        const [existingQuestions] = await pool.query(
+            'SELECT questionID FROM questionnaires WHERE questionnaireID = ?',
+            [questionnaireID]
+        );
+
+        const existingQuestionIDs = existingQuestions.map(q => q.questionID);
+
+        // Fetch questions not yet added to the draft
+        const [availableQuestions] = await pool.query(
+            `SELECT questionID, questionText 
+             FROM questions 
+             WHERE questionID NOT IN (?)`,
+            [existingQuestionIDs.length ? existingQuestionIDs : [0]] // Avoid empty IN clause
+        );
+
+        res.json(availableQuestions);
+    } catch (error) {
+        console.error('Error fetching available questions:', error);
+        res.status(500).send('Internal server error');
+    }
+});
+
+
+// API route to save selected questions
+app.post('/api/add-questions', async (req, res) => {
+    const { questionnaireID, selectedQuestionIDs } = req.body;
+
+    if (!questionnaireID || !selectedQuestionIDs || selectedQuestionIDs.length === 0) {
+        return res.status(400).json({ success: false, message: 'Invalid input' });
+    }
+
+    try {
+        // Prepare the values to insert into the questionnaires table
+        const values = selectedQuestionIDs.map(questionID => [
+            questionnaireID,
+            questionID
+        ]);
+
+        // Insert selected questions into the questionnaire draft
+        await pool.query(
+            `INSERT INTO questionnaires (questionnaireID, questionID) 
+             VALUES ?`,
+            [values]
+        );
+
+        res.json({ success: true });
+    } catch (error) {
+        console.error('Error adding questions:', error);
+        res.status(500).json({ success: false, message: 'Failed to add questions' });
+    }
+});
 // Start the Server
 app.listen(3000, () => {
     console.log(`Server running at http://localhost:3000`);
