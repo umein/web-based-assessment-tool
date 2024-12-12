@@ -4,91 +4,81 @@ CREATE SCHEMA webloom;
 USE webloom;
 
 CREATE TABLE users(
-userID int (20) UNIQUE,
-username varchar(20) UNIQUE NOT NULL,
-pass varchar(20) NOT NULL,
-email varchar(20) UNIQUE NOT NULL,
-lastname varchar(20) NOT NULL,
-firstname varchar(20) NOT NULL,
-gender varchar(20) NOT NULL,
-role varchar(20) NOT NULL,
-
-PRIMARY KEY (userID)
-)ENGINE = INNODB;
+    userID INT(20) UNIQUE,
+    username VARCHAR(20) UNIQUE NOT NULL,
+    pass VARCHAR(20) NOT NULL,
+    email VARCHAR(20) UNIQUE NOT NULL,
+    lastname VARCHAR(20) NOT NULL,
+    firstname VARCHAR(20) NOT NULL,
+    gender VARCHAR(20) NOT NULL,
+    role VARCHAR(20) NOT NULL,
+    PRIMARY KEY (userID)
+) ENGINE = INNODB;
 
 CREATE TABLE programs(
-programID int (20) UNIQUE,
-programName varchar(50) NOT NULL,
-
-PRIMARY KEY (programID)
-)ENGINE = INNODB;
+    programID INT(20) UNIQUE,
+    programName VARCHAR(50) NOT NULL,
+    PRIMARY KEY (programID)
+) ENGINE = INNODB;
 
 CREATE TABLE category (
-categoryID INT NOT NULL UNIQUE,
-categoryName varchar(100) NOT NULL,
-
-PRIMARY KEY (categoryID)
-)ENGINE = INNODB;
-
+    categoryID INT NOT NULL UNIQUE,
+    categoryName VARCHAR(100) NOT NULL,
+    PRIMARY KEY (categoryID)
+) ENGINE = INNODB;
 
 CREATE TABLE questions (
-questionID int NOT NULL UNIQUE AUTO_INCREMENT,
-categoryID int,
-questionText varchar(500) NOT NULL,
-questionType varchar(100) NOT NULL,
+    questionID INT NOT NULL UNIQUE AUTO_INCREMENT,
+    categoryID INT,
+    questionText VARCHAR(500) NOT NULL,
+    questionType VARCHAR(100) NOT NULL,
+    PRIMARY KEY (questionID),
+    FOREIGN KEY (categoryID) REFERENCES category(categoryID) ON DELETE CASCADE
+) ENGINE = INNODB;
 
-PRIMARY KEY (questionID),
-FOREIGN KEY (categoryID) REFERENCES category(categoryID)
-)ENGINE = INNODB;
+CREATE TABLE choices (
+    optionsID INT NOT NULL AUTO_INCREMENT,
+    choice VARCHAR(100),
+    questionID INT,
+    PRIMARY KEY (optionsID),
+    FOREIGN KEY (questionID) REFERENCES questions(questionID) ON DELETE CASCADE
+) ENGINE = INNODB;
 
-CREATE TABLE choices(
-optionsID int NOT NULL AUTO_INCREMENT,
-choice varchar(100),
-questionID int,
+CREATE TABLE questionnaires (
+    questionnaireID INT(11) NOT NULL,
+    title VARCHAR(100) NOT NULL,
+    questionID INT NOT NULL, 
+    programID INT NOT NULL,
+    evaluationPeriod VARCHAR(50) NOT NULL,
+    publicationStatus VARCHAR(50) NOT NULL,
+    datePublished DATE DEFAULT NULL,
+    expirationDate DATE DEFAULT NULL,
+    PRIMARY KEY (questionnaireID, questionID),
+    FOREIGN KEY (questionID) REFERENCES questions(questionID) ON DELETE CASCADE
+) ENGINE = INNODB;
 
-PRIMARY KEY (optionsID),
-FOREIGN KEY (questionID) REFERENCES questions(questionID)
-)ENGINE = INNODB;
+CREATE TABLE students (
+    studentID INT NOT NULL UNIQUE,
+    userID INT,
+    programID INT,
+    PRIMARY KEY(studentID)
+) ENGINE = INNODB;
 
-CREATE TABLE questionnaires(
-questionnaireID int(11) NOT NULL,
-title varchar(100) NOT NULL,
-questionID int NOT NULL, 
-programID int NOT NULL,
-evaluationPeriod varchar(50) NOT NULL,
-publicationStatus varchar(50) NOT NULL,
-datePublished date DEFAULT NULL,
-expirationDate date DEFAULT NULL,
+CREATE TABLE responses (
+    responseID INT NOT NULL AUTO_INCREMENT,
+    studentID INT NOT NULL,
+    questionnaireID INT NOT NULL,
+    responseDate DATE,
+    PRIMARY KEY (responseID),
+    FOREIGN KEY (questionnaireID) REFERENCES questionnaires(questionnaireID) ON DELETE CASCADE,
+    FOREIGN KEY (studentID) REFERENCES students(studentID) ON DELETE CASCADE
+) ENGINE = INNODB;
 
-PRIMARY KEY (questionnaireID, questionID),
-FOREIGN KEY (questionID) REFERENCES questions(questionID)
-)ENGINE = INNODB;
-
-CREATE TABLE students(
-studentID int NOT NULL UNIQUE,
-userID int,
-programID int,
-
-PRIMARY KEY(studentID)
-)ENGINE = INNODB;
-
-CREATE TABLE responses(
-responseID int NOT NULL AUTO_INCREMENT,
-studentID int NOT NULL,
-questionnaireID int NOT NULL,
-responseDate date,
-
-PRIMARY KEY (responseID),
-FOREIGN KEY (questionnaireID) REFERENCES questionnaires(questionnaireID),
-FOREIGN KEY (studentID) REFERENCES students(studentID)
-)ENGINE = INNODB;
-
-CREATE TABLE responseAnswer(
-responseID int,
-answer varchar(100),
-
-FOREIGN KEY (responseID) REFERENCES responses(responseID)
-)ENGINE = INNODB;
+CREATE TABLE responseAnswer (
+    responseID INT,
+    answer VARCHAR(100),
+    FOREIGN KEY (responseID) REFERENCES responses(responseID) ON DELETE CASCADE
+) ENGINE = INNODB;
 
 INSERT INTO users(userID, username, pass, email, lastname, firstname, gender, role)
 VALUES
