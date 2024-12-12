@@ -13,7 +13,7 @@ if (isset($_SESSION['userID'])) {
             AND r.studentID = (SELECT studentID FROM students WHERE userID = ?)
             WHERE q.publicationStatus = 'expired' 
             AND r.responseID IS NULL
-            AND (q.programID = (SELECT programID FROM students WHERE userID = ?) OR q.programID = 100);";
+            AND (q.programID = (SELECT programID FROM students WHERE userID = ?) OR q.programID = 001);";
 
         $stmt = $pdo->prepare($query);
 
