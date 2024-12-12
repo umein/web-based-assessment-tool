@@ -102,8 +102,8 @@ $conn->close();
         <div class="question-container">
             <?php foreach ($questions as $question_id => $question_data): ?>
                 <div class="button-container">
-                    <button id="delete">delete</button>
-                    <button id="edit">edit</button>
+                    <button class="delete">delete</button>
+                    <button class="edit">edit</button>
                 </div>
                 <table class="styled-table">
                     <tr class="header-row">

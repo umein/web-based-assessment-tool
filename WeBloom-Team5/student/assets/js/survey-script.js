@@ -141,7 +141,7 @@ function submitSurvey() {
             alert("Survey submitted successfully!");
             sessionStorage.removeItem(getStorageKey('selectedChoices'));
             sessionStorage.removeItem(getStorageKey('currentPage'));
-            window.location.href = "../view/Student.php";
+            window.location.href = "../view/studHome.php";
         } else {
             alert("Error submitting survey: " + data.message);
         }
