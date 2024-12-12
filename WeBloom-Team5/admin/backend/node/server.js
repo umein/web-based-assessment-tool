@@ -25,15 +25,74 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, '../../view'));
 app.use(bodyParser.json());
 
-// Routes
-// Route to render Admin_home
+
+// Route
 app.get('/Admin_home', async (req, res) => {
     try {
-        const questionnaires = await getAllQuestionnaires();
-        res.render('Admin_home', { questionnaires});
+        const [questionnaires] = await pool.query(
+            'SELECT DISTINCT questionnaireID, title, datePublished, publicationStatus FROM questionnaires WHERE publicationStatus IN ("Published", "Draft", "Expired") GROUP BY questionnaireID, title, publicationStatus ORDER BY RAND() LIMIT 6');
+        // Query to get total surveys (all questionnaires)
+        const [totalSurveys] = await pool.query(
+            'SELECT COUNT(DISTINCT questionnaireID) AS totalSurveys FROM questionnaires');
+
+        // Query to get active surveys (published questionnaires)
+        const [activeSurveys] = await pool.query(
+            'SELECT COUNT(DISTINCT questionnaireID) AS activeSurveys FROM questionnaires WHERE publicationStatus = "Published"');
+
+        // Query to get pending surveys (questionnaires not published)
+        const [pendingSurveys] = await pool.query(
+            'SELECT COUNT(DISTINCT questionnaireID) AS pendingSurveys FROM questionnaires WHERE publicationStatus = "Not Published"');
+
+        // Query to get expired surveys (questionnaires that are already expired)
+        const [expiredSurveys] = await pool.query(
+            'SELECT COUNT(DISTINCT questionnaireID) AS expiredSurveys FROM questionnaires WHERE publicationStatus = "Expired"');
+        
+        // Combine statistics into one object
+        const statistics = {
+            totalSurveys: totalSurveys[0].totalSurveys,
+            activeSurveys: activeSurveys[0].activeSurveys,
+            pendingSurveys: pendingSurveys[0].pendingSurveys,
+            expiredSurveys: expiredSurveys[0].expiredSurveys,
+        };
+
+        // Render the Admin_home.ejs page and pass the statistics
+        res.render('Admin_home', {questionnaires, statistics });
     } catch (error) {
-        console.error("Error in Admin home route:", error.message);
+        console.error('Error fetching statistics:', error);
         res.status(500).send('Internal Server Error');
+    }
+});
+
+// Unified API endpoint for survey details
+app.get('/api/surveyDetails', async (req, res) => {
+    try {
+        // Fetch detailed data for all survey types
+        const [totalSurveys] = await pool.query(
+            'SELECT DISTINCT questionnaireID, title FROM questionnaires'
+        );
+
+        const [activeSurveys] = await pool.query(
+            'SELECT DISTINCT questionnaireID, title FROM questionnaires WHERE publicationStatus = "Published"'
+        );
+
+        const [pendingSurveys] = await pool.query(
+            'SELECT DISTINCT questionnaireID, title FROM questionnaires WHERE publicationStatus = "Not Published"'
+        );
+
+        const [expiredSurveys] = await pool.query(
+            'SELECT DISTINCT questionnaireID, title FROM questionnaires WHERE publicationStatus = "Expired"'
+        );
+
+        // Combine all survey details into one response object
+        res.json({
+            totalSurveys,
+            activeSurveys,
+            pendingSurveys,
+            expiredSurveys,
+        });
+    } catch (error) {
+        console.error('Error fetching survey details:', error);
+        res.status(500).json({ error: 'Internal Server Error' });
     }
 });
 
@@ -148,21 +207,53 @@ app.get('/inside_survey/:title', async (req, res) => {
         );
 
         // For each question, fetch its choices
-        const questionsWithChoices = await Promise.all(
+        const questionsWithChoicesAndStats = await Promise.all(
             questions.map(async (question) => {
                 const [choices] = await pool.query(
                     'SELECT choice FROM choices WHERE questionID = ?',
                     [question.questionID]
                 );
-                return { ...question, choices: choices.map((c) => c.choice) };
+
+                // Fetch response counts for each choice
+                const [responseCounts] = await pool.query(
+                    `SELECT c.choice, COUNT(ra.answer) AS count
+                     FROM responseAnswer ra
+                     JOIN responses r ON ra.responseID = r.responseID
+                     JOIN choices c ON ra.answer = c.choice
+                     WHERE c.questionID = ?
+                     GROUP BY c.choice, c.questionID`,
+                    [question.questionID]
+                );
+                // Create a map for easy access to counts
+                const choiceCounts = {};
+                responseCounts.forEach((row) => {
+                    choiceCounts[row.choice] = row.count;
+                });
+
+                return { 
+                    ...question, 
+                    choices: choices.map((c) => c.choice), 
+                    choiceCounts, 
+                };
             })
+        );
+
+        // Query the respondents for the questionnaire
+        const [respondents] = await pool.query(
+            `SELECT r.studentID, r.responseDate, u.lastName, u.firstName 
+            FROM responses r 
+            INNER JOIN students s ON r.studentID = s.studentID 
+            INNER JOIN users u ON s.userID = u.userID 
+            WHERE r.questionnaireID = ?`,
+            [questionnaire.questionnaireID]
         );
 
         // Render the inside_survey view
         res.render('inside_survey', {
             survey: { ...questionnaire, formattedDatePublished, formattedExpirationDate },
             programName, // Pass the program name to the view
-            questions: questionsWithChoices, // Pass questions with choices to the view
+            questions: questionsWithChoicesAndStats, // Pass questions with choices to the view
+            respondents // Pass the respondents to the view
         });
     } catch (error) {
         console.error('Error fetching data:', error);
