@@ -38,7 +38,7 @@
                             <td>
                                 <table>
                                     <tr>
-                                        <td><strong><%= survey.evalautionPeriod %></strong></td>
+                                        <td><strong><%= survey.evaluationPeriod %></strong></td>
                                         <td>Date Published: <%= survey.formattedDatePublished %></td>
                                     </tr>
                                     <tr>
@@ -52,7 +52,27 @@
                 </table>
             </div>
         </div>
-        <button class="add-question">+ Add Questions</button>
+
+        <button id="add-question" class="btn btn-primary">Add Question</button>
+
+        <!-- Modal -->
+        <div class="modal" id="questionModal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <div class="modal-header">
+                    <h2>Select Questions to Add</h2>
+                </div>
+                <div class="modal-body">
+                    <ul id="availableQuestionsList" class="available-questions">
+                        <!-- Dynamic questions will populate here -->
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button onclick="saveSelectedQuestions(<%= survey.questionnaireID %>)">Save</button>
+                    <button onclick="closeModal()">Close</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- QUESTIONS SECTION -->
@@ -89,6 +109,6 @@
         <% }); %>
     </div>
 
-
+    <script src="/admin/assets/js/inside_drafts.js"></script>
 </body>
 </html>

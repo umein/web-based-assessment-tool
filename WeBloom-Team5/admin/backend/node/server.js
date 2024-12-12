@@ -1,9 +1,10 @@
 const path = require('path');
-const mysql = require('mysql2/promise'); 
+const mysql = require('mysql2/promise');
 const express = require('express');
-const { getAllQuestionnaires, getAllPrograms, getAllDraftQuestionnaires } = require('../../assets/models/adminQueries.js');
+const { getAllQuestionnaires, getAllPrograms, getAllDraftQuestionnaires, getCategories, getQuestions } = require('../../assets/models/adminQueries.js');
 
 const app = express();
+const bodyParser = require('body-parser');
 
 // MySQL Pool Configuration
 const pool = mysql.createPool({
@@ -21,17 +22,77 @@ app.use('/admin/assets', express.static(path.join(__dirname, '../../assets')));
 // Middleware
 app.use(express.json());
 app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, '../../view'));  
+app.set('views', path.join(__dirname, '../../view'));
+app.use(bodyParser.json());
 
-// Routes
-// Route to render Admin_home
+
+// Route
 app.get('/Admin_home', async (req, res) => {
     try {
-        const questionnaires = await getAllQuestionnaires();
-        res.render('Admin_home', { questionnaires});
+        const [questionnaires] = await pool.query(
+            'SELECT DISTINCT questionnaireID, title, datePublished, publicationStatus FROM questionnaires WHERE publicationStatus IN ("Published", "Draft", "Expired") GROUP BY questionnaireID, title, publicationStatus ORDER BY RAND() LIMIT 6');
+        // Query to get total surveys (all questionnaires)
+        const [totalSurveys] = await pool.query(
+            'SELECT COUNT(DISTINCT questionnaireID) AS totalSurveys FROM questionnaires');
+
+        // Query to get active surveys (published questionnaires)
+        const [activeSurveys] = await pool.query(
+            'SELECT COUNT(DISTINCT questionnaireID) AS activeSurveys FROM questionnaires WHERE publicationStatus = "Published"');
+
+        // Query to get pending surveys (questionnaires not published)
+        const [pendingSurveys] = await pool.query(
+            'SELECT COUNT(DISTINCT questionnaireID) AS pendingSurveys FROM questionnaires WHERE publicationStatus = "Not Published"');
+
+        // Query to get expired surveys (questionnaires that are already expired)
+        const [expiredSurveys] = await pool.query(
+            'SELECT COUNT(DISTINCT questionnaireID) AS expiredSurveys FROM questionnaires WHERE publicationStatus = "Expired"');
+        
+        // Combine statistics into one object
+        const statistics = {
+            totalSurveys: totalSurveys[0].totalSurveys,
+            activeSurveys: activeSurveys[0].activeSurveys,
+            pendingSurveys: pendingSurveys[0].pendingSurveys,
+            expiredSurveys: expiredSurveys[0].expiredSurveys,
+        };
+
+        // Render the Admin_home.ejs page and pass the statistics
+        res.render('Admin_home', {questionnaires, statistics });
     } catch (error) {
-        console.error("Error in Admin home route:", error.message);
+        console.error('Error fetching statistics:', error);
         res.status(500).send('Internal Server Error');
+    }
+});
+
+// Unified API endpoint for survey details
+app.get('/api/surveyDetails', async (req, res) => {
+    try {
+        // Fetch detailed data for all survey types
+        const [totalSurveys] = await pool.query(
+            'SELECT DISTINCT questionnaireID, title FROM questionnaires'
+        );
+
+        const [activeSurveys] = await pool.query(
+            'SELECT DISTINCT questionnaireID, title FROM questionnaires WHERE publicationStatus = "Published"'
+        );
+
+        const [pendingSurveys] = await pool.query(
+            'SELECT DISTINCT questionnaireID, title FROM questionnaires WHERE publicationStatus = "Not Published"'
+        );
+
+        const [expiredSurveys] = await pool.query(
+            'SELECT DISTINCT questionnaireID, title FROM questionnaires WHERE publicationStatus = "Expired"'
+        );
+
+        // Combine all survey details into one response object
+        res.json({
+            totalSurveys,
+            activeSurveys,
+            pendingSurveys,
+            expiredSurveys,
+        });
+    } catch (error) {
+        console.error('Error fetching survey details:', error);
+        res.status(500).json({ error: 'Internal Server Error' });
     }
 });
 
@@ -59,7 +120,6 @@ app.post('/questionnaires', async (req, res) => {
     }
 });
 
-// Admin Survey Route
 app.get('/admin_survey', async (req, res) => {
     try {
         const questionnaires = await getAllQuestionnaires();
@@ -147,21 +207,53 @@ app.get('/inside_survey/:title', async (req, res) => {
         );
 
         // For each question, fetch its choices
-        const questionsWithChoices = await Promise.all(
+        const questionsWithChoicesAndStats = await Promise.all(
             questions.map(async (question) => {
                 const [choices] = await pool.query(
                     'SELECT choice FROM choices WHERE questionID = ?',
                     [question.questionID]
                 );
-                return { ...question, choices: choices.map((c) => c.choice) };
+
+                // Fetch response counts for each choice
+                const [responseCounts] = await pool.query(
+                    `SELECT c.choice, COUNT(ra.answer) AS count
+                     FROM responseAnswer ra
+                     JOIN responses r ON ra.responseID = r.responseID
+                     JOIN choices c ON ra.answer = c.choice
+                     WHERE c.questionID = ?
+                     GROUP BY c.choice, c.questionID`,
+                    [question.questionID]
+                );
+                // Create a map for easy access to counts
+                const choiceCounts = {};
+                responseCounts.forEach((row) => {
+                    choiceCounts[row.choice] = row.count;
+                });
+
+                return { 
+                    ...question, 
+                    choices: choices.map((c) => c.choice), 
+                    choiceCounts, 
+                };
             })
+        );
+
+        // Query the respondents for the questionnaire
+        const [respondents] = await pool.query(
+            `SELECT r.studentID, r.responseDate, u.lastName, u.firstName 
+            FROM responses r 
+            INNER JOIN students s ON r.studentID = s.studentID 
+            INNER JOIN users u ON s.userID = u.userID 
+            WHERE r.questionnaireID = ?`,
+            [questionnaire.questionnaireID]
         );
 
         // Render the inside_survey view
         res.render('inside_survey', {
             survey: { ...questionnaire, formattedDatePublished, formattedExpirationDate },
             programName, // Pass the program name to the view
-            questions: questionsWithChoices, // Pass questions with choices to the view
+            questions: questionsWithChoicesAndStats, // Pass questions with choices to the view
+            respondents // Pass the respondents to the view
         });
     } catch (error) {
         console.error('Error fetching data:', error);
@@ -185,7 +277,6 @@ app.get('/inside_drafts/:title', async (req, res) => {
 
         const questionnaire = questionnaireRows[0];
 
-        // Query the database for the program name
         const [programRows] = await pool.query(
             'SELECT programName FROM programs WHERE programID = ?',
             [questionnaire.programID]
@@ -241,6 +332,150 @@ app.get('/inside_drafts/:title', async (req, res) => {
     }
 });
 
+app.get('/add_questionnaire', async (req, res) => {
+    try {
+        const questions = await getQuestions();
+        const categories = await getCategories();
+        const programs = await getAllPrograms();
+        res.render('add_questionnaire', {
+            questions: questions,
+            categories: categories,
+            programs: programs
+        });
+    } catch (error) {
+        console.error(error);
+        res.status(500).send("Error retrieving data");
+    }
+});
+
+// API route to fetch questions
+app.get('/api/questions', async (req, res) => {
+    try {
+        const questions = await getQuestions();
+        res.json(questions);
+    } catch (error) {
+        console.error('Error fetching questions:', error);
+        res.status(500).json({ error: 'Failed to fetch questions' });
+    }
+});
+
+app.post('/save-questionnaire', async (req, res) => {
+    const {
+        title,
+        program,
+        schoolYear,
+        semester,
+        datePublished,
+        expirationDate,
+        publicationStatus,
+        selectedQuestions
+    } = req.body;
+
+    // Combine school year and semester into one evaluationPeriod
+    const evaluationPeriod = `${schoolYear} ${semester}`;
+
+    // Backend validation
+    if (!title) {
+        return res.status(400).json({ success: false, message: "The title is required." });
+    }
+
+    if (!selectedQuestions || selectedQuestions.length === 0) {
+        return res.status(400).json({ success: false, message: "At least one question must be selected." });
+    }
+
+    try {
+        // Step 1: Retrieve the latest questionnaireID
+        const [latestIDResult] = await pool.execute(`
+            SELECT MAX(questionnaireID) AS latestID FROM questionnaires
+        `);
+        const latestID = latestIDResult[0].latestID || 0; // If no questionnaires, start from 0
+        const newQuestionnaireID = latestID + 1; // Increment by 1 for the new ID
+
+        // Step 2: Insert into the database
+        const values = selectedQuestions.map(questionID => [
+            newQuestionnaireID,
+            title,
+            questionID,
+            program,
+            evaluationPeriod,
+            publicationStatus,
+            expirationDate || null, // Insert expirationDate or NULL
+            datePublished || null // Insert datePublished or NULL
+        ]);
+
+        // Insert the questionnaire and questions into the database
+        if (values.length > 0) {
+            await pool.query(`
+                INSERT INTO questionnaires 
+                (questionnaireID, title, questionID, programID, evaluationPeriod, publicationStatus, expirationDate, datePublished) 
+                VALUES ?
+            `, [values]);
+        }
+
+        res.json({ success: true });
+    } catch (error) {
+        console.error('Error saving questionnaire:', error);
+        res.status(500).json({ success: false, message: 'Error saving questionnaire' });
+    }
+});
+
+
+app.get('/api/available-questions/:questionnaireID', async (req, res) => {
+    const questionnaireID = req.params.questionnaireID;
+
+    try {
+        // Fetch existing question IDs from the questionnaire
+        const [existingQuestions] = await pool.query(
+            'SELECT questionID FROM questionnaires WHERE questionnaireID = ?',
+            [questionnaireID]
+        );
+
+        const existingQuestionIDs = existingQuestions.map(q => q.questionID);
+
+        // Fetch questions not yet added to the draft
+        const [availableQuestions] = await pool.query(
+            `SELECT questionID, questionText 
+             FROM questions 
+             WHERE questionID NOT IN (?)`,
+            [existingQuestionIDs.length ? existingQuestionIDs : [0]] // Avoid empty IN clause
+        );
+
+        res.json(availableQuestions);
+    } catch (error) {
+        console.error('Error fetching available questions:', error);
+        res.status(500).send('Internal server error');
+    }
+});
+
+
+// API route to save selected questions
+app.post('/api/add-questions', async (req, res) => {
+    const { questionnaireID, selectedQuestionIDs } = req.body;
+
+    if (!questionnaireID || !selectedQuestionIDs || selectedQuestionIDs.length === 0) {
+        return res.status(400).json({ success: false, message: 'Invalid input' });
+    }
+
+    try {
+        // Prepare the values to insert into the questionnaires table
+        const values = selectedQuestionIDs.map(questionID => [
+            questionnaireID,
+            questionID
+        ]);
+
+        // Insert selected questions into the questionnaire draft
+        await pool.query(
+            `INSERT INTO questionnaires (questionnaireID, questionID) 
+             VALUES ?`,
+            [values]
+        );
+
+        res.json({ success: true });
+    } catch (error) {
+        console.error('Error adding questions:', error);
+        res.status(500).json({ success: false, message: 'Failed to add questions' });
+    }
+});
 // Start the Server
 app.listen(3000, () => {
     console.log(`Server running at http://localhost:3000`);
