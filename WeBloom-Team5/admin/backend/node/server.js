@@ -187,7 +187,6 @@ app.get('/inside_drafts/:title', async (req, res) => {
 
         const questionnaire = questionnaireRows[0];
 
-        // Query the database for the program name
         const [programRows] = await pool.query(
             'SELECT programName FROM programs WHERE programID = ?',
             [questionnaire.programID]
