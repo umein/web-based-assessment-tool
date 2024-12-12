@@ -58,35 +58,6 @@ app.get('/Admin_home', async (req, res) => {
     }
 });
 
-app.get('/api/surveyDetails', async (req, res) => {
-    try {
-        const [totalSurveys] = await pool.query(
-            'SELECT DISTINCT questionnaireID, title FROM questionnaires'
-        );
-
-        const [activeSurveys] = await pool.query(
-            'SELECT DISTINCT questionnaireID, title FROM questionnaires WHERE publicationStatus = "Published"'
-        );
-
-        const [pendingSurveys] = await pool.query(
-            'SELECT DISTINCT questionnaireID, title FROM questionnaires WHERE publicationStatus = "Not Published"'
-        );
-
-        const [expiredSurveys] = await pool.query(
-            'SELECT DISTINCT questionnaireID, title FROM questionnaires WHERE publicationStatus = "Expired"'
-        );
-
-        res.json({
-            totalSurveys,
-            activeSurveys,
-            pendingSurveys,
-            expiredSurveys,
-        });
-    } catch (error) {
-        console.error('Error fetching survey details:', error);
-        res.status(500).json({ error: 'Internal Server Error' });
-    }
-});
 
 app.get('/questionnaires', async (req, res) => {
     try {

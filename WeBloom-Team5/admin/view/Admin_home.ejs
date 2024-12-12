@@ -14,10 +14,10 @@
         </div>
         <div class="right-section">
             <ul class="nav">
-                <li><a href="/Admin_home">home</a></li>
-                <li><a href="/admin_survey">surveys</a></li>
-                <li><a href="/admin_drafts">drafts</a></li>
-                <li><a href="/editDeleteSurvey">questions</a></li>
+                <li><a href="#">home</a></li>
+                <li><a href="#">surveys</a></li>
+                <li><a href="#">drafts</a></li>
+                <li><a href="#">questions</a></li>
                 <li><a href="#">logout</a></li>
             </ul>
         </div>
@@ -25,7 +25,7 @@
 
     <main>
     <div class= intro_container>
-        <h1>Welcome back, <?php echo htmlspecialchars(ucfirst($_SESSION['username'])); ?>!</h1>
+        <h1>Welcome back, Admin!</h1>
         <p>You have the power to improve the educational experience <br> for the future generations.</p>
         <button onclick="location.href='#QC'">Get Started</button>
     </div>
@@ -35,9 +35,6 @@
             <h1>Questionnaires</h1>
             <div class= search_container>
                 <input type="text" class="searchTF" id="searchInput" placeholder="Search here...">
-                <button class="filter_button" >
-                    <img src="..\..\admin\assets\imgs\filter-icon.png" alt="Filter Icon">
-                </button>
                 <button type= "button" class="search_button" id="searchBtn">Search</button>
             </div>
             <div class= card_container id= "cards">
@@ -62,44 +59,25 @@
         <h1>Statistics</h1>
         <div class="stat-boxes">
             <div class="stat-box">
-                <h3>Total Surveys: <%= statistics.totalSurveys %></h3>
-                <button id="total-surveys-btn" class="stat-btn">
-                    View > <span id="total-surveys"></span>
-                </button>
+                <h3>Total Surveys</h3>
+                <p><span id="total-surveys"><%= statistics.totalSurveys %></span></p>
             </div>
             <div class="stat-box">
-                <h3>Active Survey: <%= statistics.activeSurveys %></h3>
-                <button id="active-surveys-btn" class="stat-btn">
-                    View > <span id="active-surveys"></span>
-                </button>
+                <h3>Active Surveys</h3>
+                <p><span id="active-surveys"><%= statistics.activeSurveys %></span></p>
             </div>
             <div class="stat-box">
-                <h3>Pending Surveys: <%= statistics.pendingSurveys %></h3>
-                <button id="pending-surveys-btn" class="stat-btn">
-                    View > <span id="pending-surveys"></span>
-                </button>
+                <h3>Pending Surveys</h3>
+                <p><span id="pending-surveys"><%= statistics.pendingSurveys %></span></p>
             </div>
             <div class="stat-box">
-                <h3>Expired Surveys: <%= statistics.expiredSurveys %></h3>
-                <button id="expired-surveys-btn" class="stat-btn">
-                    View > <span id="expired-surveys"></span>
-                </button>
-            </div>
-        </div>
-    
-        <!-- Pop-Out Panel -->
-        <div id="survey-panel" class="pop-out-panel hidden">
-            <div class="panel-header">
-                <h3 id="panel-title">Surveys</h3>
-                <button id="close-panel" class="close-btn">&times;</button>
-            </div>
-            <div id="panel-content">
-                <!-- Dynamic content goes here -->
+                <h3>Expired Surveys</h3>
+                <p><span id="pending-surveys"><%= statistics.pendingSurveys %></span></p>
             </div>
         </div>
     </div>
-    
-    </main>
+</main>
+
 
     <footer></footer>
 
