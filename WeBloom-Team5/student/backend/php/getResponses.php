@@ -16,13 +16,14 @@ if (isset($_SESSION['userID'])) {
         WHERE s.userID = ?
         ORDER BY r.responseDate DESC";
 
+
         $stmt = $pdo->prepare($query);
         $stmt->execute([$userID]);
 
         $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         if (!empty($results)) {
-            echo "<div class='response-container'>";
+            echo "<div class='missed-container'>";
             foreach ($results as $row) {
                 echo "<div class='response-item'>";
                 
@@ -57,48 +58,5 @@ if (isset($_SESSION['userID'])) {
     }
 } else {
     echo "<p>No user is logged in.</p>";
-}
-
-if (isset($_GET['responseID']) && isset($_GET['questionnaireID'])) {
-    $responseID = $_GET['responseID'];
-    $questionnaireID = $_GET['questionnaireID'];
-
-    try {
-        $query = "
-        SELECT q.questionText, ra.answer
-        FROM questions q
-        INNER JOIN questionnaires qs ON q.questionID = qs.questionID
-        INNER JOIN responses r ON r.questionnaireID = qs.questionnaireID
-        INNER JOIN responseAnswer ra ON ra.responseID = r.responseID
-        WHERE r.responseID = ? AND qs.questionnaireID = ?
-        ";
-
-        $stmt = $pdo->prepare($query);
-        $stmt->execute([$responseID, $questionnaireID]);
-
-        $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-        if (!empty($results)) {
-            echo "<div class='question-container'>";
-            foreach ($results as $row) {                
-                echo "<div class='question-row'>";
-                echo "<label><strong>Question:</strong></label><br>"; 
-                echo "<span>" . htmlspecialchars($row['questionText']) . "</span>"; 
-                echo "</div>";
-                
-                echo "<div class='answer-row'>";
-                echo "<label><strong>Answer:</strong></label><br>"; 
-                echo "<span>" . htmlspecialchars($row['answer']) . "</span>"; 
-                echo "</div>";
-
-                echo "</div>"; 
-            }
-            echo "</div>"; 
-        } else {
-            echo "<p>No questions found for this questionnaire.</p>";
-        }
-    } catch (PDOException $e) {
-        echo "<p>Error retrieving data: " . htmlspecialchars($e->getMessage()) . "</p>";
-    }
 }
 ?>

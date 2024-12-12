@@ -1,35 +1,32 @@
 <?php
 session_start();
-include '../../../shared/dbcon.php';
+include '../../../shared/dbcon.php'; 
 
-if (isset($_GET['responseID']) && isset($_GET['questionnaireID'])) {
-    $responseID = $_GET['responseID'];
+if (isset($_GET['questionnaireID'])) {
     $questionnaireID = $_GET['questionnaireID'];
 
     try {
         $query = "
-        SELECT q.questionText, ra.answer
+        SELECT q.questionText
         FROM questions q
         INNER JOIN questionnaires qs ON q.questionID = qs.questionID
-        INNER JOIN responses r ON r.questionnaireID = qs.questionnaireID
-        INNER JOIN responseAnswer ra ON ra.responseID = r.responseID
-        WHERE r.responseID = ? AND qs.questionnaireID = ?
+        WHERE qs.questionnaireID = :questionnaireID
         ";
 
         $stmt = $pdo->prepare($query);
-        $stmt->execute([$responseID, $questionnaireID]);
+        $stmt->execute(['questionnaireID' => $questionnaireID]);
 
         $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         if (!empty($results)) {
-            echo json_encode(['status' => 'success', 'data' => $results]);
+            echo json_encode($results); 
         } else {
-            echo json_encode(['status' => 'error', 'message' => 'No responses found']);
+            echo json_encode(['message' => 'No questions found for this questionnaire.']);
         }
     } catch (PDOException $e) {
-        echo json_encode(['status' => 'error', 'message' => $e->getMessage()]);
+        echo json_encode(['error' => 'Error retrieving data: ' . $e->getMessage()]);
     }
 } else {
-    echo json_encode(['status' => 'error', 'message' => 'No response ID or questionnaire ID provided']);
+    echo json_encode(['error' => 'No questionnaire ID provided.']);
 }
 ?>

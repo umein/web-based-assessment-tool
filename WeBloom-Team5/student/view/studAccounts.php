@@ -1,6 +1,5 @@
-<?php
-session_start();
-?>
+<?php include '../backend/php/getCredentials.php'; ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,7 +12,7 @@ session_start();
 <body>
 
 <header id="stud-accounts">
-    <nav class="navbar" >
+    <nav class="navbar">
         <div class="logo">
             <a href="studHome.php">surveytes</a>
         </div>
@@ -35,8 +34,14 @@ session_start();
 </header>
 
 <main>
-    <div class="account- " id="accountContainer">
+    <div class="account-" id="accountContainer">
         <div class="surveyh-container" style="margin-top: 15vh; display: block;">
+            <?php if (isset($result)): ?>
+                <h4><?php echo htmlspecialchars($result['firstname']) . ' ' . htmlspecialchars($result['lastname']); ?></h4>
+                <h5> <?php echo htmlspecialchars($result['programName']); ?></h5>
+            <?php else: ?>
+                <p><?php echo isset($errorMessage) ? htmlspecialchars($errorMessage) : 'No student information available.'; ?></p>
+            <?php endif; ?>
         </div>
         <div class="orb-container" id="orbContainer" style="height: 90vh; margin-top: -15%"></div>
     </div>
@@ -48,7 +53,7 @@ session_start();
         </div>
         <div class="response-container" id="responseContainer">
         </div>
-        <div class="missed-container" id="missedContainer"">
+        <div class="missed-container" id="missedContainer">
         </div>
     </div>
     <button class="top-btn" id="topBtn">↑</button>
@@ -58,7 +63,7 @@ session_start();
     <?php include('footer.php'); ?>
 </footer>
 
-<script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha384-oT/2Rx5EGzDFA8hIeMNdFGRwRFEEd5uyN13fZK8Kf2G/jnDQnRac7OY80CwDv0W4" crossorigin="anonymous"></script>
+<script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha384-oT/2Rx 5EGzDFA8hIeMNdFGRwRFEEd5uyN13fZK8Kf2G/jnDQnRac7OY80CwDv0W4" crossorigin="anonymous"></script>
 <script src="../../student/assets/js/script.js"></script>
 
 </body>
