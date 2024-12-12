@@ -1,13 +1,13 @@
 <?php
-include '../../../shared/dbcon.php';
 session_start();
+include '../../../shared/dbcon.php';
 
 if (isset($_SESSION['userID'])) {
     $userID = $_SESSION['userID'];
 
     try {
         $query = "
-            SELECT DISTINCT q.questionnaireID, q.title
+            SELECT DISTINCT q.questionnaireID, q.title, q.expirationDate
             FROM questionnaires q
             LEFT JOIN responses r ON q.questionnaireID = r.questionnaireID 
             AND r.studentID = (SELECT studentID FROM students WHERE userID = ?)
@@ -16,7 +16,8 @@ if (isset($_SESSION['userID'])) {
             AND (q.programID = (SELECT programID FROM students WHERE userID = ?) OR q.programID = 100);";
 
         $stmt = $pdo->prepare($query);
-        $stmt->execute([$userID]);
+
+        $stmt->execute([$userID, $userID]);
 
         $missed_results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -27,16 +28,12 @@ if (isset($_SESSION['userID'])) {
                 echo "<label><strong>Title:</strong></label><br>"; 
                 echo "<span>" . htmlspecialchars($row['title']) . "</span>"; 
                 echo "</div>";
-                echo "<div class='response-period'>";
-                echo "<div class='icon-container'>";
-                echo "<img class='view-icon' src='../../student/assets/imgs/eye-icon.png' alt='View Icon'>";
+                
+                echo "<div class='response-date'>";
+                echo "<label><strong>Expiry Date:</strong></label><br>"; 
+                echo "<span>" . htmlspecialchars($row['expirationDate']) . "</span>"; 
                 echo "</div>";
-                echo "</div>";
-                echo "<div class='response-published-date'>";
-                echo "<div class='icon-container'>";
-                echo "<img class='download-icon' src='../../student/assets/imgs/dl-icon.png' alt='Download Icon'>";
-                echo "</div>";
-                echo "</div>";
+
                 echo "</div>"; 
             }
         } else {

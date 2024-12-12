@@ -368,16 +368,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function loadMissed() {
         console.log("Loading missed responses");
-        fetch("../../student/backend/php/getMissed.php")
+        fetch("../../student/backend/php/getMisssed.php")
             .then(response => {
-                console.log("Response status:", response.status); // Log the response status
                 if (!response.ok) {
                     throw new Error(`HTTP error! Status: ${response.status}`);
                 }
                 return response.text();
             })
             .then(data => {
-                console.log("Missed responses loaded");
+                console.log("Missed responses loaded:", data); // Check what is returned
                 missedContainer.innerHTML = data; 
             })
             .catch(error => {
