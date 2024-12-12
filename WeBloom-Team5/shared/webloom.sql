@@ -585,7 +585,7 @@ VALUES
 ('Disagree', 89),
 ('Strongly Disagree', 89);
 
-INSERT INTO `questionnaires` (`questionnaireID`, `title`, `questionID`, `programID`, `evalautionPeriod`, `publicationStatus`, `datePublished`, `expirationDate`) VALUES
+INSERT INTO `questionnaires` (`questionnaireID`, `title`, `questionID`, `programID`, `evaluationPeriod`, `publicationStatus`, `datePublished`, `expirationDate`) VALUES
 (1, 'Academic and Career Preparedness', 1, 1, 'AY 2022-2023 First Semester', 'Expired', '2023-01-01', '2023-06-30'),
 (1, 'Academic and Career Preparedness', 2, 1, 'AY 2022-2023 First Semester', 'Expired', '2023-01-01', '2023-06-30'),
 (1, 'Academic and Career Preparedness', 3, 1, 'AY 2022-2023 First Semester', 'Expired', '2023-01-01', '2023-06-30'),
