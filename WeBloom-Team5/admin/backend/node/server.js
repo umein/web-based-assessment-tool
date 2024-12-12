@@ -263,6 +263,8 @@ app.get('/inside_survey/:title', async (req, res) => {
 
 app.get('/inside_drafts/:title', async (req, res) => {
     const title = decodeURIComponent(req.params.title); // Decode the title from the URL
+    const categories = await getCategories();
+    const allquestions = await getQuestions();
 
     try {
         // Query the database for the questionnaire details by title
@@ -324,7 +326,9 @@ app.get('/inside_drafts/:title', async (req, res) => {
         res.render('inside_drafts', {
             survey: { ...questionnaire, formattedDatePublished, formattedExpirationDate },
             programName, // Pass the program name to the view
+            categories: categories,
             questions: questionsWithChoices, // Pass questions with choices to the view
+            allquestions: allquestions
         });
     } catch (error) {
         console.error('Error fetching data:', error);
@@ -347,6 +351,8 @@ app.get('/add_questionnaire', async (req, res) => {
         res.status(500).send("Error retrieving data");
     }
 });
+
+
 
 // API route to fetch questions
 app.get('/api/questions', async (req, res) => {
@@ -476,6 +482,121 @@ app.post('/api/add-questions', async (req, res) => {
         res.status(500).json({ success: false, message: 'Failed to add questions' });
     }
 });
+
+// In survey.js
+
+app.post('/publish_questionnaire/:questionnaireID', async (req, res) => {
+    const { questionnaireID } = req.params;
+    console.log('Received questionnaireID:', questionnaireID);
+
+    if (!questionnaireID) {
+        return res.status(400).json({ success: false, message: 'Missing questionnaire ID' });
+    }
+
+    const today = new Date();
+    const expirationDate = new Date(today);
+    expirationDate.setMonth(today.getMonth() + 6); // Add 6 months for expirationDate
+
+    try {
+        const query = `UPDATE questionnaires 
+                       SET publicationStatus = 'Published', 
+                           datePublished = ?, 
+                           expirationDate = ? 
+                       WHERE questionnaireID = ?`;
+
+        console.log('Executing SQL query with values:', [
+            today.toISOString().split('T')[0], 
+            expirationDate.toISOString().split('T')[0], 
+            questionnaireID
+        ]);
+
+        const [result] = await pool.query(query, [
+            today.toISOString().split('T')[0], 
+            expirationDate.toISOString().split('T')[0], 
+            questionnaireID
+        ]);
+
+        console.log('Result:', result);
+
+        // Check affectedRows instead of changedRows
+        if (result.affectedRows > 0) {
+            console.log('Questionnaire published successfully');
+            res.json({ success: true, message: 'Questionnaire published successfully.' });
+        } else {
+            console.log('No rows matched for questionnaireID:', questionnaireID);
+            res.status(400).json({ 
+                success: false, 
+                message: 'No rows matched. Ensure the questionnaire ID is correct.' 
+            });
+        }
+    } catch (error) {
+        console.error('Error updating questionnaire:', error);
+        res.status(500).json({ success: false, message: 'Server error' });
+    }
+});
+
+// In survey.js
+
+app.delete('/delete_questionnaire/:questionnaireID', async (req, res) => {
+    const { questionnaireID } = req.params;
+    console.log('Received questionnaireID to delete:', questionnaireID);
+
+    if (!questionnaireID) {
+        return res.status(400).json({ success: false, message: 'Missing questionnaire ID' });
+    }
+
+    try {
+        const query = `DELETE FROM questionnaires WHERE questionnaireID = ?`;
+
+        console.log('Executing SQL query to delete:', [questionnaireID]);
+
+        const [result] = await pool.query(query, [questionnaireID]);
+
+        console.log('Delete result:', result);
+
+        if (result.affectedRows > 0) {
+            console.log('Questionnaire deleted successfully');
+            res.json({ success: true, message: 'Questionnaire deleted successfully.' });
+        } else {
+            console.log('No questionnaire found with the given ID:', questionnaireID);
+            res.status(404).json({ success: false, message: 'No questionnaire found with the given ID.' });
+        }
+    } catch (error) {
+        console.error('Error deleting questionnaire:', error);
+        res.status(500).json({ success: false, message: 'Server error' });
+    }
+});
+
+app.delete('/delete_question_from_questionnaire', async (req, res) => {
+    const { questionID, questionnaireID } = req.body;
+
+    if (!questionID || !questionnaireID) {
+        return res.status(400).json({ success: false, message: 'Missing question ID or questionnaire ID' });
+    }
+
+    try {
+        const query = `
+            DELETE FROM questionnaires
+            WHERE questionID = ? AND questionnaireID = ?
+        `;
+
+        const result = await pool.query(query, [questionID, questionnaireID]);
+
+        if (result.affectedRows > 0) {
+            console.log(`Question with ID ${questionID} removed from questionnaire ${questionnaireID} successfully`);
+            res.json({ success: true });
+        } else {
+            console.log(`No association found for questionID ${questionID} in questionnaireID ${questionnaireID}. It might have already been deleted.`);
+            res.json({ success: true, message: 'Question already removed or no matching record found' });
+        }        
+    } catch (error) {
+        console.error('Error removing question from questionnaire:', error);
+        res.status(500).json({ success: false, message: 'Server error' });
+    }
+});
+
+
+
 // Start the Server
 app.listen(3000, () => {
     console.log(`Server running at http://localhost:3000`);

@@ -13,13 +13,16 @@
             <div class="header-right">
                 questionnaire #: <strong><%= survey.questionnaireID %></strong>  
             </div>
-            <button class="delete-button">
+            <button class="delete-button" data-questionnaire-id="<%=survey.questionnaireID %>">
                 <img src="/admin/assets/imgs/garbage-icon.png" alt="Delete Icon" class="delete-img">
                 <span>DELETE</span>
             </button>
-            <button class="publish-button">
+
+
+            <button class="publish-button" data-questionnaire-id="<%= survey.questionnaireID %>">
                 PUBLISH
             </button>
+            
             
         </div>
 
@@ -52,33 +55,15 @@
                 </table>
             </div>
         </div>
-
-        <button id="add-question" class="btn btn-primary">Add Question</button>
-
-        <!-- Modal -->
-        <div class="modal" id="questionModal">
-            <div class="modal-content">
-                <span class="close" onclick="closeModal()">&times;</span>
-                <div class="modal-header">
-                    <h2>Select Questions to Add</h2>
-                </div>
-                <div class="modal-body">
-                    <ul id="availableQuestionsList" class="available-questions">
-                        <!-- Dynamic questions will populate here -->
-                    </ul>
-                </div>
-                <div class="modal-footer">
-                    <button onclick="saveSelectedQuestions(<%= survey.questionnaireID %>)">Save</button>
-                    <button onclick="closeModal()">Close</button>
-                </div>
-            </div>
-        </div>
+        <button class="add-question">+ Add Questions</button>
     </div>
 
     <!-- QUESTIONS SECTION -->
     <div class="questions-container">
         <% questions.forEach((question) => { %>
-            <button class="delete-question">
+            <button class="delete-question" 
+                    data-question-id="<%= question.questionID %>" 
+                    data-questionnaire-id="<%= survey.questionnaireID %>">
                 <img src="/admin/assets/imgs/garbage-icon.png" alt="Delete Icon" class="delete-img">
                 <span>Delete Question</span>
             </button>
@@ -107,8 +92,8 @@
                 </table>
             </div>
         <% }); %>
+        
     </div>
-
     <script src="/admin/assets/js/inside_drafts.js"></script>
 </body>
 </html>
