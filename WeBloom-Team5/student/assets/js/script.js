@@ -315,6 +315,119 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
+document.addEventListener("DOMContentLoaded", () => {
+    const responsesBtn = document.getElementById("responsesBtn");
+    const missedBtn = document.getElementById("missedBtn");
+    const responseContainer = document.getElementById("responseContainer");
+    const missedContainer = document.getElementById("missedContainer");
+
+    console.log("Document has loaded");
+
+    loadResponses();
+
+    responsesBtn.addEventListener("click", () => {
+        console.log("Responses button clicked");
+        responsesBtn.classList.add("active");
+        missedBtn.classList.remove("active");
+        responseContainer.style.display = "block";
+        missedContainer.style.display = "none"; 
+        responsesBtn.style.color = "#e559fb";
+        missedBtn.style.color = "#fff";
+        loadResponses();
+    });
+
+    missedBtn.addEventListener("click", () => {
+        console.log("Missed button clicked");
+        missedBtn.classList.add("active");
+        responsesBtn.classList.remove("active");
+        missedContainer.style.display = "block";
+        responseContainer.style.display = "none"; 
+        loadMissed();
+        missedBtn.style.color = "#e559fb";
+        responsesBtn.style.color = "#fff";
+    });
+
+    function loadResponses() {
+        console.log("Loading responses");
+        fetch("../../student/backend/php/getResponses.php")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                return response.text();
+            })
+            .then(data => {
+                console.log("Responses loaded");
+                responseContainer.innerHTML = data; 
+            })
+            .catch(error => {
+                console.error("Error loading responses:", error);
+                responseContainer.innerHTML = "<p>Failed to load responses.</p>";
+            });
+    }
+
+    function loadMissed() {
+        console.log("Loading missed responses");
+        fetch("../../student/backend/php/getMisssed.php")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                return response.text();
+            })
+            .then(data => {
+                console.log("Missed responses loaded:", data); // Check what is returned
+                missedContainer.innerHTML = data; 
+            })
+            .catch(error => {
+                console.error("Error loading missed responses:", error);
+                missedContainer.innerHTML = "<p>Failed to load missed responses.</p>";
+            });
+    }
+});
+function viewResponse() {
+    window.location.href = "../../student/view/responses.php";
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    const questionnaireID = new URLSearchParams(window.location.search).get('questionnaireID');
+    
+    if (questionnaireID) {
+        fetch(`../../student/backend/php/getAnswers.php?questionnaireID=${questionnaireID}`)
+            .then(response => response.json())
+            .then(data => {
+                const container = document.getElementById('questionnaireContainer');
+
+                if (data.error) {
+                    container.innerHTML = `<p>${data.error}</p>`;
+                } else if (data.message) {
+                    container.innerHTML = `<p>${data.message}</p>`;
+                } else {
+                    data.forEach(question => {
+                        const questionDiv = document.createElement('div');
+                        questionDiv.classList.add('question-container');
+                        questionDiv.innerHTML = `
+                            <div class="question-row">
+                                <strong>Question:</strong><br>
+                                <span>${question.questionText}</span>
+                            </div>
+                            <div class="answer-row"></div>
+                        `;
+                        container.appendChild(questionDiv);
+                    });
+                }
+            })
+            .catch(error => {
+                const container = document.getElementById('questionnaireContainer');
+                container.innerHTML = `<p>Error: ${error.message}</p>`;
+            });
+    } else {
+        const container = document.getElementById('questionnaireContainer');
+        container.innerHTML = `<p>No questionnaire ID provided.</p>`;
+    }
+});
+
+
 //AJAX
 fetch('../../student/backend/getCredentials.php')
     .then(response => response.json())

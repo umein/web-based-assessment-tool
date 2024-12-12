@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Edit / Delete</title>
+    <link rel="stylesheet" type="text/css" href="../../admin/assets/css/edit_Delete_Survey.css">
+</head>
+
+<body>
+    <header>
+        <div class="left-section">
+            <p><span id="title">sur</span>v<span id="title">e</span>ytes</p>
+        </div>
+        <div class="right-section">
+            <ul class="nav">
+                <li><a href="#">home</a></li>
+                <li><a href="#">surveys</a></li>
+                <li><a href="#">drafts</a></li>
+                <li><a href="#">questions</a></li>
+                <li><a href="#">logout</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <div class="search-container">
+            <div class="search-icon">
+                <img src="../../admin/assets/imgs/search-icon.png" alt="Search Icon">
+            </div>
+            <input type="text" class="search-input" placeholder="Search..." id="searchBar">
+            <button class="filter-button">
+                <img src="../../admin/assets/imgs/filter-icon.png" alt="Filter Icon">
+            </button>
+        </div>
+
+        <div class="add-question">
+            <button class="add-new-question">
+                + Add new Question
+            </button>
+        </div>
+
+        <div class="question-container">
+            <% if (questions && questions.length > 0) { %>
+                <% questions.forEach(questionData => { %>
+                    <div class="button-container">
+                        <button class="delete" data-questionID="<%= questionData.questionID %>">delete</button>
+                        <button class="edit" data-questionID="<%= questionData.questionID %>">edit</button>
+                    </div>
+                    <table class="styled-table">
+                        <tr class="header-row">
+                            <td colspan="2" class="question-cell">Question</td>
+                            <td>Question ID</td>
+                            <td><%= questionData.questionID %></td>
+                            <td>Category</td>
+                            <td><%= questionData.categoryID %></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <%= questionData.questionText %>
+                            </td>
+                            <td colspan="4" class="type-cell">Type:<br><%= questionData.type %></td>
+                        </tr>
+                        <tr class="options-header">
+                            <td colspan="6">Options</td>
+                        </tr>
+                        <% questionData.choices.forEach(choice => { %>
+                            <tr>
+                                <td colspan="6"><%= choice %></td>
+                            </tr>
+                        <% }) %>
+                    </table>
+                <% }) %>
+            <% } else { %>
+                <p>No questions available.</p>
+            <% } %>
+        </div>
+
+        <!-- Modal for Adding a Question -->
+        <div id="addQuestionModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h2 id="add-label">Add New Question</h2>
+                <form id="addQuestionForm">
+                    <table class="add-question-table">
+                        <tr>
+                            <td>
+                                <label for="category_id">Category ID:</label>
+                            </td>
+                            <td>
+                                <select id="category_id" name="category_id" required>
+                                    <% for (let i = 10; i <= 19; i++) { %>
+                                        <option value="<%= i %>"><%= i %></option>
+                                    <% } %>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <label for="type">Type:</label>
+                            </td>
+                            <td>
+                                <select id="type" name="type" required>
+                                    <option value="Multiple Choice">Multiple Choice</option>
+                                    <option value="Likert Scale">Likert Scale</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <label for="question">Question:</label>
+                            </td>
+                            <td>
+                                <textarea id="question" name="question" required></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <label for="choices">Choices:</label>
+                            </td>
+                            <td>
+                                <textarea id="choices" name="choices" required></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <button type="button" id="add-question" onclick="submitQuestion()">Add Question</button>
+                            </td>
+                        </tr>
+                    </table>
+                </form>
+            </div>
+        </div>
+        
+
+        
+
+        <script>
+
+            function submitQuestion() {
+                const formData = {
+                    category_id: document.getElementById('category_id').value,
+                    type: document.getElementById('type').value,
+                    question: document.getElementById('question').value,
+                    choices: document.getElementById('choices').value
+                };
+                console.log("Form Data to be sent:", formData);
+            
+                fetch('/addQuestion', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log("Server response:", data);
+                    alert('Question added successfully!');
+                    closeModal();
+                    location.reload();
+                })
+                .catch(error => {
+                    console.error("Error adding question:", error);
+                    alert('Failed to add the question. Please try again.');
+                });
+            }
+
+
+            document.addEventListener('DOMContentLoaded', function () {
+                const editButtons = document.querySelectorAll('.edit'); 
+                editButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        const questionIDElement = this.closest('.button-container').nextElementSibling.querySelector('td:nth-child(4)'); // Adjust based on where questionID is
+                        if (questionIDElement) {
+                            const questionID = questionIDElement.textContent.trim();
+                            editQuestion(questionID); 
+                        }
+                    });
+                });
+            
+                document.querySelectorAll('.delete').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const questionID = this.getAttribute('data-questionID');
+            
+                        if (!questionID) {
+                            alert('Question ID is missing.');
+                            return;
+                        }
+                        if (confirm("Are you sure you want to delete this question?")) {
+            
+                            fetch(`/deleteQuestion/${questionID}`, { 
+                                method: 'DELETE',
+                            })
+                            .then(response => response.json())
+                            .then(data => {
+
+                                alert("Question deleted successfully!");
+                                location.reload();
+                                
+                            })
+                            .catch(error => console.error('Error:', error));
+                        }
+                    });
+                });
+            
+                document.querySelector('.add-new-question').onclick = function() {
+                    document.getElementById('addQuestionModal').style.display = 'block';
+                }
+            
+                window.closeModal = function() {
+                    document.getElementById('addQuestionModal').style.display = 'none';
+                }
+            
+                window.onclick = function(event) {
+                    if (event.target == document.getElementById('addQuestionModal')) {
+                        closeModal();
+                    }
+                }
+            
+                const successMessage = "<%= successMessage %>"; 
+                if (successMessage) {
+                    alert(successMessage);
+                }
+            
+                window.editQuestion = function(questionID) {
+                    fetch(`/getQuestionDetails/${questionID}`) 
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data) {
+                                document.getElementById('categoryID').value = data.categoryID;
+                                document.getElementById('questionType').value = data.questionType;
+                                document.getElementById('questionText').value = data.questionText;
+                                document.getElementById('choices').value = data.choices.join(',');
+                                document.getElementById('addQuestionModal').style.display = 'block';
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error fetching question details:', error);
+                        });
+                }
+            });
+            document.getElementById('searchBar').addEventListener('input', function () {
+            const query = this.value.trim();
+            
+            fetch(`/searchQuestions?search=${encodeURIComponent(query)}`)
+                .then(response => response.json())
+                .then(filteredQuestions => {
+                    const questionContainer = document.querySelector('.question-container');
+                    questionContainer.innerHTML = ''; 
+                
+                    if (filteredQuestions.length > 0) {
+                        filteredQuestions.forEach(questionData => {
+                            const questionHTML = `
+                                <div class="button-container">
+                                    <button class="delete" data-questionID="${questionData.questionID}">delete</button>
+                                    <button class="edit" data-questionID="${questionData.questionID}">edit</button>
+                                </div>
+                                <table class="styled-table">
+                                    <tr class="header-row">
+                                        <td colspan="2" class="question-cell">Question</td>
+                                        <td>Question ID</td>
+                                        <td>${questionData.questionID}</td>
+                                        <td>Category</td>
+                                        <td>${questionData.categoryID}</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2">${questionData.questionText}</td>
+                                        <td colspan="4" class="type-cell">Type:<br>${questionData.type}</td>
+                                    </tr>
+                                    <tr class="options-header">
+                                        <td colspan="6">Options</td>
+                                    </tr>
+                                    ${questionData.choices.map(choice => `
+                                        <tr>
+                                            <td colspan="6">${choice}</td>
+                                        </tr>`).join('')}
+                                </table>
+                            `;
+                            questionContainer.innerHTML += questionHTML;
+                        });
+                    } else {
+                        questionContainer.innerHTML = '<p>No questions found.</p>';
+                    }
+                })
+                .catch(error => console.error('Error fetching search results:', error));
+            });
+            </script>   
+    </main>
+</body>
+
+</html>

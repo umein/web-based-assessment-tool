@@ -8,7 +8,7 @@ body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 20px;
-    background-color: #f4f4f9;
+    background-color: #efa9fa;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -32,7 +32,7 @@ body {
     background-color: transparent; 
     border: none;
     font-size: 2rem;
-    color: pink;
+    color: #efa9fa;
     cursor: pointer;
     transition: color 0.3s ease;
 }
@@ -41,7 +41,7 @@ body {
     color: black;
 }
 #submit-btn {
-    background-color: pink;
+    background-color: #f9d0ff;
     color: white;
     border: none;
     font-size: 1rem;
@@ -85,7 +85,7 @@ h1 {
 .question {
     margin-bottom: 20px;
     padding: 10px;
-    background-color: rgb(252, 207, 214);
+    background-color: #efa9fa
     border-radius: 10px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
@@ -156,7 +156,7 @@ input[type="radio"]:checked + label {
     width: 15%;
     height: 100%;
     font-size: 1.5vw;
-    color: pink;
+    color: #efa9fa;
     font-style: bold;
     font-weight: 900;
     display: inline-block;
@@ -178,7 +178,7 @@ input[type="radio"]:checked + label {
 #progress-bar {
     width: 0%;
     height: 100%;
-    background-color: pink;
+    background-color: #efa9fa;
     border-radius: 2rem;
     transition: width 0.4s ease;
     position: absolute;
