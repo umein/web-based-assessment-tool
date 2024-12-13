@@ -122,6 +122,13 @@ header {
   margin-right: 20rem; 
 }
 
+.questionaires_container #noResults{
+  color: #000;
+  font-size: 2rem;
+  font-family: Agrandir;
+  text-align: center;
+}
+
 .search_container{
   text-align: left;
   position: absolute;
@@ -233,6 +240,7 @@ header {
   color:white;
 }
 
+
 .viewAll_button{
   padding: 11px 20px; 
   font-size: 16px;
@@ -252,7 +260,7 @@ header {
 }
 
 .stats_container{
-  height: 100vh;
+  height: 110vh;
   display: flex;
   flex-direction: column;
   color: #ccc;
@@ -314,7 +322,7 @@ header {
   border-radius: 3px;
   align-items: center;
   text-align: center;
-  background-color: rgb(255, 163, 240);
+  background-color: rgb(255, 201, 250);
   border: 8px;
   border-color: black;
   border-radius: 25px;
@@ -332,5 +340,90 @@ header {
   font-size: 2 rem;
   font-family: Gulf;
   color: black;
+}
+
+/* Footer*/
+.footer-cntr {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #efa9fa; 
+  padding: 20px; 
+  box-sizing: border-box; 
+  overflow: hidden;
+  margin-top: -2%; 
+  border-top-left-radius: 25px; 
+  border-top-right-radius: 25px;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-cntr h1 {
+  font-family: gulfsdisplay;
+  /* font-style: italic; */
+  font-size: 20rem ;
+  margin-top: 12%;
+  margin-bottom: -10%;
+  text-align: end;
+}
+
+.footer-cntr h2 {
+  font-family: agrandir;
+  font-style: bold;
+  font-size: 2rem;
+  top: 25%;
+  left: 15%;
+  position: absolute;
+}
+
+table {
+  border-collapse: collapse; 
+  position: absolute;
+  top: 18%;
+  right: 15%;
+  font-family: agrandir;
+}
+
+th, td {
+  font-size: 1.5rem;
+  font-style: normal;
+  border: 1px solid transparent; 
+  padding: 4.5px 20px; 
+  text-align: left;
+}
+
+th {
+  font-size: .8rem;
+  opacity: 0.3;
+  padding: 13px 20px;
+}
+
+.footer-btn {
+  font-family: agrandir;
+  font-size: 1.5rem;
+  font-style: normal;
+  border: 1px solid transparent;
+  text-align: left;
+  background: none;
+  border: none;
+  color: #000;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative; 
+}
+
+.footer-btn::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px; 
+  background-color: #000; 
+  transition: width 0.3s ease; 
+}
+
+.footer-btn:hover::after {
+  width: 100%;
 }
 
