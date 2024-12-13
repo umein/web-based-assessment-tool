@@ -52,6 +52,7 @@
                 <% } %>
             </div>
             <button onclick="location.href='/admin_survey'" class="viewAll_button">View All Questionnaires</button>
+            <p id="noResults" style="display: none;">No results found.</p>
         </div>
     </section>
 
@@ -72,15 +73,45 @@
             </div>
             <div class="stat-box">
                 <h3>Expired Surveys</h3>
-                <p><span id="pending-surveys"><%= statistics.pendingSurveys %></span></p>
+                <p><span id="expired-surveys"><%= statistics.expiredSurveys %></span></p>
             </div>
         </div>
     </div>
 </main>
 
+<footer>
+    <div class="footer-cntr">
+        <h2>Admin Panel, Your Dashboard,<br>Your Control Center.</h2><br>
+        <table>
+            <tr>
+                <th>MANAGE</th>
+                <th>LEGAL</th>
+                <th>SUPPORT</th>
+            </tr>
+            <tr>
+                <td><a href="/admin_survey" class="footer-btn">Surveys</a></td>
+                <td><button class="footer-btn">Privacy Policy</button></td>
+                <td><button class="footer-btn">Contact Us</button></td>
+            </tr>
+            <tr>
+                <td><a href="/admin_drafts" class="footer-btn">Drafts</a></td>
+                <td><button class="footer-btn">Terms & Conditions</button></td>
+                <td><button class="footer-btn">Help</button></td>
+            </tr>
+            <tr>
+                <td><a href="/admin_reports" class="footer-btn">Reports</a></td>
+                <td><button class="footer-btn">Cookie Policy</button></td>
+                <td><button class="footer-btn">Feedback</button></td>
+            </tr>
+        </table>
+        <div style="display: flex; justify-content: space-between; width: 100%; position: absolute;">
+            <p style="margin-left: 16%; position: absolute; transform: translateY(60px);">Powered by WeBloom</p>
+            <p style="margin-left: 76%; position: absolute; transform: translateY(60px);">© 2024 WeBloom / 9373</p>
+        </div>
+        <h1>SURVEYTES</h1>
+    </div>    
+</footer>
 
-    <footer></footer>
-
-    <script src="../../admin/assets/js/Admin_home.js"></script>
+<script src="../../admin/assets/js/Admin_home.js"></script>
 </body>
 </html>
